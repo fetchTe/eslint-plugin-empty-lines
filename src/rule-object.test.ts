@@ -1,0 +1,240 @@
+import {
+  RuleTester,
+} from 'eslint';
+import plugin from './index';
+
+const ruleTester = new RuleTester({
+  languageOptions: { ecmaVersion: 2015 },
+});
+
+
+// stops silly ts from complainin'
+const thePlug = plugin.rules['object'] as never;
+
+ruleTester.run('object', thePlug, {
+  valid: [
+    // Object expression with allowed empty lines
+    {
+      code: `
+        const obj = {
+          a: 1,
+
+          b: 2,
+        };
+      `,
+      options: [{ max: 1 }],
+    },
+
+    // Object expression with no empty lines
+    {
+      code: `
+        const obj = {
+          a: 1,
+          b: 2,
+        };
+      `,
+      options: [{ max: 0 }],
+    },
+
+    //  Nested object expressions
+    {
+      options: [{ max: 0 }],
+      code: `
+        const obj = {
+          a: 1,
+          nested: {
+            c: 3,
+            d: 4,
+          },
+          b: 2,
+        };
+      `,
+    },
+
+    {
+      options: [{ max: 1 }],
+      code: `
+        const obj = {
+          a: 1,
+          nested: {
+            c: 3,
+
+            d: 4,
+          },
+
+          b: 2,
+        };
+      `,
+    },
+
+  ],
+
+
+  invalid: [
+    // Object expression with too many empty lines
+    {
+      options: [{ max: 1 }],
+      errors: [
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 2, max: 1 },
+        },
+      ],
+      code: `
+        const obj = {
+          a: 1,
+
+
+          b: 2,
+        };
+      `,
+      output: `
+        const obj = {
+          a: 1,
+
+          b: 2,
+        };
+      `,
+    },
+
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 2, max: 0 },
+        },
+      ],
+      code: `
+        const obj = {
+          a: 1,
+
+
+          b: 2,
+        };
+      `,
+      output: `
+        const obj = {
+          a: 1,
+          b: 2,
+        };
+      `,
+    },
+
+    // Nested object expressions with too many empty lines at different levels
+    {
+      options: [{ max: 1 }],
+      errors: [
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 2, max: 1 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 2, max: 1 },
+        },
+
+      ],
+      code: `
+    const obj = {
+      a: 1,
+
+
+      nested: {
+        c: 3,
+
+
+        d: 4,
+      },
+      b: 2,
+    };
+  `,
+      output: `
+    const obj = {
+      a: 1,
+
+      nested: {
+        c: 3,
+
+        d: 4,
+      },
+      b: 2,
+    };
+  `,
+    },
+
+
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 2, max: 0 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 2, max: 0 },
+        },
+
+      ],
+      code: `
+    const obj = {
+      a: 1,
+
+
+      nested: {
+        c: 3,
+
+
+        d: 4,
+      },
+      b: 2,
+    };
+  `,
+      output: `
+    const obj = {
+      a: 1,
+      nested: {
+        c: 3,
+        d: 4,
+      },
+      b: 2,
+    };
+  `,
+    },
+
+
+    // Empty lines at the beginning and end of object expressions
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+
+      ],
+      code: `
+    const obj = {
+
+      a: 1,
+      b: 2,
+
+    };
+  `,
+      output: `
+    const obj = {
+      a: 1,
+      b: 2,
+    };
+  `,
+    },
+
+
+  ],
+});
+
