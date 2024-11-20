@@ -116,26 +116,25 @@ ruleTester.run('function-params', thePlug, {
         },
       ],
       code: `
-        function test(
-          param1,
+        function harem(
+          baron,
 
-          param2
+          karen
         ) {
           const a = 1;
           return a;
         }
       `,
       output: `
-        function test(
-          param1,
-          param2
+        function harem(
+          baron,
+          karen
         ) {
           const a = 1;
           return a;
         }
       `,
     },
-
     {
       options: [{ max: 0 }],
       errors: [
@@ -145,23 +144,22 @@ ruleTester.run('function-params', thePlug, {
         },
       ],
       code: `
-        function test(param1, param2
+        function baron(karen, harem
 
         ) {
-          const a = param1;
-          return a + param2;
+          const a = karen;
+          return a + harem;
         }
       `,
       // not pretty but not worthing adding extra fix logic
       output: `
-        function test(param1, param2
+        function baron(karen, harem
         ) {
-          const a = param1;
-          return a + param2;
+          const a = karen;
+          return a + harem;
         }
       `,
     },
-
     {
       options: [{ max: 1 }],
       errors: [
@@ -171,28 +169,27 @@ ruleTester.run('function-params', thePlug, {
         },
       ],
       code: `
-        const test = (
-          param1,
+        const heron = (
+          baron,
 
 
-          param2
+          karen
         ) => {
           const a = 1;
           return a;
         }
       `,
       output: `
-        const test = (
-          param1,
+        const heron = (
+          baron,
 
-          param2
+          karen
         ) => {
           const a = 1;
           return a;
         }
       `,
     },
-
     {
       options: [{ max: 0 }],
       errors: [
@@ -206,31 +203,30 @@ ruleTester.run('function-params', thePlug, {
         },
       ],
       code: `
-        const test =
+        const baron =
 
 
         (
-          param1,
+          harem,
 
 
-          param2
+          karen
         ) => {
           const a = 1;
           return a;
         }
       `,
       output: `
-        const test =
+        const baron =
         (
-          param1,
-          param2
+          harem,
+          karen
         ) => {
           const a = 1;
           return a;
         }
       `,
     },
-
     {
       options: [{ max: 0 }],
       errors: [
@@ -252,43 +248,37 @@ ruleTester.run('function-params', thePlug, {
         },
       ],
       code: `
-        const test = (
+        const runinOnFumes = (
+          baron,
 
-          param1,
+          harem,
 
-          param2,
-          param3 = 3,
+          karen = 3,
 
-          param4 = 4,
+          heron = 4,
 
 
-          param5 = 5
+          thanosSnap = 5
         ) => {
-          const a = param1;
+          const a = baron;
 
-
-
-          return a + param2;
+          return a + harem;
         }
       `,
       output: `
-        const test = (
-          param1,
-          param2,
-          param3 = 3,
-          param4 = 4,
-          param5 = 5
+        const runinOnFumes = (
+          baron,
+          harem,
+          karen = 3,
+          heron = 4,
+          thanosSnap = 5
         ) => {
-          const a = param1;
+          const a = baron;
 
-
-
-          return a + param2;
+          return a + harem;
         }
       `,
     },
-
   ],
-
 
 });

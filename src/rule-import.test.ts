@@ -119,7 +119,7 @@ ruleTester.run('import', thePlug, {
           // ok
 
 
-        } from 'mod';
+        } from 'radModule';
         import './styles.css';
 
         function MyTest() {
@@ -133,7 +133,7 @@ ruleTester.run('import', thePlug, {
           // comment
           // are 
           // ok
-        } from 'mod';
+        } from 'radModule';
         import './styles.css';
 
         function MyTest() {
@@ -159,7 +159,7 @@ ruleTester.run('import', thePlug, {
           import(
 
 
-          'mod'
+          'groovyModule'
 
 
           );
@@ -169,7 +169,7 @@ ruleTester.run('import', thePlug, {
       output: `
         function MyTest() {
           import(
-          'mod'
+          'groovyModule'
           );
           return true
         }

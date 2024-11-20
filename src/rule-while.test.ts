@@ -16,7 +16,7 @@ ruleTester.run('while', thePlug, {
     {
       options: [{ max: 1 }],
       code: `
-        function test() {
+        function whizBangLoop() {
           let i = 0;
           while (i < 5) {
             console.log(i);
@@ -30,7 +30,7 @@ ruleTester.run('while', thePlug, {
     {
       options: [{ max: 0, isWhiteSpaceEmpty: false }],
       code: `
-        function test() {
+        function spaceLoop() {
           let i = 0;
           while (i < 5) {
             console.log(i);
@@ -56,7 +56,7 @@ ruleTester.run('while', thePlug, {
         },
       ],
       code: `
-        function test() {
+        function bumpyLoop() {
           let i = 0;
           while (i < 5) {
             console.log(i);
@@ -69,7 +69,7 @@ ruleTester.run('while', thePlug, {
         }
       `,
       output: `
-        function test() {
+        function bumpyLoop() {
           let i = 0;
           while (i < 5) {
             console.log(i);
@@ -91,7 +91,7 @@ ruleTester.run('while', thePlug, {
         },
       ],
       code: `
-        function test() {
+        function whitespaceWobble() {
           let i = 0;
           while (i < 5) {
             console.log(i);
@@ -102,7 +102,7 @@ ruleTester.run('while', thePlug, {
         }
       `,
       output: `
-        function test() {
+        function whitespaceWobble() {
           let i = 0;
           while (i < 5) {
             console.log(i);

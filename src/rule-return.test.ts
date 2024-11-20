@@ -8,13 +8,13 @@ const ruleTester = new RuleTester({
 });
 
 // stops silly ts from complainin'
-const thePlug = plugin.rules['return'] as never;
+const returnRule = plugin.rules['return'] as never;
 
-ruleTester.run('return', thePlug, {
+ruleTester.run('return', returnRule, {
   valid: [
     {
       code: `
-        const aa = () => {
+        const funkyFuncA = () => {
           return {
             test: 1
           }
@@ -24,7 +24,7 @@ ruleTester.run('return', thePlug, {
     },
     {
       code: `
-        const bb = () => {
+        const groovinFuncB = () => {
           return [
             true
           ]
@@ -34,7 +34,7 @@ ruleTester.run('return', thePlug, {
     },
     {
       code: `
-        const cc = () => {
+        const radFuncC = () => {
           return (
             true
           )
@@ -45,7 +45,7 @@ ruleTester.run('return', thePlug, {
     {
       options: [{ max: 1 }],
       code: `
-        const cc = () => {
+        const stellarFuncC = () => {
           return (
 
             true
@@ -56,7 +56,7 @@ ruleTester.run('return', thePlug, {
     {
       options: [{ max: 1 }],
       code: `
-        const cc = () => {
+        const neatoFuncC = () => {
           return [
 
             true,
@@ -71,6 +71,51 @@ ruleTester.run('return', thePlug, {
   ],
 
   invalid: [
+
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+        const returnThatRoyalFern = () => {
+          return ({
+
+            that: 'is',
+
+            what: 'she',
+
+            said: 'to me'
+
+          })
+        }
+      `,
+      output: `
+        const returnThatRoyalFern = () => {
+          return ({
+            that: 'is',
+            what: 'she',
+            said: 'to me'
+          })
+        }
+      `,
+    },
+
     {
       options: [{ max: 0 }],
       errors: [
@@ -80,7 +125,7 @@ ruleTester.run('return', thePlug, {
         },
       ],
       code: `
-        const cc = () => {
+        const soIBoughtAChristmasFern = () => {
           return (
 
             true
@@ -88,7 +133,7 @@ ruleTester.run('return', thePlug, {
         }
       `,
       output: `
-        const cc = () => {
+        const soIBoughtAChristmasFern = () => {
           return (
             true
           )
@@ -110,13 +155,13 @@ ruleTester.run('return', thePlug, {
         },
       ],
       code: `
-const dd = () => {
+const cuzBostonFernsSux = () => {
 
 
   return {
 
-    val: true,
-    get test() {
+    nephrolepis: true,
+    get thatFern() {
       return [
         false
 
@@ -129,12 +174,12 @@ const dd = () => {
 };
         `,
       output: `
-const dd = () => {
+const cuzBostonFernsSux = () => {
 
 
   return {
-    val: true,
-    get test() {
+    nephrolepis: true,
+    get thatFern() {
       return [
         false
       ];
@@ -149,5 +194,3 @@ const dd = () => {
 
   ],
 });
-
-

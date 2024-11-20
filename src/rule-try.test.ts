@@ -15,7 +15,7 @@ ruleTester.run('try', thePlug, {
   valid: [
     {
       code: `
-        function test() {
+        function tryCatcharoo() { 
           try {
             const a = 1;
 
@@ -29,7 +29,7 @@ ruleTester.run('try', thePlug, {
     },
     {
       code: `
-        function test() {
+        function safeCatcher() {
           try {
             // some code
           } catch (error) {
@@ -54,7 +54,7 @@ ruleTester.run('try', thePlug, {
         },
       ],
       code: `
-        function test() {
+        function tryHarder() {
           try {
             const a = 1;
 
@@ -66,7 +66,7 @@ ruleTester.run('try', thePlug, {
         }
       `,
       output: `
-        function test() {
+        function tryHarder() {
           try {
             const a = 1;
 
@@ -96,7 +96,7 @@ ruleTester.run('try', thePlug, {
         },
       ],
       code: `
-        function test() {
+        function catchMeIfYouCan() {
           try {
             const a = 1;
 
@@ -110,7 +110,7 @@ ruleTester.run('try', thePlug, {
         }
       `,
       output: `
-        function test() {
+        function catchMeIfYouCan() {
           try {
             const a = 1;
             return a;

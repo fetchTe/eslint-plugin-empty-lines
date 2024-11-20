@@ -15,7 +15,7 @@ ruleTester.run('switch-case', thePlug, {
   valid: [
     {
       code: `
-        function testSwitch(value) {
+        function getSwitchy(value) {
           switch (value) {
             case 1:
               console.log('one');
@@ -32,7 +32,7 @@ ruleTester.run('switch-case', thePlug, {
     },
     {
       code: `
-        function testSwitch(value) {
+        function switchMeOn(value) {
           switch (value) {
             case 1:
               console.log('one');
@@ -65,7 +65,7 @@ ruleTester.run('switch-case', thePlug, {
         },
       ],
       code: `
-        function testSwitch(value) {
+        function funkySwitch(value) {
           switch (value) {
             case 1:
 
@@ -84,7 +84,7 @@ ruleTester.run('switch-case', thePlug, {
           }
         }`,
       output: `
-        function testSwitch(value) {
+        function funkySwitch(value) {
           switch (value) {
             case 1:
               console.log('one');
@@ -103,7 +103,7 @@ ruleTester.run('switch-case', thePlug, {
     {
       options: [{ max: 1 }],
       code: `
-        function testSwitch(value) {
+        function switchMeOff(value) {
           switch (value) {
             case 1:
               console.log('one');
@@ -131,7 +131,7 @@ ruleTester.run('switch-case', thePlug, {
         },
       ],
       output: `
-        function testSwitch(value) {
+        function switchMeOff(value) {
           switch (value) {
             case 1:
               console.log('one');

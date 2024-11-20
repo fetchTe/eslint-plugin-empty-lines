@@ -73,7 +73,7 @@ class NamedFoo {
   invalid: [
 
     {
-      options: [{ max: 1 }],
+      options: [{ max: 1, isWhiteSpaceEmpty: false }],
       errors: [
         {
           messageId: 'tooManyEmptyLines',
@@ -89,28 +89,48 @@ class NamedFoo {
         },
       ],
       code: `
-const Foo = class NamedFoo {
+const WinnieTheFoo = class NamedWinnieTheFoo {
 
 
-  constructor() {}
+  constructor() {
+    this.name = 'foo';
+    this.honey = 'pot';
+  }
 
 
   whoIsThere() {
 
 
 
-    return NamedFoo.name;
+    return this.name;
+  }
+
+  isWhiteSpaceReallyEmpty() {
+    
+    
+    
+    return this.honey;
   }
 }
 `,
       output: `
-const Foo = class NamedFoo {
+const WinnieTheFoo = class NamedWinnieTheFoo {
 
-  constructor() {}
+  constructor() {
+    this.name = 'foo';
+    this.honey = 'pot';
+  }
 
   whoIsThere() {
 
-    return NamedFoo.name;
+    return this.name;
+  }
+
+  isWhiteSpaceReallyEmpty() {
+    
+    
+    
+    return this.honey;
   }
 }
 `,
@@ -118,7 +138,7 @@ const Foo = class NamedFoo {
 
 
     {
-      options: [{ max: 1 }],
+      options: [{ max: 1, isWhiteSpaceEmpty: true }],
       errors: [
         {
           messageId: 'tooManyEmptyLines',
@@ -132,30 +152,56 @@ const Foo = class NamedFoo {
           messageId: 'tooManyEmptyLines',
           data: { count: 3, max: 1 },
         },
+        {
+          messageId: 'tooManyEmptyLines',
+          data: { count: 3, max: 1 },
+        },
       ],
       code: `
-class NamedFoo {
+class WinnieTheWho {
 
 
-  constructor() {}
+  constructor() {
+
+    this.name = 'who';
+    this.honey = 'pot';
+
+  }
 
 
   whoIsThere() {
 
 
 
-    return NamedFoo.name;
+    return this.name;
+  }
+
+  isWhiteSpaceReallyEmpty() {
+    
+    
+    
+    return this.honey;
   }
 }
       `,
       output: `
-class NamedFoo {
+class WinnieTheWho {
 
-  constructor() {}
+  constructor() {
+
+    this.name = 'who';
+    this.honey = 'pot';
+
+  }
 
   whoIsThere() {
 
-    return NamedFoo.name;
+    return this.name;
+  }
+
+  isWhiteSpaceReallyEmpty() {
+    
+    return this.honey;
   }
 }
       `,
@@ -170,6 +216,10 @@ class NamedFoo {
         },
         {
           messageId: 'tooManyEmptyLines',
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: 'tooManyEmptyLines',
           data: { count: 2, max: 0 },
         },
         {
@@ -178,25 +228,32 @@ class NamedFoo {
         },
       ],
       code: `
-class NamedFoo {
+class WinnieThePooh {
 
 
-  constructor() {}
+  constructor() {
+    this.name = 'pooh';
+
+    this.honey = 'pot';
+  }
 
 
   whoIsThere() {
 
 
 
-    return NamedFoo.name;
+    return this.name;
   }
 }
 `,
       output: `
-class NamedFoo {
-  constructor() {}
+class WinnieThePooh {
+  constructor() {
+    this.name = 'pooh';
+    this.honey = 'pot';
+  }
   whoIsThere() {
-    return NamedFoo.name;
+    return this.name;
   }
 }
 `,

@@ -274,7 +274,7 @@ inMyHeadAWaltzPlays()
   invalid: [
 
     {
-      options: [{ max: 0 }],
+      options: [{ max: 0, isWhiteSpaceEmpty: true}],
       errors: Array(15).fill({
         messageId: 'tooManyEmptyLines',
         data: { count: 1, max: 0 },
@@ -283,146 +283,168 @@ inMyHeadAWaltzPlays()
         data: { count: 2, max: 0 },
       })),
       code: `
-// ruleClass: a simple class definition
-class TestThatTune {
-  constructor(play = true) {
-    this.play = play
-  }
-
-  toggle(play = !this.play) {
-    this.play = play
-    return this.play
-  }
-}
-
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
-
+  const danceSteps = [];
+  
   tune.toggle();
-  // ruleFor: a for loop with an empty body
+  
+  // Fill the dance steps array using the for loop
   for (let i = 0; i < 10; i++) {
-    // Empty body for testing ruleFor
+    danceSteps.push(tune.getDanceMove(i));
   }
 
   function testFunction() {
 
-  }
-  testFunction();
-
-  // ruleIf: an IfStatement with an empty body
-  if (tune.play) {
-
-  } else if (testFunction() && tune.play) {
-
-  }
-
-  if (!tune.play) {
-
-  }
-
-  // ruleSwitch: a switch statement with empty cases
-  switch (true) {
-    // Empty switch for testing ruleSwitch
-    case true:
-      break;
-
-    default:
-
-      break;
-  }
-
-  const value = 0;
-  switch (value) {
-    case 1:
-      break;
-    case 2:
-      break;
-    // Default block for testing ruleSwitchCase
-    default:
-      break;
+    return Math.random() > 0.5 ? 'graceful' : 'elegant';
   }
   
-  try {
-    // Empty try block for testing ruleTry
-  } catch (e) {
-    // Empty catch block
-  } finally {
+  const danceStyle = testFunction();
 
-
-  }
-
-
-  // ruleWhile: a while loop with an empty body
-  let counter = 0;
-  while (counter < 5) {
-    // Empty body for testing ruleWhile
-
-
-    counter++;
-  }
-
-
-}
-inMyHeadAWaltzPlays()`,
-      output: `
-// ruleClass: a simple class definition
-class TestThatTune {
-  constructor(play = true) {
-    this.play = play
-  }
-  toggle(play = !this.play) {
-    this.play = play
-    return this.play
-  }
-}
-const inMyHeadAWaltzPlays = () => {
-  const tune = new TestThatTune();
-  tune.toggle();
-  // ruleFor: a for loop with an empty body
-  for (let i = 0; i < 10; i++) {
-    // Empty body for testing ruleFor
-  }
-  function testFunction() {
-  }
-  testFunction();
-  // ruleIf: an IfStatement with an empty body
+  // Add dance mood based on conditions
+  let mood = '';
   if (tune.play) {
+
+    mood = 'joyfully';
   } else if (testFunction() && tune.play) {
+
+    mood = 'enthusiastically';
   }
   if (!tune.play) {
+    mood = 'pensively';
   }
-  // ruleSwitch: a switch statement with empty cases
+
+  // Add dance venue based on switch
+  let venue = '';
   switch (true) {
-    // Empty switch for testing ruleSwitch
-    case true:
-      break;
-    default:
-      break;
+  case true:
+    venue = 'in the grand ballroom';
+
+    break;
+  default:
+    venue = 'under the stars';
+    break;
   }
-  const value = 0;
-  switch (value) {
-    case 1:
-      break;
-    case 2:
-      break;
-    // Default block for testing ruleSwitchCase
-    default:
-      break;
+
+  const dancers = Math.floor(Math.random() * 4) + 1;
+  let partnership = '';
+  switch (dancers) {
+  case 1:
+    partnership = 'solo';
+    break;
+
+  case 2:
+    partnership = 'as a couple';
+    break;
+
+  default:
+
+    partnership = 'in a group';
+
+    break;
   }
+
+
+  let finalPerformance = '';
   try {
-    // Empty try block for testing ruleTry
-  } catch (e) {
-    // Empty catch block
+    finalPerformance = 'The ';
+    finalPerformance += danceStyle
+    finalPerformance += ' waltz unfolds ';
+    finalPerformance += mood + ' ';
+    finalPerformance += venue + ' ';
+
+
+    finalPerformance += partnership + ' ';
+  } catch (err) {
+    console.error(err);
+    finalPerformance = 'The music plays on';
   } finally {
+    console.log('The dance concludes');
   }
-  // ruleWhile: a while loop with an empty body
+
+
+  // Create a crescendo effect
+  let intensity = '';
   let counter = 0;
   while (counter < 5) {
-    // Empty body for testing ruleWhile
+    intensity += '♪';
     counter++;
   }
-}
-inMyHeadAWaltzPlays()`,
+
+
+  return [finalPerformance, intensity, ['(', danceSteps.join(' → '), ')'].join('')].join(' ');
+};
+`.trim(),
+      output: `
+const inMyHeadAWaltzPlays = () => {
+  const tune = new TestThatTune();
+  const danceSteps = [];
+  tune.toggle();
+  // Fill the dance steps array using the for loop
+  for (let i = 0; i < 10; i++) {
+    danceSteps.push(tune.getDanceMove(i));
+  }
+  function testFunction() {
+    return Math.random() > 0.5 ? 'graceful' : 'elegant';
+  }
+  const danceStyle = testFunction();
+  // Add dance mood based on conditions
+  let mood = '';
+  if (tune.play) {
+    mood = 'joyfully';
+  } else if (testFunction() && tune.play) {
+    mood = 'enthusiastically';
+  }
+  if (!tune.play) {
+    mood = 'pensively';
+  }
+  // Add dance venue based on switch
+  let venue = '';
+  switch (true) {
+  case true:
+    venue = 'in the grand ballroom';
+    break;
+  default:
+    venue = 'under the stars';
+    break;
+  }
+  const dancers = Math.floor(Math.random() * 4) + 1;
+  let partnership = '';
+  switch (dancers) {
+  case 1:
+    partnership = 'solo';
+    break;
+  case 2:
+    partnership = 'as a couple';
+    break;
+  default:
+    partnership = 'in a group';
+    break;
+  }
+  let finalPerformance = '';
+  try {
+    finalPerformance = 'The ';
+    finalPerformance += danceStyle
+    finalPerformance += ' waltz unfolds ';
+    finalPerformance += mood + ' ';
+    finalPerformance += venue + ' ';
+    finalPerformance += partnership + ' ';
+  } catch (err) {
+    console.error(err);
+    finalPerformance = 'The music plays on';
+  } finally {
+    console.log('The dance concludes');
+  }
+  // Create a crescendo effect
+  let intensity = '';
+  let counter = 0;
+  while (counter < 5) {
+    intensity += '♪';
+    counter++;
+  }
+  return [finalPerformance, intensity, ['(', danceSteps.join(' → '), ')'].join('')].join(' ');
+};
+`.trim(),
 
     },
 

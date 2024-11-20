@@ -16,7 +16,7 @@ ruleTester.run('object', thePlug, {
     // Object expression with allowed empty lines
     {
       code: `
-        const obj = {
+        const radObject = {
           a: 1,
 
           b: 2,
@@ -28,7 +28,7 @@ ruleTester.run('object', thePlug, {
     // Object expression with no empty lines
     {
       code: `
-        const obj = {
+        const groovyObject = {
           a: 1,
           b: 2,
         };
@@ -40,7 +40,7 @@ ruleTester.run('object', thePlug, {
     {
       options: [{ max: 0 }],
       code: `
-        const obj = {
+        const righteousObject = {
           a: 1,
           nested: {
             c: 3,
@@ -54,7 +54,7 @@ ruleTester.run('object', thePlug, {
     {
       options: [{ max: 1 }],
       code: `
-        const obj = {
+        const jamminObject = {
           a: 1,
           nested: {
             c: 3,
@@ -81,7 +81,7 @@ ruleTester.run('object', thePlug, {
         },
       ],
       code: `
-        const obj = {
+        const boogieObject = {
           a: 1,
 
 
@@ -89,7 +89,7 @@ ruleTester.run('object', thePlug, {
         };
       `,
       output: `
-        const obj = {
+        const boogieObject = {
           a: 1,
 
           b: 2,
@@ -106,7 +106,7 @@ ruleTester.run('object', thePlug, {
         },
       ],
       code: `
-        const obj = {
+        const dynomiteObject = {
           a: 1,
 
 
@@ -114,7 +114,7 @@ ruleTester.run('object', thePlug, {
         };
       `,
       output: `
-        const obj = {
+        const dynomiteObject = {
           a: 1,
           b: 2,
         };
@@ -136,7 +136,7 @@ ruleTester.run('object', thePlug, {
 
       ],
       code: `
-    const obj = {
+    const funkyObject = {
       a: 1,
 
 
@@ -150,7 +150,7 @@ ruleTester.run('object', thePlug, {
     };
   `,
       output: `
-    const obj = {
+    const funkyObject = {
       a: 1,
 
       nested: {
@@ -178,7 +178,7 @@ ruleTester.run('object', thePlug, {
 
       ],
       code: `
-    const obj = {
+    const farOutObject = {
       a: 1,
 
 
@@ -192,7 +192,7 @@ ruleTester.run('object', thePlug, {
     };
   `,
       output: `
-    const obj = {
+    const farOutObject = {
       a: 1,
       nested: {
         c: 3,
@@ -219,7 +219,7 @@ ruleTester.run('object', thePlug, {
 
       ],
       code: `
-    const obj = {
+    const groovyObject = {
 
       a: 1,
       b: 2,
@@ -227,7 +227,7 @@ ruleTester.run('object', thePlug, {
     };
   `,
       output: `
-    const obj = {
+    const groovyObject = {
       a: 1,
       b: 2,
     };
@@ -237,4 +237,3 @@ ruleTester.run('object', thePlug, {
 
   ],
 });
-

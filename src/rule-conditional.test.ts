@@ -84,25 +84,25 @@ ruleTester.run('conditional', thePlug, {
         },
       ],
       code: `
-        function test() {
-          const result = condition ?
+        function conditionalFunk() {
+          const groovyResult = flyCondition ?
 
 
 
-            value1 : value2;
+            funkyValue1 : radValue2;
 
 
-          return result;
+          return groovyResult;
         }
       `,
       output: `
-        function test() {
-          const result = condition ?
+        function conditionalFunk() {
+          const groovyResult = flyCondition ?
 
-            value1 : value2;
+            funkyValue1 : radValue2;
 
 
-          return result;
+          return groovyResult;
         }
       `,
     },
@@ -120,24 +120,24 @@ ruleTester.run('conditional', thePlug, {
         },
       ],
       code: `
-        function test() {
-          const result = condition
+        function righteousConditional() {
+          const jamminResult = smoothCondition
 
 
-            ? value1
+            ? righteousValue1
 
 
 
-            : value2;
-          return result;
+            : dynomiteValue2;
+          return jamminResult;
         }
       `,
       output: `
-        function test() {
-          const result = condition
-            ? value1
-            : value2;
-          return result;
+        function righteousConditional() {
+          const jamminResult = smoothCondition
+            ? righteousValue1
+            : dynomiteValue2;
+          return jamminResult;
         }
       `,
     },

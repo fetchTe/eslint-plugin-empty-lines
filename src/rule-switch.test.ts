@@ -67,7 +67,7 @@ ruleTester.run('switch', thePlug, {
         },
       ],
       code: `
-        function testSwitch() {
+        function theOldSwitcheroo() {
           switch (variable) {
             case 1:
 
@@ -83,7 +83,7 @@ ruleTester.run('switch', thePlug, {
         }
       `,
       output: `
-        function testSwitch() {
+        function theOldSwitcheroo() {
           switch (variable) {
             case 1:
 
@@ -116,7 +116,7 @@ ruleTester.run('switch', thePlug, {
         },
       ],
       code: `
-        function testSwitch() {
+        function switchinAndSaddleStitch() {
           switch (variable) {
             case 1:
 
@@ -131,7 +131,7 @@ ruleTester.run('switch', thePlug, {
         }
       `,
       output: `
-        function testSwitch() {
+        function switchinAndSaddleStitch() {
           switch (variable) {
             case 1:
               break;

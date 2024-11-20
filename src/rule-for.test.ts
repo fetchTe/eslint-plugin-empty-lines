@@ -17,7 +17,7 @@ ruleTester.run('for', thePlug, {
       options: [{ max: 0 }],
       code: `
         const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+          for (let i = 0; i < 420; i++) {
             const item = i;
           }
         }
@@ -27,7 +27,7 @@ ruleTester.run('for', thePlug, {
       options: [{ max: 1 }],
       code: `
         const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+          for (let i = 0; i < 420; i++) {
 
             const item = i;
           }
@@ -39,7 +39,7 @@ ruleTester.run('for', thePlug, {
       options: [{ max: 1 }],
       code: `
         const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+          for (let i = 0; i < 420; i++) {
             const item = i;
 
           }
@@ -51,7 +51,7 @@ ruleTester.run('for', thePlug, {
       options: [{ max: 2 }],
       code: `
         const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+          for (let i = 0; i < 420; i++) {
 
 
             const item = i;
@@ -77,20 +77,26 @@ ruleTester.run('for', thePlug, {
         },
       ],
       code: `
-        const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+        const forPeace = () => {
+          let icount = 0;
+          for (let i = 0; i < 420; i++) {
 
 
-            const item = i;
+            icount = i + icount;
           }
+
+          return icount;
         }
       `,
       output: `
-        const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+        const forPeace = () => {
+          let icount = 0;
+          for (let i = 0; i < 420; i++) {
 
-            const item = i;
+            icount = i + icount;
           }
+
+          return icount;
         }
       `,
     },
@@ -101,23 +107,30 @@ ruleTester.run('for', thePlug, {
       errors: [
         {
           messageId: 'tooManyEmptyLines',
-          data: { count: 2, max: 0 },
+          data: { count: 3, max: 0 },
         },
       ],
       code: `
-        const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+        const forWar = () => {
+          let icount = 0;
+          for (let i = 0; i < 420; i++) {
 
 
-            const item = i;
+
+            icount = i + icount;
           }
+
+          return icount;
         }
       `,
       output: `
-        const arrow = () => {
-          for (let i = 0; i < 10; i++) {
-            const item = i;
+        const forWar = () => {
+          let icount = 0;
+          for (let i = 0; i < 420; i++) {
+            icount = i + icount;
           }
+
+          return icount;
         }
       `,
     },
@@ -135,8 +148,8 @@ ruleTester.run('for', thePlug, {
         },
       ],
       code: `
-        const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+        const forIsBefore = () => {
+          for (let i = 0; i < 420; i++) {
 
 
             const item = i;
@@ -148,8 +161,8 @@ ruleTester.run('for', thePlug, {
         }
       `,
       output: `
-        const arrow = () => {
-          for (let i = 0; i < 10; i++) {
+        const forIsBefore = () => {
+          for (let i = 0; i < 420; i++) {
             const item = i;
           }
         }

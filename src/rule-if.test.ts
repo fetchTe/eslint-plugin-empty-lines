@@ -52,7 +52,7 @@ ruleTester.run('if', thePlug, {
         },
       ],
       code: `
-        const arrow = () => {
+        const ifIShouldDieBeforeIWake = () => {
           const a = 1;
           if (a) {
 
@@ -63,7 +63,7 @@ ruleTester.run('if', thePlug, {
         }
       `,
       output: `
-        const arrow = () => {
+        const ifIShouldDieBeforeIWake = () => {
           const a = 1;
           if (a) {
 
@@ -84,7 +84,7 @@ ruleTester.run('if', thePlug, {
         },
       ],
       code: `
-        const arrow = () => {
+        const iPrayIPrayedToTheRightGod = () => {
           const a = 1;
           if (a) {
 
@@ -95,7 +95,7 @@ ruleTester.run('if', thePlug, {
         }
       `,
       output: `
-        const arrow = () => {
+        const iPrayIPrayedToTheRightGod = () => {
           const a = 1;
           if (a) {
             return a + 1
