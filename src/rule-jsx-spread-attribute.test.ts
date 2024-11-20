@@ -111,11 +111,11 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -147,7 +147,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -188,7 +188,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -221,7 +221,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -254,7 +254,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -287,11 +287,11 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 3, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 4, max: 0 },
         },
       ],
@@ -330,15 +330,15 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 0, inline: '' }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 3, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 4, max: 0 },
         },
       ],
@@ -379,11 +379,11 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 1, inline: '' }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 3, max: 1 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 4, max: 1 },
         },
       ],
@@ -424,11 +424,11 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       options: [{ max: 2, inline: '' }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 3, max: 2 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 4, max: 2 },
         },
       ],

@@ -87,7 +87,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -162,7 +162,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0, inline: '' }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -185,19 +185,19 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0, inline: '   ' }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
       ],

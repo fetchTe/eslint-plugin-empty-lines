@@ -262,11 +262,11 @@ type YourType = {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
       ],

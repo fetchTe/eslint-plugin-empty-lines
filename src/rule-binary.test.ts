@@ -103,11 +103,11 @@ ruleTester.run('binary', thePlug, {
       options: [{ max: 0, inline: true}],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -133,7 +133,7 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
       options: [{ max: 0, inline: true}],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -158,7 +158,7 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
       options: [{ max: 1, inline: true}],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 3, max: 1 },
         },
       ],
@@ -185,19 +185,19 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
       options: [{ max: 0, inline: true}],
       errors: [
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
         {
-          messageId: MID_DEFAULT,
+          messageId: MID_INLINE_SOFT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -247,8 +247,8 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
     {
       options: [{max: 0, inline: true}],
       errors: [
-        {messageId: MID_DEFAULT, data: {count: 2, max: 0}},
-        {messageId: MID_DEFAULT, data: {count: 3, max: 0}},
+        {messageId: MID_INLINE_SOFT, data: {count: 2, max: 0}},
+        {messageId: MID_INLINE_SOFT, data: {count: 3, max: 0}},
       ],
 
       code: `
