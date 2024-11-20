@@ -1,4 +1,9 @@
 import {
+  MID_DEFAULT,
+  MID_INLINE_HARD,
+  MID_INLINE_SOFT,
+} from './_utils_';
+import {
   RuleTester,
 } from 'eslint';
 import plugin from './index';
@@ -276,10 +281,10 @@ inMyHeadAWaltzPlays()
     {
       options: [{ max: 0, isWhiteSpaceEmpty: true}],
       errors: Array(15).fill({
-        messageId: 'tooManyEmptyLines',
+        messageId: MID_DEFAULT,
         data: { count: 1, max: 0 },
       }).concat(Array(4).fill({
-        messageId: 'tooManyEmptyLines',
+        messageId: MID_DEFAULT,
         data: { count: 2, max: 0 },
       })),
       code: `

@@ -1,4 +1,9 @@
 import {
+  MID_DEFAULT,
+  MID_INLINE_HARD,
+  MID_INLINE_SOFT,
+} from './_utils_';
+import {
   RuleTester,
 } from 'eslint';
 import plugin from './index';
@@ -100,11 +105,11 @@ ruleTester.run('import', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -146,11 +151,11 @@ ruleTester.run('import', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
       ],

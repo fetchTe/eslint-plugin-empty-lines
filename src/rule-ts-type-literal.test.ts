@@ -1,3 +1,8 @@
+import {
+  MID_DEFAULT,
+  MID_INLINE_HARD,
+  MID_INLINE_SOFT,
+} from './_utils_';
 import tsParser from '@typescript-eslint/parser';
 import {
   RuleTester,
@@ -69,11 +74,11 @@ type ImTheType = {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -99,11 +104,11 @@ type GetYourType = {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -129,19 +134,19 @@ const yourType: {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -169,11 +174,11 @@ type YourType = {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -203,11 +208,11 @@ type YourType = {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],

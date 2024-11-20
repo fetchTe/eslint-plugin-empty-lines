@@ -1,4 +1,9 @@
 import {
+  MID_DEFAULT,
+  MID_INLINE_HARD,
+  MID_INLINE_SOFT,
+} from './_utils_';
+import {
   RuleTester,
 } from 'eslint';
 import plugin from './index';
@@ -82,7 +87,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0, inline: true }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -108,19 +113,19 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -157,7 +162,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0, inline: '' }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -180,19 +185,19 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0, inline: '   ' }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -225,7 +230,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 1 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 4, max: 1 },
         },
       ],
@@ -262,15 +267,15 @@ give me a break
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -370,7 +375,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
@@ -402,7 +407,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -439,7 +444,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
       ],
@@ -468,7 +473,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 1 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 3, max: 1 },
         },
       ],
@@ -501,7 +506,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 1 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 2, max: 1 },
         },
       ],
@@ -537,7 +542,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
       options: [{ max: 0 }],
       errors: [
         {
-          messageId: 'tooManyEmptyLines',
+          messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
         },
       ],
