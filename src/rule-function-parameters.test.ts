@@ -1,8 +1,3 @@
-import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './_utils_';
 /**                                                                       @about
 @warn - in ecmaVersion pre 2017, trailing commas cause parsing errors
 
@@ -12,10 +7,12 @@ function test(
   const a = 1;
   return a;
 }
-
-
-@example
 ***                                                                           */
+import {
+  MID_DEFAULT,
+  MID_INLINE_HARD,
+  MID_INLINE_SOFT,
+} from './rule';
 import {
   RuleTester,
 } from 'eslint';
