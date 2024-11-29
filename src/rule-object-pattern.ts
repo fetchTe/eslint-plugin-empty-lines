@@ -1,7 +1,7 @@
 /**                                                                       @about
 @targ: ObjectPattern interface
 @tbit: aka an object assignment `const {a,z} = obj`
-@alias: [ObjectAssignment]
+@alias: [object-assignment]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

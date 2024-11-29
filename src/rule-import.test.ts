@@ -1,11 +1,11 @@
 import {
+  RuleTester,
+} from 'eslint';
+import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
-import {
-  RuleTester,
-} from 'eslint';
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({

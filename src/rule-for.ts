@@ -1,29 +1,29 @@
+/**                                                                       @about
+@tbit: includes: `for`, `for...in`, and `for...of`
+@note: includes: `for`, `for...in`, and `for...of`
+@targ: ForStatement, ForOfStatement, ForInStatement
+@docs: [ForStatement, ForOfStatement, ForInStatement]
+***                                                                           */
 import {
-  PKG_NAME,
-  checkEmptyLines,
+  checkRule,
   createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+} from './rule';
 
-const forRule = createNewRule({
-  name: `${PKG_NAME}-for` as const,
-  id: 'for',
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+const ruleForStatement = createNewRule({
+  id: 'for-statement',
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
     ForStatement(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
     },
     ForInStatement(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
     },
     ForOfStatement(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default forRule;
-
+export default ruleForStatement;

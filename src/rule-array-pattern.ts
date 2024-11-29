@@ -1,7 +1,7 @@
 /**                                                                       @about
 @targ: ArrayPattern interface
 @tbit: aka an array assignment `const [a, b, c] = array;`
-@alias: [ArrayAssignment]
+@alias: [array-assignment]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

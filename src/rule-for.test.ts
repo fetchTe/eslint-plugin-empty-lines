@@ -1,11 +1,11 @@
 import {
+  RuleTester,
+} from 'eslint';
+import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
-import {
-  RuleTester,
-} from 'eslint';
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
@@ -15,9 +15,12 @@ const ruleTester = new RuleTester({
 // stops silly ts from complainin'
 const thePlug = plugin.rules['for'] as never;
 
-// most cases should be coved
 ruleTester.run('for', thePlug, {
   valid: [
+
+    // -------------------------------------------------------------------------
+    // @id::for
+    // -------------------------------------------------------------------------
     {
       options: [{ max: 0 }],
       code: `
@@ -39,7 +42,6 @@ ruleTester.run('for', thePlug, {
         }
       `,
     },
-
     {
       options: [{ max: 1 }],
       code: `
@@ -51,7 +53,6 @@ ruleTester.run('for', thePlug, {
         }
       `,
     },
-
     {
       options: [{ max: 2 }],
       code: `
@@ -63,6 +64,70 @@ ruleTester.run('for', thePlug, {
 
 
           }
+        }
+      `,
+    },
+
+
+    // -------------------------------------------------------------------------
+    // @id::for...of
+    // -------------------------------------------------------------------------
+    {
+      options: [{ max: 1 }],
+      code: `
+        function test() {
+          const iterable = [1, 2, 3];
+          for (const value of iterable) {
+            console.log(value);
+
+          }
+        }
+      `,
+    },
+    // whitespace empty lines
+    {
+      options: [{ max: 0, isWhiteSpaceEmpty: false }],
+      code: `
+        function test() {
+          const iterable = [1, 2, 3];
+          for (const value of iterable) {
+            
+            
+            console.log(value);
+          }
+        }`,
+    },
+
+
+    // -------------------------------------------------------------------------
+    // @id::for...in statement
+    // -------------------------------------------------------------------------
+    {
+      options: [{ max: 1 }],
+      code: `
+        function test() {
+          const obj = { a: 1, b: 2 };
+          let sum = 0;
+
+          for (const key in obj) {
+            sum += obj[key];
+          }
+
+          return sum;
+        }
+      `,
+    },
+    // No empty lines inside for...in
+    {
+      options: [{ max: 0 }],
+      code: `
+        function test() {
+          const obj = { a: 1, b: 2 };
+          let sum = 0;
+          for (const key in obj) {
+            sum += obj[key];
+          }
+          return sum;
         }
       `,
     },
@@ -83,25 +148,25 @@ ruleTester.run('for', thePlug, {
       ],
       code: `
         const forPeace = () => {
-          let icount = 0;
+          let ipeace = 0;
           for (let i = 0; i < 420; i++) {
 
 
-            icount = i + icount;
+            ipeace = i + ipeace;
           }
 
-          return icount;
+          return ipeace;
         }
       `,
       output: `
         const forPeace = () => {
-          let icount = 0;
+          let ipeace = 0;
           for (let i = 0; i < 420; i++) {
 
-            icount = i + icount;
+            ipeace = i + ipeace;
           }
 
-          return icount;
+          return ipeace;
         }
       `,
     },
@@ -112,30 +177,136 @@ ruleTester.run('for', thePlug, {
       errors: [
         {
           messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
+          data: { count: 2, max: 0 },
         },
       ],
       code: `
-        const forWar = () => {
-          let icount = 0;
-          for (let i = 0; i < 420; i++) {
+        const forHate = () => {
+          const ihate = [1, 2, 3];
+          for (const hate of ihate) {
+            console.log(hate);
 
 
-
-            icount = i + icount;
           }
 
-          return icount;
+          return null;
         }
       `,
       output: `
-        const forWar = () => {
-          let icount = 0;
-          for (let i = 0; i < 420; i++) {
-            icount = i + icount;
+        const forHate = () => {
+          const ihate = [1, 2, 3];
+          for (const hate of ihate) {
+            console.log(hate);
           }
 
-          return icount;
+          return null;
+        }
+      `,
+    },
+
+    {
+      options: [{ max: 1 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 2, max: 1 },
+        },
+      ],
+      code: `
+        const forLove = () => {
+          const ilove = { a: 1, b: 2, c: 3 };
+
+          for (const love in ilove) {
+
+
+            console.log("love: " + ilove[key]);
+          }
+          return true;
+        }
+      `,
+      output: `
+        const forLove = () => {
+          const ilove = { a: 1, b: 2, c: 3 };
+
+          for (const love in ilove) {
+
+            console.log("love: " + ilove[key]);
+          }
+          return true;
+        }
+      `,
+    },
+
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 2, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      // @id::3:239
+      code: `
+        const forAll = () => {
+          const ilove = { a: 1, b: 2, c: 3 };
+          const ihate = [1, 2, 3];
+          for (const hate of ihate) {
+            console.log("hate: " + hate);
+
+            for (const love in ilove) {
+
+
+              console.log("love: " + ilove[love]);
+
+              for (let i = 0; i < 3; i++) {
+                console.log("me  : " + i);
+
+              }
+
+              break
+            }
+
+          }
+
+          return true;
+        }
+      `,
+      output: `
+        const forAll = () => {
+          const ilove = { a: 1, b: 2, c: 3 };
+          const ihate = [1, 2, 3];
+          for (const hate of ihate) {
+            console.log("hate: " + hate);
+            for (const love in ilove) {
+              console.log("love: " + ilove[love]);
+              for (let i = 0; i < 3; i++) {
+                console.log("me  : " + i);
+              }
+              break
+            }
+          }
+
+          return true;
         }
       `,
     },
@@ -177,211 +348,4 @@ ruleTester.run('for', thePlug, {
 
   ],
 
-});
-
-
-// for in
-ruleTester.run('for', thePlug, {
-  valid: [
-    // for...in statement
-    {
-      options: [{ max: 1 }],
-      code: `
-        function test() {
-          const obj = { a: 1, b: 2 };
-          let sum = 0;
-
-          for (const key in obj) {
-            sum += obj[key];
-          }
-
-          return sum;
-        }
-      `,
-    },
-    // No empty lines inside for...in
-    {
-      options: [{ max: 0 }],
-      code: `
-        function test() {
-          const obj = { a: 1, b: 2 };
-          let sum = 0;
-          for (const key in obj) {
-            sum += obj[key];
-          }
-          return sum;
-        }
-      `,
-    },
-
-
-  ],
-
-
-  invalid: [
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
-        function test() {
-          const obj = { a: 1, b: 2 };
-          for (const key in obj) {
-            console.log(key, obj[key]);
-
-
-
-            // More code inside loop
-          }
-        }
-      `,
-      output: `
-        function test() {
-          const obj = { a: 1, b: 2 };
-          for (const key in obj) {
-            console.log(key, obj[key]);
-
-            // More code inside loop
-          }
-        }
-      `,
-    },
-
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
-        function test() {
-          const obj = { a: 1, b: 2 };
-
-
-
-          for (const key in obj) {
-
-
-
-            console.log(key, obj[key]);
-          }
-        }
-      `,
-      output: `
-        function test() {
-          const obj = { a: 1, b: 2 };
-
-
-
-          for (const key in obj) {
-            console.log(key, obj[key]);
-          }
-        }
-      `,
-    },
-
-  ],
-
-});
-
-// for of
-ruleTester.run('for', thePlug, {
-  valid: [
-    {
-      options: [{ max: 1 }],
-      code: `
-        function test() {
-          const iterable = [1, 2, 3];
-          for (const value of iterable) {
-            console.log(value);
-
-          }
-        }
-      `,
-    },
-    // whitespace empty lines
-    {
-      options: [{ max: 0, isWhiteSpaceEmpty: false }],
-      code: `
-        function test() {
-          const iterable = [1, 2, 3];
-          for (const value of iterable) {
-            
-            
-            console.log(value);
-          }
-        }`,
-    },
-
-
-  ],
-
-  invalid: [
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
-        function test() {
-          const iterable = [1, 2, 3];
-          for (const value of iterable) {
-            console.log(value);
-
-
-          }
-        }
-      `,
-      output: `
-        function test() {
-          const iterable = [1, 2, 3];
-          for (const value of iterable) {
-            console.log(value);
-
-          }
-        }
-      `,
-    },
-
-    {
-      // whitespace non-empty
-      options: [{ max: 1, isWhiteSpaceEmpty: true }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
-        function test() {
-          const iterable = [1, 2, 3];
-          for (const value of iterable) {
-            console.log(value);
-            
-            
-
-          }
-        }
-      `,
-      output: `
-        function test() {
-          const iterable = [1, 2, 3];
-          for (const value of iterable) {
-            console.log(value);
-            
-          }
-        }
-      `,
-    },
-
-  ],
 });

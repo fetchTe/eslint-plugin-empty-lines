@@ -2,7 +2,7 @@ import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
+} from './rule';
 import {
   RuleTester,
 } from 'eslint';
@@ -518,5 +518,3 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
 
 
 });
-
-

@@ -1,31 +1,35 @@
+/**                                                                       @about
+@tbit: typescript definition of BinaryExpression (`&&`, `??`, `||`)
+@note: implements the typescript definition of BinaryExpression and includes
+       LogicalExpression: `&&`, `??`, `||`
+@targ: BinaryExpression interface, LogicalExpression interface
+@alt: [BinaryExpression, LogicalExpression]
+@docs: [BinaryExpression, LogicalExpression]
+***                                                                           */
 import {
-  PKG_NAME,
-  checkEmptyLines,
+  checkRule,
   createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+} from './rule';
 
-const binaryRule = createNewRule({
-  name: `${PKG_NAME}-binary` as const,
-  id: 'binary expression',
-  options: {max: 0},
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+const ruleBinaryExpression = createNewRule({
+  id: 'binary-expression',
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
     BinaryExpression(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
+    },
+    ArrowFunctionExpression(node) {
+      checkRule(node.body, context, processedRanges, opts);
     },
     // @implements: typescript def of BinaryExpression
     LogicalExpression(node) {
       (node.operator === '&&'
       || node.operator === '??'
       || node.operator === '||')
-      && checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      &&  checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default binaryRule;
-
+export default ruleBinaryExpression;

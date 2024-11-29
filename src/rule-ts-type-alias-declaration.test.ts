@@ -2,7 +2,7 @@ import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
+} from './rule';
 import tsParser from '@typescript-eslint/parser';
 import {
   RuleTester,
@@ -21,10 +21,10 @@ const ruleTester = new RuleTester({
   },
 });
 // stops silly ts from complainin'
-const thePlug = plugin.rules['ts-type-literal'] as never;
+const thePlug = plugin.rules['ts-type-alias-declaration'] as never;
 
 
-ruleTester.run('ts-type-literal', thePlug, {
+ruleTester.run('ts-type-alias-declaration', thePlug, {
   valid: [
     {
       options: [{ max: 1 }],
@@ -121,13 +121,12 @@ export type ImASubType<A, Id extends Key> = A & {
   __type__: Id;
 
 };
-      `,
+`,
       output: `
 export type ImASubType<A, Id extends Key> = A & {
   __type__: Id;
-
 };
-      `,
+`,
     },
 
 
@@ -149,12 +148,12 @@ type YourType = 'age'
   | 'sex'
 
   | 'location';
-      `,
+`,
       output: `
 type YourType = 'age'
   | 'sex'
   | 'location';
-      `,
+`,
     },
 
 
@@ -229,7 +228,7 @@ type YourType = {
       errors: [
         {
           messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
+          data: { count: 2, max: 0 },
         },
         {
           messageId: MID_DEFAULT,
@@ -237,26 +236,64 @@ type YourType = {
         },
       ],
       code: `
-type YourType = {
+type YourType = {  age: number; }
 
-  age: number;
-
-  }
 
   & { sex: string; }
 
   & { location: string; };
       `,
       output: `
-type YourType = {
-  age: number;
-  }
+type YourType = {  age: number; }
+  & { sex: string; }
+  & { location: string; };
+      `,
+    },
+
+
+    {
+      options: [{ max: -1, inline: true }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 4, max: -1 },
+        },
+      ],
+      code: `
+type YourType = {  age: number; }
+
 
   & { sex: string; }
 
   & { location: string; };
       `,
+      output: `
+type YourType = {  age: number; } & { sex: string; } & { location: string; };
+      `,
     },
+
+
+    {
+      options: [{ max: 0, inline: true }],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 2, max: 0 },
+        },
+      ],
+      code: `
+type YourType = {  age: number; }
+
+
+  & { sex: string; }
+  & { location: string; };
+      `,
+      output: `
+type YourType = {  age: number; } & { sex: string; }
+  & { location: string; };
+      `,
+    },
+
 
     {
       options: [{ max: 0, inline: true }],
@@ -271,22 +308,14 @@ type YourType = {
         },
       ],
       code: `
-type YourType = {
-
-  age: number;
-
-  }
-
-  & { sex: string; }
-
-  & { location: string; };
-      `,
-      output: `
 type YourType = { age: number; }
 
-  & { sex: string; }
+  | { sex: string; }
 
-  & { location: string; };
+  | { location: string; };
+      `,
+      output: `
+type YourType = { age: number; } | { sex: string; } | { location: string; };
       `,
     },
 

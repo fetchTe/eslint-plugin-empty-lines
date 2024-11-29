@@ -1,29 +1,26 @@
+/**                                                                       @about
+@targ: ImportDeclaration interface, ImportExpression interface
+@tbit: convenience/rule - targets `ImportDeclaration` and `ImportExpression`
+@note: convenience/rule - targets `ImportDeclaration` and `ImportExpression`
+@docs: [ImportDeclaration, ImportExpression]
+***                                                                           */
 import {
-  PKG_NAME,
-  checkEmptyLines,
+  checkRule,
   createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+} from './rule';
 
-const importAssignmentRule = createNewRule({
-  name: `${PKG_NAME}-import` as const,
-  id: 'import',
-  options: {max: 0},
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+const ruleImportDeclaration = createNewRule({
+  id: 'import-declaration',
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
-    // import {} from 'mod';
     ImportDeclaration(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
     },
-    // import('mod', { assert: { type: 'json' } });
     ImportExpression(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default importAssignmentRule;
-
+export default ruleImportDeclaration;

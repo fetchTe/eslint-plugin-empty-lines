@@ -2,7 +2,7 @@ import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
+} from './rule';
 import tsParser from '@typescript-eslint/parser';
 import {
   RuleTester,
@@ -21,10 +21,10 @@ const ruleTester = new RuleTester({
   },
 });
 // stops silly ts from complainin'
-const thePlug = plugin.rules['ts-type-literal'] as never;
+const thePlug = plugin.rules['ts-interface-declaration'] as never;
 
 
-ruleTester.run('ts-type-literal', thePlug, {
+ruleTester.run('ts-interface-declaration', thePlug, {
   valid: [
     {
       options: [{ max: 1 }],
@@ -119,6 +119,7 @@ interface SpaceShip extends PirateShip {
   fuelType: string;
   lasers: number;
 }
+
       `,
     },
 

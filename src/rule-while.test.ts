@@ -1,11 +1,11 @@
 import {
+  RuleTester,
+} from 'eslint';
+import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
-import {
-  RuleTester,
-} from 'eslint';
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
@@ -14,7 +14,6 @@ const ruleTester = new RuleTester({
 
 // stops silly ts from complainin'
 const thePlug = plugin.rules['while'] as never;
-
 
 ruleTester.run('while', thePlug, {
   valid: [
@@ -29,6 +28,17 @@ ruleTester.run('while', thePlug, {
             i++;
           }
         }
+      `,
+    },
+    {
+      options: [{ max: 1 }],
+      code: `
+let i = 0;
+do {
+  console.log(i);
+
+  i++;
+} while (i < 5);
       `,
     },
     // whitespace empty lines
@@ -50,6 +60,7 @@ ruleTester.run('while', thePlug, {
 
 
   ],
+
 
   invalid: [
     {
@@ -86,6 +97,37 @@ ruleTester.run('while', thePlug, {
         }
       `,
     },
+
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+let doThe = 0;
+do {
+
+  console.log('dew: ' + i);
+
+  i++;
+} while (i < 5);
+`,
+      output: `
+let doThe = 0;
+do {
+  console.log('dew: ' + i);
+  i++;
+} while (i < 5);
+`,
+    },
+
     // whitespace non-empty lines
     {
       options: [{ max: 1, isWhiteSpaceEmpty: true }],
@@ -117,5 +159,66 @@ ruleTester.run('while', thePlug, {
         }
       `,
     },
+
+
+    {
+      options: [{ max: 1}],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 2, max: 1 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 2, max: 1 },
+        },
+      ],
+      code: `
+const clap = () => {
+
+  let x = 10;
+  do {
+    do {
+      console.log("Inner loop -> do you feel", x);
+
+
+      x--;
+    } while(x > 7);
+
+
+    console.log("Outer loop -> like i do", x);
+    x -= 2;
+  } while(x > 0);
+
+
+
+}
+
+      `,
+      output: `
+const clap = () => {
+
+  let x = 10;
+  do {
+    do {
+      console.log("Inner loop -> do you feel", x);
+
+      x--;
+    } while(x > 7);
+
+    console.log("Outer loop -> like i do", x);
+    x -= 2;
+  } while(x > 0);
+
+
+
+}
+
+      `,
+    },
+
+
   ],
+
+
 });

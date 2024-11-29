@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: ArrayExpression interface
-@alias: [Array]
+@alias: [array]
 @tbit: the proper/fancy name for an array `['wine']`
 @docs:
 #### AST Spec Signature (typescript-eslint)

@@ -2,7 +2,7 @@ import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
+} from './rule';
 import {
   RuleTester,
 } from 'eslint';
@@ -29,7 +29,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
       options: [{ max: 0 }],
       code: `
       const ZeroTolerance = () => {
-        return (<div><p>Keep it compact!</p></div>);
+        return (<><p>Keep it compact!</p></>);
       };
       `,
     },
@@ -38,10 +38,10 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
       code: `
       const SingleBreakAllowed = () => {
         return (
-          <header>
+          <>
 
             <h1>Welcome to Single Break Zone</h1>
-          </header>
+          </>
         );
       };
       `,
@@ -79,6 +79,293 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
   ],
 
   invalid: [
+
+
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: -1 },
+        },
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 2, max: -1 },
+        },
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: -1 },
+        },
+      ],
+      code: `
+      const SpacingNightmareInlineHard = () =>
+        (
+          <
+
+          >
+
+            <
+
+
+              >
+              <
+              >
+                <p className="spacing-errors">we got issue - inline hard</p>
+              </>
+            </>
+          </>
+        );
+      `,
+      output: `
+      const SpacingNightmareInlineHard = () =>
+        (
+          <>
+
+            <>
+              <>
+                <p className="spacing-errors">we got issue - inline hard</p>
+              </>
+            </>
+          </>
+        );
+      `,
+    },
+
+    {
+      options: [{ max: 0, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 2, max: 0 },
+        },
+      ],
+      code: `
+      const SpacingNightmareInlineSoft = () =>
+        (
+          <
+
+          >
+
+            <
+
+
+              >
+              <
+              >
+                <p className="spacing-errors">we got issue - inline hard</p>
+              </>
+            </>
+          </>
+        );
+      `,
+      output: `
+      const SpacingNightmareInlineSoft = () =>
+        (
+          <>
+
+            <>
+              <
+              >
+                <p className="spacing-errors">we got issue - inline hard</p>
+              </>
+            </>
+          </>
+        );
+      `,
+    },
+
+
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: -1 },
+        },
+      ],
+      code: `
+      const OneExtraLine = () => (
+        <
+
+        div
+        className="yolo"
+
+        >
+          <
+
+          >This should be cleaned up.</
+
+          >
+        </div
+
+        >
+      );
+      `,
+      output: `
+      const OneExtraLine = () => (
+        <
+
+        div
+        className="yolo"
+
+        >
+          <>Thisshouldbecleanedup.</
+
+          >
+        </div
+
+        >
+      );
+      `,
+    },
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 2, max: -1 },
+        },
+      ],
+      code: `
+      const DoubleTrouble = () => (
+        <
+
+
+          >
+          <p className="over-spaced">Too much breathing room here.</p>
+        </>
+      );
+      `,
+      output: `
+      const DoubleTrouble = () => (
+        <>
+          <p className="over-spaced">Too much breathing room here.</p>
+        </>
+      );
+      `,
+    },
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: -1 },
+        },
+      ],
+      code: `
+      function ExcessivelyVerbose() {
+        return (
+          <main>
+
+            <
+
+            >
+
+              <h3
+
+              >Too spaced out.</h3
+
+              >
+            </>
+          </main>
+        );
+      }
+      `,
+      output: `
+      function ExcessivelyVerbose() {
+        return (
+          <main>
+
+            <>
+
+              <h3
+
+              >Too spaced out.</h3
+
+              >
+            </>
+          </main>
+        );
+      }
+      `,
+    },
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 3, max: -1 },
+        },
+      ],
+      code: `
+      const TripleMess = () => (
+        <footer
+
+
+
+          id="footer">
+
+          <
+
+
+
+          >Line discipline is lacking.</>
+        </footer>
+      );
+      `,
+      output: `
+      const TripleMess = () => (
+        <footer
+
+
+
+          id="footer">
+
+          <>Linedisciplineislacking.</>
+        </footer>
+      );
+      `,
+    },
+
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 2, max: -1 },
+        },
+      ],
+      code: `
+      const OverzealousGaps = () =>
+        <div
+
+
+          id="too-much-space">
+          <
+
+
+          >Trim the fat!</>
+        </div>;
+      `,
+      output: `
+      const OverzealousGaps = () =>
+        <div
+
+
+          id="too-much-space">
+          <>Trimthefat!</>
+        </div>;
+      `,
+    },
+
+
+/**                                                                  @non-inline
+@desc: non-inline
+***                                                                           */
     {
       options: [{ max: 0 }],
       errors: [
@@ -267,52 +554,8 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </div>;
       `,
     },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
-      const SpacingNightmare = () =>
-        (
-          <
-
-
-
-          >
-
-            <
-
-
-
-              >
-              <p className="spacing-errors">More than one issue!</p>
-            </>
-          </>
-        );
-      `,
-      output: `
-      const SpacingNightmare = () =>
-        (
-          <
-
-          >
-
-            <
-
-              >
-              <p className="spacing-errors">More than one issue!</p>
-            </>
-          </>
-        );
-      `,
-    },
+  
   ],
+
+
 });

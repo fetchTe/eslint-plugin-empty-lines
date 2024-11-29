@@ -2,7 +2,7 @@ import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
-} from './_utils_';
+} from './rule';
 import {
   RuleTester,
 } from 'eslint';
@@ -19,11 +19,32 @@ const ruleTester = new RuleTester({
   },
 });
 
+
+
 // stops silly ts from complainin'
 const thePlug = plugin.rules['call-expression'] as never;
 
 ruleTester.run('call-expression', thePlug, {
   valid: [
+    {
+      options: [{ max: 0 }],
+      code: `
+function add(a, b) {
+    return a + b;
+}
+let sum = add(5, 3);
+      `,
+    },
+    {
+      options: [{ max: 1 }],
+      code: `
+const addin = (a, b) => a + b;
+
+let sum = addin(5,
+
+3);
+      `,
+    },
     {
       options: [{ max: 0 }],
       code: `
@@ -64,6 +85,56 @@ ruleTester.run('call-expression', thePlug, {
   ],
 
   invalid: [
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+      const tofu = (i) => i + '. so kool.';
+      tofu(
+
+        'this is a call expression'
+
+      );
+      `,
+      output: `
+      const tofu = (i) => i + '. so kool.';
+      tofu(
+        'this is a call expression'
+      );
+      `,
+    },
+
+    {
+      options: [{ max: 0, inline: true }],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+const addin = (a, b) => a + b;
+
+const sumin = addin(5,
+
+3);
+      `,
+      output: `
+const addin = (a, b) => a + b;
+
+const sumin = addin(5, 3);
+      `,
+    },
+
     {
       options: [{ max: 0 }],
       errors: [

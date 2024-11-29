@@ -1,25 +1,39 @@
-import {
-  PKG_NAME,
-  checkEmptyLines,
-  createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+/**                                                                       @about
+@tbit: targets `export {these, typesOf, exporters}`
+@tbit: modified version of `ExportNamedDeclaration` that only targets `ExportSpecifier`
+      and ignores others like `VariableDeclaration` and `ExportNamedDeclaration`
+@targ: ExportNamedDeclaration ExportSpecifier
+@alt: [ExportNamedDeclaration]
+@docs:
+#### AST Spec Signature (typescript-eslint)
 
-const importAssignmentRule = createNewRule({
-  name: `${PKG_NAME}-import` as const,
-  id: 'import',
-  options: {max: 0},
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+**Full Name:** ExportNamedDeclaration type > ExportSpecifier type
+**Signature:**
+
+```typescript
+export type ExportNamedDeclaration = ExportNamedDeclarationWithoutSourceWithMultiple | ExportNamedDeclarationWithoutSourceWithSingle | ExportNamedDeclarationWithSource;
+```
+
+```typescript
+export type ExportSpecifier = ExportSpecifierWithIdentifierLocal | ExportSpecifierWithStringOrLiteralLocal;
+```
+
+***                                                                           */
+import {
+  checkRule,
+  createNewRule,
+} from './rule';
+
+const ruleExportNamedDeclaration = createNewRule({
+  id: 'export-named-declaration',
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
     ExportNamedDeclaration(node) {
-      node.specifiers.length > 1
-        && checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      node.specifiers.length > 0
+        && checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default importAssignmentRule;
-
+export default ruleExportNamedDeclaration;

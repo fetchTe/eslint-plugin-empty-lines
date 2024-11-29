@@ -1,23 +1,38 @@
-import {
-  PKG_NAME,
-  checkEmptyLines,
-  createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+/**                                                                       @about
+@targ: SwitchCase interface
+@docs:
+#### AST Spec Signature (typescript-eslint)
 
-const switchRule = createNewRule({
-  name: `${PKG_NAME}-switch-case` as const,
+**Full Name:** SwitchCase interface
+**Signature:**
+
+```typescript
+export interface SwitchCase extends BaseNode 
+```
+**Extends:** BaseNode
+
+**Properties:**
+
+| Property   | Modifiers | Type                      | Description |
+| ---------- | --------- | ------------------------- | ----------- |
+| consequent |           | Statement                 |             |
+| test       |           | Expression \| null        |             |
+| type       |           | AST_NODE_TYPES.SwitchCase |             |
+***                                                                           */
+import {
+  checkRule,
+  createNewRule,
+} from './rule';
+
+const ruleSwitchCase = createNewRule({
   id: 'switch-case',
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
     SwitchCase(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default switchRule;
-
+export default ruleSwitchCase;

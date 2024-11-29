@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: TryStatement interface
-@alias: [Try]
+@alias: [try]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

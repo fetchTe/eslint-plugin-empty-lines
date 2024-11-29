@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: ReturnStatement interface
-@alias: [Return]
+@alias: [return]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

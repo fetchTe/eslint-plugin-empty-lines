@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: IfStatement interface
-@alias: [If]
+@alias: [if]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

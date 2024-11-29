@@ -19,13 +19,13 @@ const thePlug = plugin.rules['function'] as never;
 ruleTester.run('function', thePlug, {
   valid: [
     {
+      options: [{ max: 0 }],
       code: `
         const arrow = () => {
           const a = 1;
           return a;
         }
       `,
-      options: [{ max: 0 }],
     },
     {
       options: [{ max: 1 }],

@@ -1,7 +1,7 @@
 /**                                                                       @about
 @targ: ConditionalExpression interface
 @tbit: Conditional (ternary) operator
-@alias: [Ternary]
+@alias: [ternary]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

@@ -1,26 +1,27 @@
+/**                                                                       @about
+@targ: DoWhileStatement, WhileStatement
+@tbit: convenience/rule - targets `while` and `do...while`
+@note: convenience/rule - targets`DoWhileStatement` and `WhileStatement`
+@alt: [DoWhileStatement, WhileStatement]
+@docs: [DoWhileStatement, WhileStatement]
+***                                                                           */
 import {
-  PKG_NAME,
-  checkEmptyLines,
+  checkRule,
   createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+} from './rule';
 
-const whileRule = createNewRule({
-  name: `${PKG_NAME}-while` as const,
-  id: 'while',
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+const ruleWhileStatement = createNewRule({
+  id: 'while-statement',
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
-    WhileStatement(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
-    },
     DoWhileStatement(node) {
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts);
+      checkRule(node, context, processedRanges, opts);
+    },
+    WhileStatement(node) {
+      checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default whileRule;
-
+export default ruleWhileStatement;

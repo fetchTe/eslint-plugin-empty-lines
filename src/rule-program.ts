@@ -1,26 +1,42 @@
-import {
-  PKG_NAME,
-  checkEmptyLines,
-  createNewRule,
-  getDefaultOpts,
-} from './_utils_';
+/**                                                                       @about
+@tbit: targets whole file (two _entire_ milliseconds faster than default rule)
+@note: this rule targets the entire program, well rather, the entire file.
+@targ: Program interface
+@docs:
+#### AST Spec Signature (typescript-eslint)
 
-const programRule = createNewRule({
-  name: `${PKG_NAME}-program` as const,
+**Full Name:** Program interface
+**Signature:**
+
+```typescript
+export interface Program extends NodeOrTokenData 
+```
+**Extends:** NodeOrTokenData
+
+**Properties:**
+
+| Property   | Modifiers | Type                   | Description |
+| ---------- | --------- | ---------------------- | ----------- |
+| body       |           | ProgramStatement       |             |
+| comments   |           | Comment \| undefined   |             |
+| sourceType |           | 'module' \| 'script'   |             |
+| tokens     |           | Token \| undefined     |             |
+| type       |           | AST_NODE_TYPES.Program |             |
+***                                                                           */
+import {
+  checkRule,
+  createNewRule,
+} from './rule';
+
+const ruleProgram = createNewRule({
   id: 'program',
-}, (context, [options]) => {
-  const sourceCode = context.getSourceCode();
-  const opts = getDefaultOpts(options);
-  const processedRanges = new Set<number>();
+}, (context, [opts]) => {
+  const processedRanges: number[] = [];
   return {
     Program(node) {
-      const start = node.loc.start.line;
-      // to avoid out of range error
-      const end = node.loc.end.line - 1;
-      checkEmptyLines(node, sourceCode, context.report, processedRanges, opts, start, end);
+      checkRule(node, context, processedRanges, opts);
     },
   };
 });
 
-export default programRule;
-
+export default ruleProgram;
