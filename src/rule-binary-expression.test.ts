@@ -1,0 +1,281 @@
+import {
+  MID_DEFAULT,
+  MID_INLINE_HARD,
+  MID_INLINE_SOFT,
+} from './_utils_';
+import {
+  RuleTester,
+} from 'eslint';
+import plugin from './index';
+
+const ruleTester = new RuleTester({
+  languageOptions: { ecmaVersion: 2021 },
+});
+
+// stops silly ts from complainin'
+const thePlug = plugin.rules['binary-expression'] as never;
+
+// inline make sense here
+ruleTester.run('binary-expression', thePlug, {
+  valid: [
+
+    // No empty lines around binary expressions
+    {
+      options: [{ max: 0, inline: true}],
+      code: `
+        function test() {
+          const a = 1
+          + 2;
+          const b = 1 + 2;
+          return a + b;
+        }
+      `,
+    },
+
+    {
+      options: [{ max: 1, inline: true}],
+      code: `
+        function test() {
+          const a = 1
+
+          + 2;
+          const b = 1 + 2;
+          return a + b;
+        }
+      `,
+    },
+
+    // No empty lines around binary expressions
+    {
+      options: [{ max: 0 }],
+      code: `
+        function test() {
+          const a = 1
+          + 2;
+          const b = 1 + 2;
+          return a + b;
+        }
+      `,
+    },
+
+    {
+      options: [{ max: 1 }],
+      code: `
+        function test() {
+          const a = 1
+
+          + 2;
+          const b = 1 + 2;
+          return a + b;
+        }
+      `,
+    },
+
+
+
+  ],
+
+
+  invalid: [
+
+
+    // Empty lines around binary expressions inside a function, exceeding the maximum
+    {
+      options: [{ max: 0, inline: true}],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
+  const kool = 1
+
+  / thanosSnap;
+  return thanosSnap
+
+    + andRatatat;
+}
+      `,
+      output: `
+const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
+  const kool = 1 / thanosSnap;
+  return thanosSnap + andRatatat;
+}
+      `,
+    },
+
+    {
+      options: [{ max: 0, inline: true}],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 2, max: 0 },
+        },
+      ],
+      code: `
+        function binaryBoogie() {
+          const groovyVar = 1
+
+
+          + 2;
+          return groovyVar;
+        }
+      `,
+      output: `
+        function binaryBoogie() {
+          const groovyVar = 1 + 2;
+          return groovyVar;
+        }
+      `,
+    },
+
+    {
+      options: [{ max: 1, inline: true}],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 3, max: 1 },
+        },
+      ],
+      code: `
+        function radBinary() {
+          const jamminVar = 1
+
+
+
+          + 2;
+          return jamminVar;
+        }
+      `,
+      output: `
+        function radBinary() {
+          const jamminVar = 1
+          + 2;
+          return jamminVar;
+        }
+      `,
+    },
+
+    // handles multiple binary expressions with extra newlines in between.
+    {
+      options: [{max: 0, inline: true}],
+      errors: [
+        {messageId: MID_INLINE_SOFT, data: {count: 2, max: 0}},
+        {messageId: MID_INLINE_SOFT, data: {count: 3, max: 0}},
+      ],
+
+      code: `
+function funkyMath() {
+  const stellarVar = 1 + 2
+
+
+  + 3
+
+
+
+  / 4;
+}      
+      `,
+      output: `
+function funkyMath() {
+  const stellarVar = 1 + 2 + 3 / 4;
+}      
+      `,
+    },
+  
+
+    // Empty lines around binary expressions inside a function, exceeding the maximum
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 2, max: 0 },
+        },
+      ],
+      code: `
+        function binaryBoogie() {
+          const groovyVar = 1
+
+
+          + 2;
+          return groovyVar;
+        }
+      `,
+      output: `
+        function binaryBoogie() {
+          const groovyVar = 1
+          + 2;
+          return groovyVar;
+        }
+      `,
+    },
+
+    {
+      options: [{ max: 1 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 3, max: 1 },
+        },
+      ],
+      code: `
+        function radBinary() {
+          const jamminVar = 1
+
+
+
+          + 2;
+          return jamminVar;
+        }
+      `,
+      output: `
+        function radBinary() {
+          const jamminVar = 1
+
+          + 2;
+          return jamminVar;
+        }
+      `,
+    },
+
+
+
+    // handles multiple binary expressions with extra newlines in between.
+    {
+      options: [{max: 0}],
+      errors: [
+        {messageId: MID_DEFAULT, data: {count: 2, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 3, max: 0}},
+      ],
+
+      code: `
+function funkyMath() {
+  const stellarVar = 1 + 2
+
+
+  + 3
+
+
+
+  / 4;
+}      
+      `,
+      output: `
+function funkyMath() {
+  const stellarVar = 1 + 2
+  + 3
+  / 4;
+}      
+      `,
+    },
+  ],
+
+});
+
