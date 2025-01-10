@@ -1,5 +1,6 @@
 /**                                                                       @about
 @targ: BinaryExpression interface
+@tbit: the maths (`+`, `-`, `\`, `*`)
 @alt: [Binary]
 @docs:
 #### AST Spec Signature (typescript-eslint)

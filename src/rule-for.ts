@@ -1,6 +1,6 @@
 /**                                                                       @about
-@tbit: includes: `for`, `for...in`, and `for...of`
-@note: includes: `for`, `for...in`, and `for...of`
+@tbit: includes: [`for`](./docs/for-statement.md), [`for...in`](./docs/for-in-statement.md), and [`for...of`](./docs/for-of-statement.md)
+@note: includes: [`for`](./for-statement.md), [`for...in`](./for-in-statement.md), and [`for...of`](./for-of-statement.md)
 @targ: ForStatement, ForOfStatement, ForInStatement
 @docs: [ForStatement, ForOfStatement, ForInStatement]
 ***                                                                           */

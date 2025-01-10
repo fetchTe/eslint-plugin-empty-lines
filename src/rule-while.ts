@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: DoWhileStatement, WhileStatement
-@tbit: convenience/rule - targets `while` and `do...while`
+@tbit: convenience/rule - targets`DoWhileStatement` and `WhileStatement`
 @note: convenience/rule - targets`DoWhileStatement` and `WhileStatement`
 @alt: [DoWhileStatement, WhileStatement]
 @docs: [DoWhileStatement, WhileStatement]

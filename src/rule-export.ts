@@ -1,6 +1,6 @@
 /**                                                                       @about
 @tbit: targets `export {these, typesOf, exporters}`
-@tbit: modified version of `ExportNamedDeclaration` that only targets `ExportSpecifier`
+@notes: modified version of `ExportNamedDeclaration` that only targets `ExportSpecifier`
       and ignores others like `VariableDeclaration` and `ExportNamedDeclaration`
 @targ: ExportNamedDeclaration ExportSpecifier
 @alt: [ExportNamedDeclaration]

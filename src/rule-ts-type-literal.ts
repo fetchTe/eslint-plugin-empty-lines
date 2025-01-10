@@ -1,4 +1,5 @@
 /**                                                                       @about
+@alias: [ts-type]
 @targ: TSTypeLiteral interface
 @docs:
 #### AST Spec Signature (typescript-eslint)

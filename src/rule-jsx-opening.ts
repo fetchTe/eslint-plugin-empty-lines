@@ -1,6 +1,6 @@
 /**                                                                       @about
-@tbit: includes both `JSXOpeningElement` and `JSXOpeningFragment`
-@note: includes both `JSXOpeningElement` and `JSXOpeningFragment`
+@tbit: convenience/rule - targets `JSXOpeningElement` and `JSXOpeningFragment`
+@note: convenience/rule - targets `JSXOpeningElement` and `JSXOpeningFragment`
 @targ: JSXOpeningElement, JSXOpeningFragment
 @docs: [JSXOpeningElement, JSXOpeningFragment]
 ***                                                                           */

@@ -1,8 +1,6 @@
 /**                                                                       @about
-@tbit: a function that is not hoisted and can be named or anonymous
-@note: this rule only targets the `BlockStatement` that `ArrowFunctionExpression`
-       with direct `ArrayExpression` bodies are exempt from this rule. It's
-       also intended to be used in conjunction with the `/function-parameters` rule
+@tbit: a non-hoisted function that is named or anonymous
+@alt: [function]
 @targ: FunctionExpression interface
 @docs:
 #### AST Spec Signature (typescript-eslint)

@@ -3,7 +3,7 @@
 @tbit: targets the `BlockStatement` (body) of all functions
 @note: targets the `BlockStatement` (body) of `FunctionDeclaration`,
       `FunctionExpression`, and `ArrowFunctionExpression` and can/should be used
-       with both the `/function-parameters` and `/return` rules
+       with both the `function-parameters` and `return` rules
 @alt: [ArrowFunctionExpression, FunctionExpression, FunctionDeclaration]
 @docs: [ArrowFunctionExpression, FunctionExpression, FunctionDeclaration]
 ***                                                                           */

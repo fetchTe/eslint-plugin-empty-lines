@@ -1,5 +1,6 @@
 /**                                                                       @about
 @targ: FunctionDeclaration type
+@alt: [function]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 

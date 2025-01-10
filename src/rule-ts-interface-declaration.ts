@@ -1,4 +1,5 @@
 /**                                                                       @about
+@alias: [ts-interface]
 @targ: TSInterfaceDeclaration interface
 @docs:
 #### AST Spec Signature (typescript-eslint)

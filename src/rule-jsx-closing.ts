@@ -1,6 +1,6 @@
 /**                                                                       @about
-@tbit: includes both `JSXClosingElement` and `JSXClosingFragment`
-@note: includes both `JSXClosingElement` and `JSXClosingFragment`
+@tbit: convenience/rule - targets `JSXClosingElement` and `JSXClosingFragment`
+@note: convenience/rule - targets `JSXClosingElement` and `JSXClosingFragment`
 @targ: JSXClosingElement, JSXClosingFragment
 @docs: [JSXClosingElement, JSXClosingFragment]
 ***                                                                           */

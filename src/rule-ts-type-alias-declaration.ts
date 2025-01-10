@@ -1,8 +1,7 @@
 /**                                                                       @about
+@alias: [ts-type]
 @tbit: anything that starts with `type`
-
 @note: targets anything that starts with `type`
-
 @targ: TSTypeAliasDeclaration interface
 @docs:
 #### AST Spec Signature (typescript-eslint)

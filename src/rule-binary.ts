@@ -1,5 +1,5 @@
 /**                                                                       @about
-@tbit: typescript definition of BinaryExpression (`&&`, `??`, `||`)
+@tbit: typescript definition of BinaryExpression (maths, plus `&&`, `??`, `||`)
 @note: implements the typescript definition of BinaryExpression and includes
        LogicalExpression: `&&`, `??`, `||`
 @targ: BinaryExpression interface, LogicalExpression interface
@@ -27,7 +27,7 @@ const ruleBinaryExpression = createNewRule({
       (node.operator === '&&'
       || node.operator === '??'
       || node.operator === '||')
-      &&  checkRule(node, context, processedRanges, opts);
+      && checkRule(node, context, processedRanges, opts);
     },
   };
 });

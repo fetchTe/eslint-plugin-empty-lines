@@ -1,12 +1,12 @@
 /**                                                                       @about
-@tbit: designed to work work in tandem with the `/function` rule
-@note: designed to work work in tandem with the `/function` rule rule
+@tbit: designed to work work in tandem with the `function` rule
+@note: designed to work work in tandem with the `function` rule
        implementation which targets the `BlockStatement`
 @targ: FunctionDeclaration (Parameters), FunctionExpression (Parameters), ArrowFunctionExpression (Parameters)
 @docs:
 #### No AST Spec Signature
 
-This is custom rule designed to work work in tandem with the `/function` rule
+This is custom rule designed to work work in tandem with the `function` rule
 implementation which targets the `BlockStatement`.
 
 ***                                                                           */
