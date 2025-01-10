@@ -1,5 +1,6 @@
 /**                                                                       @about
 @targ: SwitchStatement interface
+@alias: [switch]
 @docs:
 #### AST Spec Signature (typescript-eslint)
 
@@ -22,7 +23,7 @@ export interface SwitchStatement extends BaseNode
 import {
   checkRule,
   createNewRule,
-} from '../rule';
+} from './rule';
 
 const ruleSwitchStatement = createNewRule({
   id: 'switch-statement',
