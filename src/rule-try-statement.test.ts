@@ -14,9 +14,8 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['try-statement'] as never;
 
 ruleTester.run('try-statement', thePlug, {
-  valid: [
-    {
-      code: `
+  valid: [{
+    code: `
         function tryCatcharoo() { 
           try {
             const a = 1;
@@ -27,10 +26,10 @@ ruleTester.run('try-statement', thePlug, {
           }
         }
       `,
-      options: [{ max: 1 }],
-    },
-    {
-      code: `
+    options: [{ max: 1 }],
+  },
+  {
+    code: `
         function safeCatcher() {
           try {
             // some code
@@ -42,20 +41,15 @@ ruleTester.run('try-statement', thePlug, {
           console.log('outside')
         }
       `,
-      options: [{ max: 1 }],
-    },
-
-  ],
-  invalid: [
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+    options: [{ max: 1 }],
+  }],
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function tryHarder() {
           try {
             const a = 1;
@@ -67,7 +61,7 @@ ruleTester.run('try-statement', thePlug, {
           }
         }
       `,
-      output: `
+    output: `
         function tryHarder() {
           try {
             const a = 1;
@@ -78,26 +72,24 @@ ruleTester.run('try-statement', thePlug, {
           }
         }
       `,
+  },
+
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
         function catchMeIfYouCan() {
           try {
             const a = 1;
@@ -111,7 +103,7 @@ ruleTester.run('try-statement', thePlug, {
           }
         }
       `,
-      output: `
+    output: `
         function catchMeIfYouCan() {
           try {
             const a = 1;
@@ -121,9 +113,7 @@ ruleTester.run('try-statement', thePlug, {
           }
         }
       `,
-    },
-
-  ],
+  }],
 
 
 });

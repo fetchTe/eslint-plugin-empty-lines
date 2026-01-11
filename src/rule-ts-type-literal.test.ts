@@ -24,64 +24,58 @@ const thePlug = plugin.rules['ts-type-literal'] as never;
 
 
 ruleTester.run('ts-type-literal', thePlug, {
-  valid: [
-    {
-      options: [{ max: 1 }],
-      code: `
+  valid: [{
+    options: [{ max: 1 }],
+    code: `
 const obj: {
   name: string;
 
   age: number;
 };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
 const obj: {
   name: string;
   age: number;
 };
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
 type ImTheType = {
   name: string;
 
   age: number;
 };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
 type ImTheType = {
   name: string;
   age: number;
 };
       `,
+  }],
+
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-  ],
-
-
-  invalid: [
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 type GetYourType = {
   age: number;
 
@@ -90,28 +84,26 @@ type GetYourType = {
   location: string;
 };
       `,
-      output: `
+    output: `
 type GetYourType = {
   age: number;
   sex: string;
   location: string;
 };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 const yourType: {
   age: number;
 
@@ -120,36 +112,34 @@ const yourType: {
   location: string;
 } = {};
       `,
-      output: `
+    output: `
 const yourType: {
   age: number;
   sex: string;
   location: string;
 } = {};
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 type YourType = {
 
   inception: { age: number; }
@@ -160,28 +150,26 @@ type YourType = {
 
 };
       `,
-      output: `
+    output: `
 type YourType = {
   inception: { age: number; }
              & { sex: string; }
              & { location: string; };
 };
       `,
+  },
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 type YourType = {
 
   age: number;
@@ -192,7 +180,7 @@ type YourType = {
 
   & { location: string; };
       `,
-      output: `
+    output: `
 type YourType = {
   age: number;
   }
@@ -201,21 +189,19 @@ type YourType = {
 
   & { location: string; };
       `,
+  },
+
+  {
+    options: [{ max: 0, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
-
     {
-      options: [{ max: 0, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 type YourType = {
 
   age: number;
@@ -226,17 +212,14 @@ type YourType = {
 
   & { location: string; };
       `,
-      output: `
+    output: `
 type YourType = { age: number; }
 
   & { sex: string; }
 
   & { location: string; };
       `,
-    },
-
-
-  ],
+  }],
 
 
 });

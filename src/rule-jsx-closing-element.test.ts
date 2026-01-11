@@ -20,10 +20,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['jsx-closing-element'] as never;
 
 ruleTester.run('jsx-closing-element', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const KeepItSingle = () => {
         return (<div>
 
@@ -32,10 +31,10 @@ ruleTester.run('jsx-closing-element', thePlug, {
         </div>)
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function NoEmptyLinesHere() {
         return <div
           class=".test"
@@ -45,10 +44,10 @@ ruleTester.run('jsx-closing-element', thePlug, {
         >
       }
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const JustEnough = () => (
         <div
           class=".test"
@@ -62,19 +61,15 @@ ruleTester.run('jsx-closing-element', thePlug, {
         >
       );
       `,
-    },
-  ],
+  }],
 
-  invalid: [
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -88,7 +83,7 @@ ruleTester.run('jsx-closing-element', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -98,21 +93,19 @@ ruleTester.run('jsx-closing-element', thePlug, {
         </div>)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -128,7 +121,7 @@ ruleTester.run('jsx-closing-element', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -138,21 +131,19 @@ ruleTester.run('jsx-closing-element', thePlug, {
         </div>)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: true}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 4, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 4, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div
 
@@ -173,7 +164,7 @@ ruleTester.run('jsx-closing-element', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div
 
@@ -187,21 +178,19 @@ ruleTester.run('jsx-closing-element', thePlug, {
         </div >)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
 const Other = <div
 
 >
@@ -216,7 +205,7 @@ const Other = <div
 
         >;
       `,
-      output: `
+    output: `
 const Other = <div
 
 >
@@ -226,75 +215,67 @@ const Other = <div
 
         </div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
 
 
         >;
       `,
-      output: `
+    output: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
 
 
         >;`,
-      output: `
+    output: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div>;`,
-    },
+  },
 
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></
 
         div>
       };
       `,
-      output: `
+    output: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></div>
       };
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 6, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 6, max: -1 },
+    }],
+    code: `
       const OverLimit = () =>
 
         <
@@ -314,7 +295,7 @@ const Other = <div
 
         >;
       `,
-      output: `
+    output: `
       const OverLimit = () =>
 
         <
@@ -327,17 +308,15 @@ const Other = <div
           <h3>Exceeded Empty Lines</h3>
         </div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -357,7 +336,7 @@ const Other = <div
         );
       }
       `,
-      output: `
+    output: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -373,22 +352,20 @@ const Other = <div
         );
       }
       `,
+  },
+
+
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
     },
-
-
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       function AnotherExcess() {
 
         return (<section>
@@ -401,7 +378,7 @@ const Other = <div
         /section>);
       }
       `,
-      output: `
+    output: `
       function AnotherExcess() {
 
         return (<section>
@@ -410,21 +387,19 @@ const Other = <div
         </section>);
       }
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InMyLines = () => {
         return (<section>
 
@@ -436,7 +411,7 @@ const Other = <div
         /section>);
       };
       `,
-      output: `
+    output: `
       const InMyLines = () => {
         return (<section>
 
@@ -444,7 +419,5 @@ const Other = <div
         </section>);
       };
       `,
-    },
-
-  ],
+  }],
 });

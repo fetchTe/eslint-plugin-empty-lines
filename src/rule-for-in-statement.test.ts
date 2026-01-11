@@ -44,54 +44,45 @@ ruleTester.run('for-in-statement', thePlug, {
           return sum;
         }
       `,
-    },
+    }],
 
 
-  ],
-
-
-  invalid: [
-
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
         let str = ''
         for (const key in { i: 1, love: 2, foo: 3 }) {
           str += (key + ';')
 
         }
       `,
-      output: `
+    output: `
         let str = ''
         for (const key in { i: 1, love: 2, foo: 3 }) {
           str += (key + ';')
         }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
         let loop = ''
         for (const key in { me: 1, right: 1, round: 1}) {
 
@@ -101,24 +92,22 @@ ruleTester.run('for-in-statement', thePlug, {
 
         }
       `,
-      output: `
+    output: `
         let loop = ''
         for (const key in { me: 1, right: 1, round: 1}) {
           loop += key;
           loop += ';';
         }
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
         function forIn() {
           const obj = { a: 1, b: 2 };
           for (const key in obj) {
@@ -135,7 +124,7 @@ ruleTester.run('for-in-statement', thePlug, {
           }
         }
       `,
-      output: `
+    output: `
         function forIn() {
           const obj = { a: 1, b: 2 };
           for (const key in obj) {
@@ -150,17 +139,15 @@ ruleTester.run('for-in-statement', thePlug, {
           }
         }
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 0 },
+    }],
+    code: `
         function florin() {
 
 
@@ -172,7 +159,7 @@ ruleTester.run('for-in-statement', thePlug, {
           }
         }
       `,
-      output: `
+    output: `
         function florin() {
 
 
@@ -181,18 +168,16 @@ ruleTester.run('for-in-statement', thePlug, {
           }
         }
       `,
-    },
+  },
 
 
-    {
-      name: 'doc1',
-      options: [{ max: 0}],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-      ],
-      code: `
+  {
+    name: 'doc1',
+    options: [{ max: 0}],
+    errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } }],
+    code: `
 const forLoopMyForLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
 
@@ -205,7 +190,7 @@ const forLoopMyForLoop = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyForLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
     // 6flags 4ev3r
@@ -215,17 +200,15 @@ const forLoopMyForLoop = () => {
   }
 };
 `,
-    },
+  },
 
-    {
-      name: 'doc2',
-      options: [{ max: 0, whiteSpaceIsEmpty: true }],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-      ],
-      code: `
+  {
+    name: 'doc2',
+    options: [{ max: 0, whiteSpaceIsEmpty: true }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } }],
+    code: `
 const forLoopMyLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
 
@@ -239,7 +222,7 @@ const forLoopMyLoop = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
     for (const loopDeLoop of rollerCoaster[i]) {
@@ -250,13 +233,13 @@ const forLoopMyLoop = () => {
   }
 };
 `,
-    },
+  },
 
-    {
-      name: 'doc3',
-      options: [{ max: 1 }],
-      errors: [{messageId: MID_DEFAULT, data: { count: 2, max: 1 } }],
-      code: `
+  {
+    name: 'doc3',
+    options: [{ max: 1 }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 2, max: 1 } }],
+    code: `
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];
   for (const item of rollerCoaster) {
@@ -273,7 +256,7 @@ const forLoopMyLoopReverse = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];
   for (const item of rollerCoaster) {
@@ -289,9 +272,6 @@ const forLoopMyLoopReverse = () => {
   }
 };
 `,
-    },
-
-
-  ],
+  }],
 
 });

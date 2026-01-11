@@ -15,11 +15,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['class-body'] as never;
 
 ruleTester.run('class-body', thePlug, {
-  valid: [
-
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
 const Foo = class NamedFoo {
   constructor() {}
   whoIsThere() {
@@ -27,11 +25,11 @@ const Foo = class NamedFoo {
   }
 }
 `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
 const Foo = class NamedFoo {
   constructor() {}
 
@@ -42,10 +40,10 @@ const Foo = class NamedFoo {
   }
 }
 `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
 class NamedFoo {
   constructor() {}
   whoIsThere() {
@@ -53,10 +51,10 @@ class NamedFoo {
   }
 }
 `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
 class NamedFoo {
 
   constructor() {}
@@ -67,31 +65,24 @@ class NamedFoo {
   }
 }
 `,
+  }],
+
+
+  invalid: [{
+    options: [{ max: 1, whiteSpaceIsEmpty: false }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
     },
-
-
-  ],
-
-
-  invalid: [
-
     {
-      options: [{ max: 1, whiteSpaceIsEmpty: false }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
 const WinnieTheFoo = class NamedWinnieTheFoo {
 
 
@@ -116,7 +107,7 @@ const WinnieTheFoo = class NamedWinnieTheFoo {
   }
 }
 `,
-      output: `
+    output: `
 const WinnieTheFoo = class NamedWinnieTheFoo {
 
   constructor() {
@@ -137,30 +128,28 @@ const WinnieTheFoo = class NamedWinnieTheFoo {
   }
 }
 `,
+  },
+
+
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: true }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
     },
-
-
     {
-      options: [{ max: 1, whiteSpaceIsEmpty: true }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
 class WinnieTheWho {
 
 
@@ -187,7 +176,7 @@ class WinnieTheWho {
   }
 }
       `,
-      output: `
+    output: `
 class WinnieTheWho {
 
   constructor() {
@@ -208,61 +197,56 @@ class WinnieTheWho {
   }
 }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
-class WinnieThePooh {
-
-
-  constructor() {
-    this.name = 'pooh';
-
-    this.honey = 'pot';
-  }
-
-
-  whoIsThere() {
-
-
-
-    return this.name;
-  }
-}
-`,
-      output: `
-class WinnieThePooh {
-  constructor() {
-    this.name = 'pooh';
-    this.honey = 'pot';
-  }
-  whoIsThere() {
-    return this.name;
-  }
-}
-`,
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 0 },
+    }],
+    code: `
+class WinnieThePooh {
 
 
-  ],
+  constructor() {
+    this.name = 'pooh';
+
+    this.honey = 'pot';
+  }
+
+
+  whoIsThere() {
+
+
+
+    return this.name;
+  }
+}
+`,
+    output: `
+class WinnieThePooh {
+  constructor() {
+    this.name = 'pooh';
+    this.honey = 'pot';
+  }
+  whoIsThere() {
+    return this.name;
+  }
+}
+`,
+  }],
 
 });

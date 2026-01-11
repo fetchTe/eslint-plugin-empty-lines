@@ -15,8 +15,7 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['arrow-function-expression'] as never;
 
 ruleTester.run('arrow-function-expression', thePlug, {
-  valid: [
-    {
+  valid: [{
       options: [{ max: 0 }],
       code: `
         const arrow = () => {
@@ -145,22 +144,18 @@ code: `
           3
         ]);
       `,
-    },
-  ],
+    }],
 
-  invalid: [
-    {
+  invalid: [{
       options: [{ max: 0 }],
-      errors: [
-        {
+      errors: [{
           messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
         {
           messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
-        },
-      ],
+        }],
       code: `
         // ArrowFunctionExpression targets the entire expression
         // unlike the /function rule which only targets the BlockStatement
@@ -186,12 +181,10 @@ code: `
 
     {
       options: [{ max: 1 }],
-      errors: [
-        {
+      errors: [{
           messageId: MID_DEFAULT,
           data: { count: 2, max: 1 },
-        },
-      ],
+        }],
       code: `
         const arrow = () => {
           const pharaoh = 1;
@@ -211,16 +204,14 @@ code: `
 
     {
       options: [{ max: 0 }],
-      errors: [
-        {
+      errors: [{
           messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
         },
         {
           messageId: MID_DEFAULT,
           data: { count: 2, max: 0 },
-        },
-      ],
+        }],
       code: `
         const nested = () => {
           const sparrow = () => {
@@ -247,12 +238,10 @@ code: `
 
     {
       options: [{ max: 1 }],
-      errors: [
-        {
+      errors: [{
           messageId: MID_DEFAULT,
           data: { count: 2, max: 1 },
-        },
-      ],
+        }],
       code: `
         const sombrero = [1, 2, 3].map((num) => {
           const arrow = num * 2;
@@ -272,12 +261,10 @@ code: `
 
     {
       options: [{ max: 0, whiteSpaceIsEmpty: true }],
-      errors: [
-        {
+      errors: [{
           messageId: MID_DEFAULT,
           data: { count: 1, max: 0 },
-        },
-      ],
+        }],
       code: `
         const marrow = () => {
           const arrow = 1;
@@ -291,6 +278,5 @@ code: `
           return arrow;
         }
       `,
-    },
-  ],
+    }],
 });

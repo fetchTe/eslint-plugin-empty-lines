@@ -28,10 +28,8 @@ ruleTester.run('binary', thePlug, {
       name: 'doc1',
 
       options: [{max: 0}],
-      errors: [
-        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
-        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
-      ],
+      errors: [{messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}}],
 
       code: `
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
@@ -51,10 +49,8 @@ const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
     {
       name: 'doc2',
       options: [{ max: 1}],
-      errors: [
-        { messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-        { messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-      ],
+      errors: [{ messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+        { messageId: MID_DEFAULT, data: { count: 2, max: 1 } }],
       code: `
       const radicalBinary = (isVariable = 1) => isVariable
 
@@ -76,10 +72,8 @@ const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
     {
       name: 'doc3',
       options: [{max:0, inline: ' '}],
-      errors: [
-        {messageId: MID_INLINE_SOFT, data: {count: 1, max: 0}},
-        {messageId: MID_INLINE_SOFT, data: {count: 1, max: 0}},
-      ],
+      errors: [{messageId: MID_INLINE_SOFT, data: {count: 1, max: 0}},
+        {messageId: MID_INLINE_SOFT, data: {count: 1, max: 0}}],
 
       code: `
 const tooTrue = (t = 0) => {
@@ -127,9 +121,7 @@ const negativeNotNancy = (n = 0) => {
     return ~(((n|0x1F)<<2)^((n&0xFF)>>1)^((n^0xF)|0x1F)^(n>>>2))+1;
 };
 `,
-    },
-
-  ],
+    }],
 
 });
 
@@ -287,9 +279,7 @@ ruleTester.run('binary', thePlug, {
           return a;
         }
       `,
-    },
-
-  ],
+    }],
 
 
   invalid: [
@@ -298,16 +288,14 @@ ruleTester.run('binary', thePlug, {
     // Empty lines around binary expressions inside a function, exceeding the maximum
     {
       options: [{ max: 0, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_INLINE_SOFT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_INLINE_SOFT,
+        data: { count: 1, max: 0 },
+      }],
       code: `
 const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
   const kool = 1
@@ -328,12 +316,10 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
 
     {
       options: [{ max: 0}],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 3, max: 0 },
+      }],
       code: `
 const pleaseDontEatMyLoc = (thanosSnap = 0) => {
   const loc = thanosSnap
@@ -361,12 +347,10 @@ const pleaseDontEatMyLoc = (thanosSnap = 0) => {
 
     {
       options: [{ max: 0, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_INLINE_SOFT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         function binaryBoogie() {
           const groovyVar = 1
@@ -410,24 +394,22 @@ const tooTrue = (t = 10) => {
 
     {
       options: [{ max: 0, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_INLINE_SOFT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_INLINE_SOFT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_INLINE_SOFT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_INLINE_SOFT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         function righteousBinary(funkyArg = null) {
           const dynomiteVar = 1
@@ -472,12 +454,10 @@ const tooTrue = (t = 10) => {
     // Empty lines around binary expressions inside a function, exceeding the maximum
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         function binaryBoogie() {
           const groovyVar = 1
@@ -498,12 +478,10 @@ const tooTrue = (t = 10) => {
 
     {
       options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 3, max: 1 },
+      }],
       code: `
         function radBinary() {
           const jamminVar = 1
@@ -526,24 +504,22 @@ const tooTrue = (t = 10) => {
 
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         function righteousBinary(funkyArg = null) {
           const dynomiteVar = 1
@@ -593,10 +569,8 @@ const tooTrue = (t = 10) => {
     // handles multiple binary expressions with extra newlines in between.
     {
       options: [{max: 0}],
-      errors: [
-        {messageId: MID_DEFAULT, data: {count: 2, max: 0}},
-        {messageId: MID_DEFAULT, data: {count: 3, max: 0}},
-      ],
+      errors: [{messageId: MID_DEFAULT, data: {count: 2, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 3, max: 0}}],
 
       code: `
 function funkyMath() {
@@ -622,15 +596,13 @@ function funkyMath() {
 
     {
       options: [{max: 0}],
-      errors: [
+      errors: [{messageId: MID_DEFAULT, data: {count: 1, max: 0}},
         {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
         {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
         {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
         {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
         {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
-        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
-        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
-      ],
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}}],
 
       code: `
 const theFourthWallIsZero = (i4 = 4) =>
@@ -665,9 +637,7 @@ const theFourthWallIsZero = (i4 = 4) =>
   % 5 || i4);
 
 `,
-    },
-
-  ],
+    }],
 
 });
 

@@ -23,10 +23,9 @@ const thePlug = plugin.rules['jsx-expression-container'] as never;
 
 
 ruleTester.run('jsx-expression-container', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const ZeroTolerance = () => {
         return (
           <div>
@@ -35,10 +34,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       const SingleBreakAllowed = () => {
         return (
           <div>
@@ -49,10 +48,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const JustEnoughRoom = () => (
         <div>
           {
@@ -64,10 +63,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function MinimalistExpression() {
         return (
           <>
@@ -77,20 +76,15 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-    },
-  ],
+  }],
 
-  invalid: [
-
-    {
-      options: [{ max: 0, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 0, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const BreakMyLine = () => {
         return <div>
           {/*
@@ -99,36 +93,34 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>;
       }
       `,
-      output: `
+    output: `
       const BreakMyLine = () => {
         return <div>
           {/* No Breaks */}
         </div>;
       }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const SticksAndStones = () => {
         return <div>
           {
@@ -143,7 +135,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>;
       }
       `,
-      output: `
+    output: `
       const SticksAndStones = () => {
         return <div>
           {
@@ -154,18 +146,16 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>;
       }
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const TrulyEmpty = () => <inside>
           {
 
@@ -173,34 +163,32 @@ ruleTester.run('jsx-expression-container', thePlug, {
           }
         </inside>;
       `,
-      output: `
+    output: `
       const TrulyEmpty = () => <inside>
           {}
         </inside>;
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: '   ' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: '   ' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const BreakMyStars = () => {
         return <div>
           {
@@ -215,25 +203,23 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>;
       }
       `,
-      output: `
+    output: `
       const BreakMyStars = () => {
         return <div>
           {   /*   With Thrice The Space   */   }
         </div>;
       }
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 4, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 4, max: 1 },
+    }],
+    code: `
       const MiddleBreak = () => {
         return <div>
           {/*
@@ -248,7 +234,7 @@ give me a break
         </div>;
       }
       `,
-      output: `
+    output: `
       const MiddleBreak = () => {
         return <div>
           {/*
@@ -260,62 +246,57 @@ give me a break
         </div>;
       }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
-      const CmtMyCode = () => {
-        return <div>
-
-          {/*
-
-          Messy comment
-
-          <p>Clean thisCode</p>
-
-          */}
-
-        </div>;
-      }
-      `,
-      output: `
-      const CmtMyCode = () => {
-        return <div>
-
-          {/*
-          Messy comment
-          <p>Clean thisCode</p>
-          */}
-
-        </div>;
-      }
-      `,
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
+      const CmtMyCode = () => {
+        return <div>
 
-  ],
+          {/*
+
+          Messy comment
+
+          <p>Clean thisCode</p>
+
+          */}
+
+        </div>;
+      }
+      `,
+    output: `
+      const CmtMyCode = () => {
+        return <div>
+
+          {/*
+          Messy comment
+          <p>Clean thisCode</p>
+          */}
+
+        </div>;
+      }
+      `,
+  }],
 
 });
 
 ruleTester.run('jsx-expression-container', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const ZeroTolerance = () => {
         return (
           <div>
@@ -324,10 +305,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       const SingleBreakAllowed = () => {
         return (
           <div>
@@ -338,10 +319,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const JustEnoughRoom = () => (
         <div>
           {
@@ -353,10 +334,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function MinimalistExpression() {
         return (
           <>
@@ -366,19 +347,15 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-    },
-  ],
+  }],
 
-  invalid: [
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const ExtraSpace = () => {
         return (
           <div>
@@ -390,7 +367,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-      output: `
+    output: `
       const ExtraSpace = () => {
         return (
           <div>
@@ -401,16 +378,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const OverTheLimit = () => (
         <div>
           {/* AndTheLine */}
@@ -425,7 +400,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-      output: `
+    output: `
       const OverTheLimit = () => (
         <div>
           {/* AndTheLine */}
@@ -438,16 +413,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const WayTooMuch = () => (
         <div>
           {
@@ -458,7 +431,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-      output: `
+    output: `
       const WayTooMuch = () => (
         <div>
           {
@@ -467,16 +440,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
       const ExpressionError = () => (
         <>
           {
@@ -489,7 +460,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </>
       );
       `,
-      output: `
+    output: `
       const ExpressionError = () => (
         <>
           {
@@ -500,16 +471,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       function ComplexContainer() {
         return (
           <div>
@@ -523,7 +492,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-      output: `
+    output: `
       function ComplexContainer() {
         return (
           <div>
@@ -536,16 +505,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineTooMuch = () =>
         <div>
           {
@@ -554,7 +521,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
           }
         </div>;
       `,
-      output: `
+    output: `
       const InlineTooMuch = () =>
         <div>
           {
@@ -562,9 +529,6 @@ ruleTester.run('jsx-expression-container', thePlug, {
           }
         </div>;
       `,
-    },
-
-
-  ],
+  }],
 
 });

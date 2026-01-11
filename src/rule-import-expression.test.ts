@@ -93,25 +93,19 @@ ruleTester.run('import-expression', thePlug, {
           return true
         }
       `,
+    }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-
-  ],
-
-  invalid: [
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
         function MyTest() {
           import(
 
@@ -123,7 +117,7 @@ ruleTester.run('import-expression', thePlug, {
           return true
         }
       `,
-      output: `
+    output: `
         function MyTest() {
           import(
           'groovyModule'
@@ -131,8 +125,5 @@ ruleTester.run('import-expression', thePlug, {
           return true
         }
       `,
-    },
-
-
-  ],
+  }],
 });

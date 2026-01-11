@@ -24,42 +24,41 @@ const thePlug = plugin.rules['jsx-fragment'] as never;
 
 
 ruleTester.run('jsx-fragment', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const JsxMyFragment = () => {
         return (<>
           <h1>test</h1>
         </>)
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       const MyFragment = (<
 
       >
           <h1>test</h1>
         </>);
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
       const MyFragment = <>
           <h1>test</h1>
         <
 
         />
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      code: `
+  {
+    options: [{ max: 0 }],
+    code: `
       const JsxMyFragment = () => {
         return (
 
@@ -73,25 +72,19 @@ ruleTester.run('jsx-fragment', thePlug, {
       };
 
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-  ],
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const JsxMyFragment = (props) => {
         return <>
 
@@ -100,28 +93,26 @@ ruleTester.run('jsx-fragment', thePlug, {
         </>
       };
       `,
-      output: `
+    output: `
       const JsxMyFragment = (props) => {
         return <>
           <h1>{props.title}</h1>
         </>
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const FragmentMyJsx = (props) => {
         // @note -> the () are part of the ReturnStatement not JSXStatment
         return (
@@ -136,7 +127,7 @@ ruleTester.run('jsx-fragment', thePlug, {
         );
       };
       `,
-      output: `
+    output: `
       const FragmentMyJsx = (props) => {
         // @note -> the () are part of the ReturnStatement not JSXStatment
         return (
@@ -149,33 +140,31 @@ ruleTester.run('jsx-fragment', thePlug, {
         );
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -195,7 +184,7 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     <
@@ -209,22 +198,20 @@ function SrlyL3gal() {
   );
 }
       `,
+  },
+
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const EatMyLines = () =>
         <
 
@@ -233,25 +220,23 @@ function SrlyL3gal() {
 
         >;
       `,
-      output: `
+    output: `
       const EatMyLines = () =>
         <
         ><h1>I Eat Lines Only</h1>
         </
         >;
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 function Fraggin() {
   return (
     <>
@@ -263,7 +248,7 @@ function Fraggin() {
   );
 }
       `,
-      output: `
+    output: `
 function Fraggin() {
   return (
     <>
@@ -274,8 +259,5 @@ function Fraggin() {
   );
 }
       `,
-    },
-
-
-  ],
+  }],
 });

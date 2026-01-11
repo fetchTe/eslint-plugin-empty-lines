@@ -15,42 +15,41 @@ const thePlug = plugin.rules['export-named-declaration'] as never;
 
 ruleTester.run('export-named-declaration', thePlug, {
 
-  valid: [
-    {
-      code: `
+  valid: [{
+    code: `
         export function namedExport() {
           const a = 1;
           return a;
         }
       `,
-      options: [{ max: 0 }],
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+    options: [{ max: 0 }],
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         export function namedExport() {
           const a = 1;
 
           return a;
         }
       `,
-    },
+  },
 
-    {
-      code: `
+  {
+    code: `
         export const arrowExport = () => {
           const a = 1;
           return a;
         };
       `,
-      options: [{ max: 0 }],
-    },
+    options: [{ max: 0 }],
+  },
 
 
-    // Valid: Empty lines within export block are ignored
-    {
-      options: [{ max: 0 }],
-      code: `
+  // Valid: Empty lines within export block are ignored
+  {
+    options: [{ max: 0 }],
+    code: `
         function foo() {
           const a = 1;
           return a;
@@ -63,10 +62,10 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo,
         };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
         function foo() {
           const a = 1;
           return a;
@@ -77,11 +76,11 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo,
         };
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
         function foo() {
           const a = 1;
           return a;
@@ -95,12 +94,12 @@ ruleTester.run('export-named-declaration', thePlug, {
 
         };
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0 }],
-      code: `
+  {
+    options: [{ max: 0 }],
+    code: `
         var y = 1;
         var foo = 2;
         export {
@@ -108,10 +107,10 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo
         };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         var y = 1;
         var foo = 2;
         export {
@@ -120,11 +119,11 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo
         };
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
         var y = 1;
         var foo = 2;
         export {
@@ -132,28 +131,23 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo
         };
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-  ],
-
-  invalid: [
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 0 },
+    }],
+    code: `
         var a = 1;
         let foo = 2;
         const bar = 3;
@@ -176,7 +170,7 @@ ruleTester.run('export-named-declaration', thePlug, {
           bar
         };
       `,
-      output: `
+    output: `
         var a = 1;
         let foo = 2;
         const bar = 3;
@@ -192,19 +186,17 @@ ruleTester.run('export-named-declaration', thePlug, {
           bar
         };
       `,
-    },
+  },
 
 
-    // With a trailing comma and too many empty lines
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  // With a trailing comma and too many empty lines
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
         var you = 1;
         var foo = 2;
 
@@ -217,7 +209,7 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo,
         };
       `,
-      output: `
+    output: `
         var you = 1;
         var foo = 2;
 
@@ -228,69 +220,65 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo,
         };
       `,
+  },
+
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
-        function foo() {
-          const a = 1;
-
-          return a;
-        }
-
-        const y = 1;
-
-        export {
-
-
-          y,
-
-          foo,
-
-
-        };
-      `,
-      output: `
-        function foo() {
-          const a = 1;
-
-          return a;
-        }
-
-        const y = 1;
-
-        export {
-          y,
-          foo,
-        };
-      `,
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
+        function foo() {
+          const a = 1;
+
+          return a;
+        }
+
+        const y = 1;
+
+        export {
+
+
+          y,
+
+          foo,
+
+
+        };
+      `,
+    output: `
+        function foo() {
+          const a = 1;
+
+          return a;
+        }
+
+        const y = 1;
+
+        export {
+          y,
+          foo,
+        };
+      `,
+  },
+
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function foo() {
           const a = 1;
 
@@ -306,7 +294,7 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo,
         };
       `,
-      output: `
+    output: `
         function foo() {
           const a = 1;
 
@@ -321,6 +309,5 @@ ruleTester.run('export-named-declaration', thePlug, {
           foo,
         };
       `,
-    },
-  ],
+  }],
 });

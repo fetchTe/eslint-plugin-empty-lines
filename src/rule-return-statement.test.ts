@@ -14,40 +14,39 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['return-statement'] as never;
 
 ruleTester.run('return-statement', thePlug, {
-  valid: [
-    {
-      code: `
+  valid: [{
+    code: `
         const funkyFuncA = () => {
           return {
             test: 1
           }
         }
       `,
-      options: [{ max: 0 }],
-    },
-    {
-      code: `
+    options: [{ max: 0 }],
+  },
+  {
+    code: `
         const groovinFuncB = () => {
           return [
             true
           ]
         }
       `,
-      options: [{ max: 0 }],
-    },
-    {
-      code: `
+    options: [{ max: 0 }],
+  },
+  {
+    code: `
         const radFuncC = () => {
           return (
             true
           )
         }
       `,
-      options: [{ max: 0 }],
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+    options: [{ max: 0 }],
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         const stellarFuncC = () => {
           return (
 
@@ -55,10 +54,10 @@ ruleTester.run('return-statement', thePlug, {
           )
         }
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         const neatoFuncC = () => {
           return [
 
@@ -70,32 +69,27 @@ ruleTester.run('return-statement', thePlug, {
           ]
         }
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-  ],
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
         const returnThatRoyalFern = () => {
           return ({
 
@@ -108,7 +102,7 @@ ruleTester.run('return-statement', thePlug, {
           })
         }
       `,
-      output: `
+    output: `
         const returnThatRoyalFern = () => {
           return ({
             that: 'is',
@@ -117,17 +111,15 @@ ruleTester.run('return-statement', thePlug, {
           })
         }
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
         const soIBoughtAChristmasFern = () => {
           return (
 
@@ -135,29 +127,27 @@ ruleTester.run('return-statement', thePlug, {
           )
         }
       `,
-      output: `
+    output: `
         const soIBoughtAChristmasFern = () => {
           return (
             true
           )
         }
       `,
-    },
+  },
 
-    // Checks multiple violations in same function with return statements
+  // Checks multiple violations in same function with return statements
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
 const cuzBostonFernsSux = () => {
 
 
@@ -176,7 +166,7 @@ const cuzBostonFernsSux = () => {
 
 };
         `,
-      output: `
+    output: `
 const cuzBostonFernsSux = () => {
 
 
@@ -192,8 +182,5 @@ const cuzBostonFernsSux = () => {
 
 };
         `,
-    },
-
-
-  ],
+  }],
 });

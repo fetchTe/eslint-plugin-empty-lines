@@ -24,18 +24,17 @@ const thePlug = plugin.rules['jsx-opening-fragment'] as never;
 
 ruleTester.run('jsx-opening-fragment', thePlug, {
 
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const ZeroTolerance = () => {
         return (<><p>Keep it compact!</p></>);
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       const SingleBreakAllowed = () => {
         return (
           <>
@@ -45,10 +44,10 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const AlmostTooMuch = () => (
         <main
 
@@ -61,10 +60,10 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </main>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function Minimalist() {
         return (
           <>
@@ -75,29 +74,23 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         );
       }
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
     },
-  ],
-
-  invalid: [
-
-
     {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    },
+    {
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const SpacingNightmareInlineHard = () =>
         (
           <
@@ -116,7 +109,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           </>
         );
       `,
-      output: `
+    output: `
       const SpacingNightmareInlineHard = () =>
         (
           <>
@@ -129,21 +122,19 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           </>
         );
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const SpacingNightmareInlineSoft = () =>
         (
           <
@@ -162,7 +153,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           </>
         );
       `,
-      output: `
+    output: `
       const SpacingNightmareInlineSoft = () =>
         (
           <>
@@ -176,18 +167,16 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           </>
         );
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const OneExtraLine = () => (
         <
 
@@ -205,7 +194,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         >
       );
       `,
-      output: `
+    output: `
       const OneExtraLine = () => (
         <
 
@@ -221,16 +210,14 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         >
       );
       `,
-    },
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
       const DoubleTrouble = () => (
         <
 
@@ -240,23 +227,21 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </>
       );
       `,
-      output: `
+    output: `
       const DoubleTrouble = () => (
         <>
           <p className="over-spaced">Too much breathing room here.</p>
         </>
       );
       `,
-    },
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       function ExcessivelyVerbose() {
         return (
           <main>
@@ -275,7 +260,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         );
       }
       `,
-      output: `
+    output: `
       function ExcessivelyVerbose() {
         return (
           <main>
@@ -292,16 +277,14 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         );
       }
       `,
-    },
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const TripleMess = () => (
         <footer
 
@@ -317,7 +300,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </footer>
       );
       `,
-      output: `
+    output: `
       const TripleMess = () => (
         <footer
 
@@ -329,17 +312,15 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </footer>
       );
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
       const OverzealousGaps = () =>
         <div
 
@@ -351,7 +332,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           >Trim the fat!</>
         </div>;
       `,
-      output: `
+    output: `
       const OverzealousGaps = () =>
         <div
 
@@ -360,21 +341,19 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           <>Trimthefat!</>
         </div>;
       `,
-    },
+  },
 
 
-    // -------------------------------------------------------------------------
-    // non-inline
-    // -------------------------------------------------------------------------
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  // -------------------------------------------------------------------------
+  // non-inline
+  // -------------------------------------------------------------------------
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const OneExtraLine = () => (
         <
 
@@ -392,7 +371,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         >
       );
       `,
-      output: `
+    output: `
       const OneExtraLine = () => (
         <
 
@@ -409,16 +388,14 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         >
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       const DoubleTrouble = () => (
         <
 
@@ -428,7 +405,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </>
       );
       `,
-      output: `
+    output: `
       const DoubleTrouble = () => (
         <
 
@@ -437,16 +414,14 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </>
       );
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       function ExcessivelyVerbose() {
         return (
           <main>
@@ -465,7 +440,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         );
       }
       `,
-      output: `
+    output: `
       function ExcessivelyVerbose() {
         return (
           <main>
@@ -483,16 +458,14 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         );
       }
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 0 },
+    }],
+    code: `
       const TripleMess = () => (
         <footer
 
@@ -508,7 +481,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </footer>
       );
       `,
-      output: `
+    output: `
       const TripleMess = () => (
         <footer
 
@@ -521,17 +494,15 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </footer>
       );
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const OverzealousGaps = () =>
         <div
 
@@ -543,7 +514,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           >Trim the fat!</>
         </div>;
       `,
-      output: `
+    output: `
       const OverzealousGaps = () =>
         <div
 
@@ -553,9 +524,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
           >Trim the fat!</>
         </div>;
       `,
-    },
-
-  ],
+  }],
 
 
 });

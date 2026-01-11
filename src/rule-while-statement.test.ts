@@ -14,10 +14,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['while-statement'] as never;
 
 ruleTester.run('while-statement', thePlug, {
-  valid: [
-    {
-      options: [{ max: 1 }],
-      code: `
+  valid: [{
+    options: [{ max: 1 }],
+    code: `
         function whizBangLoop() {
           let i = 0;
           while (i < 5) {
@@ -27,11 +26,11 @@ ruleTester.run('while-statement', thePlug, {
           }
         }
       `,
-    },
-    // whitespace empty lines
-    {
-      options: [{ max: 0, whiteSpaceIsEmpty: false }],
-      code: `
+  },
+  // whitespace empty lines
+  {
+    options: [{ max: 0, whiteSpaceIsEmpty: false }],
+    code: `
         function spaceLoop() {
           let i = 0;
           while (i < 5) {
@@ -43,21 +42,15 @@ ruleTester.run('while-statement', thePlug, {
           }
         }
       `,
-    },
+  }],
 
-
-  ],
-
-  invalid: [
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function bumpyLoop() {
           let i = 0;
           while (i < 5) {
@@ -70,7 +63,7 @@ ruleTester.run('while-statement', thePlug, {
 
         }
       `,
-      output: `
+    output: `
         function bumpyLoop() {
           let i = 0;
           while (i < 5) {
@@ -82,17 +75,15 @@ ruleTester.run('while-statement', thePlug, {
 
         }
       `,
-    },
-    // whitespace non-empty lines
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: true }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  },
+  // whitespace non-empty lines
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: true }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function whitespaceWobble() {
           let i = 0;
           while (i < 5) {
@@ -103,7 +94,7 @@ ruleTester.run('while-statement', thePlug, {
           }
         }
       `,
-      output: `
+    output: `
         function whitespaceWobble() {
           let i = 0;
           while (i < 5) {
@@ -113,6 +104,5 @@ ruleTester.run('while-statement', thePlug, {
           }
         }
       `,
-    },
-  ],
+  }],
 });

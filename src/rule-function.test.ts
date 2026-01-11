@@ -16,29 +16,28 @@ const thePlug = plugin.rules['function'] as never;
 
 // most cases should be coved
 ruleTester.run('function', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
         const arrow = () => {
           const a = 1;
           return a;
         }
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         function test() {
           const a = 1;
 
           return a;
         }
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
         function test() {
           const a = 1;
 
@@ -46,32 +45,32 @@ ruleTester.run('function', thePlug, {
           return a;
         }
       `,
-    },
+  },
 
-    // white space empty
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: true }],
-      code: `
+  // white space empty
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: true }],
+    code: `
         function test() {
           const a = 1;
           
           return a;
         }
       `,
-    },
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: false }],
-      code: `
+  },
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: false }],
+    code: `
         function test() {
           const a = 1;
           
           return a;
         }
       `,
-    },
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: false }],
-      code: `
+  },
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: false }],
+    code: `
         function test() {
           const a = 1;
           
@@ -82,10 +81,10 @@ ruleTester.run('function', thePlug, {
           return a;
         }
       `,
-    },
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: false }],
-      code: `
+  },
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: false }],
+    code: `
         function test() {
           
           
@@ -98,13 +97,13 @@ ruleTester.run('function', thePlug, {
           
         }
       `,
-    },
+  },
 
 
-    {
-      // only within function, ignore all else
-      options: [{ max: 1 }],
-      code: `
+  {
+    // only within function, ignore all else
+    options: [{ max: 1 }],
+    code: `
         class MyClass {
           constructor() {
             this.value = 1;
@@ -121,11 +120,11 @@ ruleTester.run('function', thePlug, {
           }
         }
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
         function loopTest() {
           for (let i = 0; i < 5; i++) {
             const result = i * 2;
@@ -134,24 +133,24 @@ ruleTester.run('function', thePlug, {
           }
         }
       `,
-    },
+  },
 
 
-    {
-      // valid space not within function
-      options: [{ max: 0 }],
-      code: `
+  {
+    // valid space not within function
+    options: [{ max: 0 }],
+    code: `
 const fn = () => true;
 
 
 
       `,
-    },
+  },
 
-    {
-      // valid space in array not function
-      options: [{ max: 0 }],
-      code: `
+  {
+    // valid space in array not function
+    options: [{ max: 0 }],
+    code: `
 const fn = () => ([
 true,
 
@@ -162,26 +161,20 @@ true,
 false,
 ]);
       `,
+  }],
+
+
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
     },
-
-  ],
-
-
-  invalid: [
-
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function funkyFunction() {
           const groovyVar = 1;
           const radArray = [
@@ -195,7 +188,7 @@ false,
           return groovyVar;
         }
       `,
-      output: `
+    output: `
         function funkyFunction() {
           const groovyVar = 1;
           const radArray = [
@@ -207,34 +200,32 @@ false,
           return groovyVar;
         }
       `,
+  },
+
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
         function righteousFunk() {
           let jamminVar = 1;
 
@@ -255,7 +246,7 @@ false,
           return jamminVar;
         }
       `,
-      output: `
+    output: `
         function righteousFunk() {
           let jamminVar = 1;
           for (let i = 0; i < 10; i++) {
@@ -268,29 +259,27 @@ false,
           return jamminVar;
         }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 function stellarExample() {
   const radVar = 1;
 
@@ -322,7 +311,7 @@ const groovyFn = () => {
   return notOk[1];
 };
       `,
-      output: `
+    output: `
 function stellarExample() {
   const radVar = 1;
 
@@ -350,18 +339,16 @@ const groovyFn = () => {
   return notOk[1];
 };
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0, inline: '\n  // yo, tom, clean up your damn code\n  ' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: '\n  // yo, tom, clean up your damn code\n  ' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
 // you should not do this, but you can
 const sillyPad = (val = '', pad = 0) => {
   const res = String(val).padEnd(pad, ' ');
@@ -370,7 +357,7 @@ const sillyPad = (val = '', pad = 0) => {
   return res;
 }
       `,
-      output: `
+    output: `
 // you should not do this, but you can
 const sillyPad = (val = '', pad = 0) => {
   const res = String(val).padEnd(pad, ' ');
@@ -378,9 +365,7 @@ const sillyPad = (val = '', pad = 0) => {
   return res;
 }
       `,
-    },
-
-  ],
+  }],
 
 
 });

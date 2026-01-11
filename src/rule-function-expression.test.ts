@@ -14,26 +14,25 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['function-expression'] as never;
 
 ruleTester.run('function-expression', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
 const calculator = {
     add: function (a, b) {
       return a + b;
     }
 };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
 const calculator = { add: function (a, b) { return a + b; } };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
 let callback = function namedFunctionExpression(val) {
 
     return val > 0 ? "positive" : "non-positive";
@@ -41,10 +40,10 @@ let callback = function namedFunctionExpression(val) {
 
 
     `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
 // Named function expression assigned to a variable
 const factorial = function computeFactorial(n) {
 
@@ -56,64 +55,57 @@ const factorial = function computeFactorial(n) {
 };
 
     `,
-    },
-  ],
+  }],
 
 
   // @id::invalid
-  invalid: [
-
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
-
-const factorial = function computeFactorial(n) {
-    if (n <= 1)
-
-        return 1;
-
-    return n * computeFactorial(n - 1);
-};
-
-`,
-      output: `
-
-const factorial = function computeFactorial(n) {
-    if (n <= 1)
-        return 1;
-    return n * computeFactorial(n - 1);
-};
-
-`,
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
+
+const factorial = function computeFactorial(n) {
+    if (n <= 1)
+
+        return 1;
+
+    return n * computeFactorial(n - 1);
+};
+
+`,
+    output: `
+
+const factorial = function computeFactorial(n) {
+    if (n <= 1)
+        return 1;
+    return n * computeFactorial(n - 1);
+};
+
+`,
+  },
+
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 (function() {
 
 
@@ -125,7 +117,7 @@ const factorial = function computeFactorial(n) {
 
 })();
 `,
-      output: `
+    output: `
 (function() {
 
   const message = "Im IIFE about this function";
@@ -134,17 +126,15 @@ const factorial = function computeFactorial(n) {
 
 })();
 `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 
 const calculate = {
     work: function (a, b) {
@@ -154,7 +144,7 @@ const calculate = {
 };
 
 `,
-      output: `
+    output: `
 
 const calculate = {
     work: function (a, b) {
@@ -163,8 +153,6 @@ const calculate = {
 };
 
 `,
-    },
-
-  ],
+  }],
 
 });

@@ -72,20 +72,15 @@ ruleTester.run('conditional-expression', thePlug, {
           return result;
         }
       `,
-    },
-
-
-  ],
+    }],
   invalid: [
     // Ternary operator - invalid
     {
       options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 3, max: 1 },
+      }],
       code: `
         function conditionalFunk() {
           const groovyResult = flyCondition ?
@@ -112,16 +107,14 @@ ruleTester.run('conditional-expression', thePlug, {
 
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 3, max: 0 },
+      }],
       code: `
         function righteousConditional() {
           const jamminResult = smoothCondition
@@ -143,8 +136,5 @@ ruleTester.run('conditional-expression', thePlug, {
           return jamminResult;
         }
       `,
-    },
-
-
-  ],
+    }],
 });

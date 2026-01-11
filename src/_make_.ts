@@ -55,10 +55,8 @@ const toJsCmt = (val: string) => `/* ${val} */`;
 // text splt into two at AUTO_GEN:SPLIT_PART
 const KEY_AG = 'AUTO_GEN';
 const PATH_DOC_TMPL = path.join(PATH_DIR, './_make_.txt');
-const [
-  DOC_TMPL,
-  DOC_TOC_TMPL,
-] = fs.readFileSync(PATH_DOC_TMPL)
+const [DOC_TMPL,
+  DOC_TOC_TMPL] = fs.readFileSync(PATH_DOC_TMPL)
   .toString()
   .split(toHtmlCmt(`${KEY_AG}:SPLIT_PART`))
   .filter(Boolean)
@@ -262,11 +260,9 @@ const ruleAnnotationParse = (ruleFileTxt: string): ParsedData => {
     result.docs = docImport[1].split(',')
       .map(v => {
         const doc = fs.readFileSync(path.join(__dirname, toRuleFile(v.trim()))).toString();
-        return [
-          nl(2),
+        return [nl(2),
           head.replace('A', `${v} - A`),
-          ruleFileParser(doc).docs.replace(head, ''),
-        ];
+          ruleFileParser(doc).docs.replace(head, '')];
       })
       .flat()
       .join(NL);
@@ -319,12 +315,10 @@ const pickCodeForDocs = (data: Struc, num = 4) => {
   }
 
   match = match.trim();
-  match = ([
-    ['MID_DEFAULT', MID_DEFAULT],
+  match = ([ ['MID_DEFAULT', MID_DEFAULT],
     ['MID_INLINE_HARD', MID_INLINE_HARD],
     ['MID_INLINE_SOFT', MID_INLINE_SOFT],
-    ['MID_MIS_CONFIG', MID_MIS_CONFIG],
-  ] as const).reduce((acc, val) => {
+    ['MID_MIS_CONFIG', MID_MIS_CONFIG] ] as const).reduce((acc, val) => {
     return acc.replaceAll(val[0], `"${val[1]}"`);
   }, match) as string;
 
@@ -334,10 +328,8 @@ const pickCodeForDocs = (data: Struc, num = 4) => {
       ? (1000 / parseInt(dirt.name.replace('doc', '')))
       : 0);
 
-  const dirtyFmt = (rule: string, code: string) => [
-    toJsCmt(`eslint ${META.name_short}/${data.id}: ["warn", ${rule}]`),
-    cleanCode(code),
-  ].join(NL);
+  const dirtyFmt = (rule: string, code: string) => [toJsCmt(`eslint ${META.name_short}/${data.id}: ["warn", ${rule}]`),
+    cleanCode(code)].join(NL);
 
   try {
     const {
@@ -361,10 +353,8 @@ const pickCodeForDocs = (data: Struc, num = 4) => {
     };
   } catch (err) {
     log.ectx(match);
-    throw new Error([
-      `[DirtyDataEval][${fpath}] `,
-      (((err instanceof Error) ? err.message : null) ?? 'unknown error'),
-    ].join(''));
+    throw new Error([`[DirtyDataEval][${fpath}] `,
+      (((err instanceof Error) ? err.message : null) ?? 'unknown error')].join(''));
   }
 };
 
@@ -416,12 +406,10 @@ const toRuleDoc = (data: Data, code: {pass: string; fail: string}, untested = fa
   tmpl = tmpl.replaceAll('{{untested}}', untested ? '> **⭕ UNTESTED**\n\n' : '');
   tmpl = tmpl.replaceAll('{{id}}', data.id);
 
-  tmpl = tmpl.replaceAll('{{desc}}', [
-    data.targets.length > 1 ? '' : (/^[aeiou]/i).test(data.id) ? 'an' : 'a',
+  tmpl = tmpl.replaceAll('{{desc}}', [data.targets.length > 1 ? '' : (/^[aeiou]/i).test(data.id) ? 'an' : 'a',
     data.targets.map(v => `\`${v}\``)
       .join(data.targets.length < 3 ? ' and ' : ', ')
-      .replace(/,(?=[^,]*$)/, ' and'),
-  ].filter(Boolean).join(' '));
+      .replace(/,(?=[^,]*$)/, ' and')].filter(Boolean).join(' '));
 
   tmpl = tmpl.replaceAll('{{note}}', !data.note
     ? ''
@@ -503,11 +491,9 @@ const organizeAliases = (input: string): string => {
     result.push(lineMap.get(line) ?? line);
     // create children of targets
     for (const child of relMap.get(ruleName) ?? []) {
-      result.push([
-        '  + ',
+      result.push(['  + ',
         aliasMap.has(child) ? '**alias**: ' : '',
-        toMdLinkList(child, true),
-      ].join(''));
+        toMdLinkList(child, true)].join(''));
     }
   }
   return result.join(NL);
@@ -523,20 +509,16 @@ const toSliceWrite = (fpath: string, at: string) => (toAdd: string | string[]) =
   const txt = fs.readFileSync(fpath).toString();
   const parts = !txt.includes(at)
     ? null
-    : [
-      txt.slice(0, txt.indexOf(at)),
+    : [txt.slice(0, txt.indexOf(at)),
       txt.slice(txt.lastIndexOf(at) + at.length),
-      at,
-    ] as const;
+      at] as const;
   if (!parts) {
     console.log(ansi.red(`SKIP: ${fpath} -> missing splitKey -> ${at}`));
     return null;
   }
-  const insert = [
-    parts[2],
+  const insert = [parts[2],
     (Array.isArray(toAdd) ? toAdd : [toAdd]).map(v => v.trimEnd()),
-    parts[2],
-  ].flat().join(NL);
+    parts[2]].flat().join(NL);
   const res = parts[0] + insert + parts[1];
   !IS_DRY && fs.writeFileSync(fpath, res);
   return res;
@@ -552,24 +534,20 @@ const createDoc = () => {
   let _noImp = ''; // index - untested imports
   let _okRul = ''; // index - rule tested
   let _noRul = ''; // index - rule untested
-  const toc = fromEntries((['ok', 'no'] as const).map(key => [
-    key,
+  const toc = fromEntries((['ok', 'no'] as const).map(key => [key,
     {
       def: `${NL}### General${NL}`,
       ts: `${NL}### TypeScript${NL}`,
       jsx: `${NL}### JSX${NL}`,
-    },
-  ]));
+    }]));
   // regex replacer to fix/replace md rule links
   const mdRuleLinkReplacer = TESTED_RULES.concat(UNTESTED_RULES).map(file => {
     const bpath = path.basename(file);
     const cid = toId(bpath);
     const prefix = '';
     const repl = `[\`${prefix}${cid}\`](./${bpath})`;
-    return [
-      [new RegExp(`\`${cid}\`(?!\\])`, 'gi'), repl],
-      [new RegExp(`\`${toJsConstCase(cid, '')}\`(?!\\])`, 'gi'), repl],
-    ] as const;
+    return [ [new RegExp(`\`${cid}\`(?!\\])`, 'gi'), repl],
+      [new RegExp(`\`${toJsConstCase(cid, '')}\`(?!\\])`, 'gi'), repl] ] as const;
   }).flat();
 
   return {
@@ -606,11 +584,9 @@ const createDoc = () => {
           const open = `<${tag}>`;
           const close = `</${tag}>`;
           const startIndex = doc.indexOf(open) + (tag.length + 2);
-          toSliceWrite(PATH_README, toHtmlCmt(`${KEY_AG}:DETAILS`))([
-            open,
+          toSliceWrite(PATH_README, toHtmlCmt(`${KEY_AG}:DETAILS`))([open,
             doc.slice(startIndex, doc.indexOf(close, startIndex)),
-            close,
-          ].join(NL));
+            close].join(NL));
         },
       },
       make: {
@@ -763,8 +739,7 @@ const regen = () => {
   type JGroup = [string[], string[], string[]];
   // if i were president, my first EO would mandate all ESLint rules be listed
   // in an assessable copy/pasteable code block
-  doc.write.readme.json([
-    '```json\n{',
+  doc.write.readme.json(['```json\n{',
     toEntries(data)
       .reduce((acc, [id, val]) => {
         const key = `  "${META.name_short}/${val.tested ? '' : '_'}${id}":`;
@@ -776,8 +751,7 @@ const regen = () => {
       .join(NL)
       // remove last comma for valid json
       .trimEnd().replace(/,$/, ''),
-    '}\n```\n',
-  ].join(NL));
+    '}\n```\n'].join(NL));
 
   // write out index targets
   doc.write.index.importTested(doc.okImp);
@@ -799,11 +773,9 @@ const regen = () => {
   !IS_DRY && fs.writeFileSync(allPath, doc.all.trim());
 
   // pretty log res
-  console.log(ansi.cyan.bold([
-    NL.padEnd(COL, '+'),
+  console.log(ansi.cyan.bold([NL.padEnd(COL, '+'),
     '++ RULES UPDATED/GENERATED/DOCUMENTED',
-    NL.padStart(COL, '+'),
-  ].join(NL)));
+    NL.padStart(COL, '+')].join(NL)));
   console.log(ansi.gray(['all'].concat(Object.keys(data)).reduce((acc, key, index) => {
     const idx = Math.floor(index / 5);
     acc[idx] = (acc[idx] ?? '') + key.padStart(38, ' ');

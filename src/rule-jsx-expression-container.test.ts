@@ -23,10 +23,9 @@ const thePlug = plugin.rules['jsx-expression-container'] as never;
 
 
 ruleTester.run('jsx-expression-container', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const ZeroTolerance = () => {
         return (
           <div>
@@ -35,10 +34,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       const SingleBreakAllowed = () => {
         return (
           <div>
@@ -49,10 +48,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const JustEnoughRoom = () => (
         <div>
           {
@@ -64,10 +63,10 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function MinimalistExpression() {
         return (
           <>
@@ -77,23 +76,19 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-    },
-  ],
+  }],
 
-  invalid: [
+  invalid: [{
+    options: [{ max: 0, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const ContainerYourExpression = () => {
         return (
           <div>
@@ -106,7 +101,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
-      output: `
+    output: `
       const ContainerYourExpression = () => {
         return (
           <div>
@@ -115,26 +110,24 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       };
       `,
+  },
+
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const Obstructionist = () => (
         <div>
           {/*
@@ -152,7 +145,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-      output: `
+    output: `
       const Obstructionist = () => (
         <div>
           {/*
@@ -166,17 +159,15 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const WayTooMuch = () => (
         <div>
           {
@@ -187,7 +178,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-      output: `
+    output: `
       const WayTooMuch = () => (
         <div>
           {
@@ -196,16 +187,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </div>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
       const ExpressionError = () => (
         <>
           {
@@ -218,7 +207,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </>
       );
       `,
-      output: `
+    output: `
       const ExpressionError = () => (
         <>
           {
@@ -229,16 +218,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         </>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       function ComplexContainer() {
         return (
           <div>
@@ -252,7 +239,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-      output: `
+    output: `
       function ComplexContainer() {
         return (
           <div>
@@ -265,16 +252,14 @@ ruleTester.run('jsx-expression-container', thePlug, {
         );
       }
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineTooMuch = () =>
         <div>
           {
@@ -283,7 +268,7 @@ ruleTester.run('jsx-expression-container', thePlug, {
           }
         </div>;
       `,
-      output: `
+    output: `
       const InlineTooMuch = () =>
         <div>
           {
@@ -291,9 +276,6 @@ ruleTester.run('jsx-expression-container', thePlug, {
           }
         </div>;
       `,
-    },
-
-
-  ],
+  }],
 
 });

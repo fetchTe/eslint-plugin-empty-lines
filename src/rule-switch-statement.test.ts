@@ -14,10 +14,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['switch-statement'] as never;
 
 ruleTester.run('switch-statement', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
         function testSwitch() {
           switch (variable) {
             case 1:
@@ -29,11 +28,11 @@ ruleTester.run('switch-statement', thePlug, {
           }
         }
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
         function testSwitch() {
           switch (variable) {
             case 1:
@@ -49,25 +48,21 @@ ruleTester.run('switch-statement', thePlug, {
           }
         }
       `,
-    },
-
-  ],
+  }],
 
 
   invalid: [
     // switch case
     {
       options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 1 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 1 },
+      }],
       code: `
         function theOldSwitcheroo() {
           switch (variable) {
@@ -103,20 +98,18 @@ ruleTester.run('switch-statement', thePlug, {
     // switch case
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      }],
       code: `
         function switchinAndSaddleStitch() {
           switch (variable) {
@@ -144,6 +137,5 @@ ruleTester.run('switch-statement', thePlug, {
           }
         }
       `,
-    },
-  ],
+    }],
 });

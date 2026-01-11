@@ -141,10 +141,8 @@ export const checkRule = (
     }
 
     if (consecutiveEmptyLines > max) {
-      IS_DEBUG && console.log(pretty().red([
-        'x' + `${consecutiveEmptyLines}`.padStart(2, 'x'),
-        lines[i - 1],
-      ].join(' ')));
+      IS_DEBUG && console.log(pretty().red(['x' + `${consecutiveEmptyLines}`.padStart(2, 'x'),
+        lines[i - 1]].join(' ')));
 
       violations.push({
         startLine: emptyLineStart,
@@ -233,19 +231,15 @@ export const checkRule = (
         // console.log(inline)
         const car = sourceCode.getIndexFromLoc(location.start);
         const cdr = sourceCode.getIndexFromLoc(location.end);
-        IS_DEBUG && console.log([
-          '[SRC]' + pretty().gray(''.padEnd((process.stdout.columns ?? 80) - 5, '*')),
+        IS_DEBUG && console.log(['[SRC]' + pretty().gray(''.padEnd((process.stdout.columns ?? 80) - 5, '*')),
           pretty().gray(sourceCode.text),
-          pretty().gray(''.padEnd((process.stdout.columns ?? 80), '*')),
-        ].join('\n'));
+          pretty().gray(''.padEnd((process.stdout.columns ?? 80), '*'))].join('\n'));
         IS_DEBUG && console.log(pretty().bold.blue('[IDX]') + ` ${car} ~ ${cdr}`);
 
         if (isInlineForce) {
           const replacer = sourceCode.text.slice(car, cdr).replace(/\s+/g, inline);
-          IS_DEBUG && console.log([
-            pretty().bold.cyan('[FNK]::replaceTextRange:FORCE'),
-            `${replacer}\n\n`,
-          ].join('\n'));
+          IS_DEBUG && console.log([pretty().bold.cyan('[FNK]::replaceTextRange:FORCE'),
+            `${replacer}\n\n`].join('\n'));
           return fixer.replaceTextRange(
             [car, cdr],
             replacer,
@@ -280,13 +274,11 @@ export const createNewRule = (opts: {
   options?: Partial<Options>;
 }, create: CreateRule) => {
   const name = opts.id;
-  const defaultOptions: [Options] = [
-    {
-      max: opts.options?.max ?? 3,
-      whiteSpaceIsEmpty: opts.options?.whiteSpaceIsEmpty ?? false,
-      inline: opts.options?.inline ?? false,
-    },
-  ];
+  const defaultOptions: [Options] = [{
+    max: opts.options?.max ?? 3,
+    whiteSpaceIsEmpty: opts.options?.whiteSpaceIsEmpty ?? false,
+    inline: opts.options?.inline ?? false,
+  }];
 
   return createRule<[Options], MidDefault>({
     create,
@@ -296,39 +288,33 @@ export const createNewRule = (opts: {
       type: 'layout',
       docs: {
 
-        description: [
-          'Limits the number of consecutive empty newlines allowed within',
+        description: ['Limits the number of consecutive empty newlines allowed within',
           (/^[aeiou]/i).test(opts.id) ? 'an' : 'a',
-          opts.id,
-        ].join(' '),
+          opts.id].join(' '),
       },
       fixable: 'whitespace',
       messages: MID_REPORTERS,
-      schema: [
-        {
-          type: 'object',
-          properties: {
-            max: {
-              type: 'number',
-              minimum: -1,
-            },
-            whiteSpaceIsEmpty: {
+      schema: [{
+        type: 'object',
+        properties: {
+          max: {
+            type: 'number',
+            minimum: -1,
+          },
+          whiteSpaceIsEmpty: {
+            type: 'boolean',
+          },
+          inline: {
+            anyOf: [{
               type: 'boolean',
             },
-            inline: {
-              anyOf: [
-                {
-                  type: 'boolean',
-                },
-                {
-                  type: 'string',
-                },
-              ],
-            },
+            {
+              type: 'string',
+            }],
           },
-          additionalProperties: false,
         },
-      ],
+        additionalProperties: false,
+      }],
     },
   });
 };

@@ -15,10 +15,9 @@ const thePlug = plugin.rules['if-statement'] as never;
 
 // most cases should be coved
 ruleTester.run('if-statement', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
         const arrow = () => {
           const a = 1;
           if (a) {
@@ -27,10 +26,10 @@ ruleTester.run('if-statement', thePlug, {
           return a;
         }
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         const arrow = () => {
           const a = 1;
           if (a) {
@@ -40,21 +39,16 @@ ruleTester.run('if-statement', thePlug, {
           return a;
         }
       `,
-    },
-  ],
+  }],
 
 
-  invalid: [
-
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         const ifIShouldDieBeforeIWake = () => {
           const a = 1;
           if (a) {
@@ -65,7 +59,7 @@ ruleTester.run('if-statement', thePlug, {
           return a;
         }
       `,
-      output: `
+    output: `
         const ifIShouldDieBeforeIWake = () => {
           const a = 1;
           if (a) {
@@ -75,18 +69,16 @@ ruleTester.run('if-statement', thePlug, {
           return a;
         }
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
         const iPrayIPrayedToTheRightGod = () => {
           const a = 1;
           if (a) {
@@ -97,7 +89,7 @@ ruleTester.run('if-statement', thePlug, {
           return a;
         }
       `,
-      output: `
+    output: `
         const iPrayIPrayedToTheRightGod = () => {
           const a = 1;
           if (a) {
@@ -106,9 +98,6 @@ ruleTester.run('if-statement', thePlug, {
           return a;
         }
       `,
-    },
-
-
-  ],
+  }],
 
 });

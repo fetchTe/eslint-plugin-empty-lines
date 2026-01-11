@@ -14,10 +14,9 @@ const ruleTester = new RuleTester({
 // stops silly ts from complainin'
 const thePlug = plugin.rules['function-declaration'] as never;
 ruleTester.run('function-declaration', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
 
 function formatName(firstName, lastName) {
     return lastName ? [firstName,
@@ -26,11 +25,11 @@ function formatName(firstName, lastName) {
 }
 
       `,
-    },
+  },
 
-    {
-      options: [{ max: 2 }],
-      code: `
+  {
+    options: [{ max: 2 }],
+    code: `
 
 function* generateNumbers() {
     let i = 0;
@@ -45,11 +44,11 @@ function* generateNumbers() {
 
 
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
 
 function imSoTiredOfWritingTheseTest(yes=true) {
 
@@ -57,25 +56,19 @@ function imSoTiredOfWritingTheseTest(yes=true) {
 }
 
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-  ],
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 // FunctionDeclaration targets the entire Declaration
 // unlike the /function rule which only targets the BlockStatement
 function iNotOk(yo, joe) {
@@ -87,7 +80,7 @@ function iNotOk(yo, joe) {
 }
 
 `,
-      output: `
+    output: `
 // FunctionDeclaration targets the entire Declaration
 // unlike the /function rule which only targets the BlockStatement
 function iNotOk(yo, joe) {
@@ -97,25 +90,23 @@ function iNotOk(yo, joe) {
 }
 
 `,
-    },
+  },
 
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 
 function* moneyPrinter(max = 1 / 0) {
 
@@ -131,7 +122,7 @@ function* moneyPrinter(max = 1 / 0) {
 }
 
 `,
-      output: `
+    output: `
 
 function* moneyPrinter(max = 1 / 0) {
 
@@ -144,18 +135,16 @@ function* moneyPrinter(max = 1 / 0) {
 }
 
 `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 
 function addItUpToSome(x, y) {
 
@@ -163,28 +152,26 @@ function addItUpToSome(x, y) {
 }
 
 `,
-      output: `
+    output: `
 
 function addItUpToSome(x, y) {
     return x + y;
 }
 
 `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 
 async function fetchDollars(gold) {
 
@@ -194,7 +181,7 @@ async function fetchDollars(gold) {
 }
 
 `,
-      output: `
+    output: `
 
 async function fetchDollars(gold) {
   const response = await fetch(gold);
@@ -202,10 +189,7 @@ async function fetchDollars(gold) {
 }
 
 `,
-    },
-
-
-  ],
+  }],
 });
 
 

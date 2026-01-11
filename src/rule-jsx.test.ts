@@ -27,38 +27,37 @@ const thePlug = plugin.rules['jsx'] as never;
 // -----------------------------------------------------------------------------
 ruleTester.run('jsx', thePlug, {
 
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const JsxMyXsj = () => {
         return (<div>
           <h1>test</h1>
         </div>)
       };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
       const MyXsj = (<div>
           <h1>test</h1>
         </div>);
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      code: `
+  {
+    options: [{ max: 0 }],
+    code: `
       const MyXsj = <div>
           <h1>test</h1>
         </div>
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      code: `
+  {
+    options: [{ max: 0 }],
+    code: `
       const JsxMyXsj = () => {
         return (
 
@@ -72,25 +71,19 @@ ruleTester.run('jsx', thePlug, {
       };
 
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-  ],
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const JsxMyXsj = (props) => {
         return <div>
 
@@ -99,28 +92,26 @@ ruleTester.run('jsx', thePlug, {
         </div>
       };
       `,
-      output: `
+    output: `
       const JsxMyXsj = (props) => {
         return <div>
           <h1>{props.title}</h1>
         </div>
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const XsjMyJsx = (props) => {
         // @note -> the () are part of the ReturnStatement not JSXStatment
         return (
@@ -135,7 +126,7 @@ ruleTester.run('jsx', thePlug, {
         );
       };
       `,
-      output: `
+    output: `
       const XsjMyJsx = (props) => {
         // @note -> the () are part of the ReturnStatement not JSXStatment
         return (
@@ -148,21 +139,19 @@ ruleTester.run('jsx', thePlug, {
         );
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const EatMyLines = () =>
         <div
 
@@ -171,25 +160,23 @@ ruleTester.run('jsx', thePlug, {
 
         >;
       `,
-      output: `
+    output: `
       const EatMyLines = () =>
         <div
         ><h1>I Eat Lines Only</h1>
         </div
         >;
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 function ButFragMeWhy() {
   return (
     <>
@@ -201,7 +188,7 @@ function ButFragMeWhy() {
   );
 }
       `,
-      output: `
+    output: `
 function ButFragMeWhy() {
   return (
     <>
@@ -212,25 +199,23 @@ function ButFragMeWhy() {
   );
 }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -245,7 +230,7 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     <
@@ -257,10 +242,7 @@ function SrlyL3gal() {
   );
 }
       `,
-    },
-
-
-  ],
+  }],
 
 });
 
@@ -270,38 +252,37 @@ function SrlyL3gal() {
 // -----------------------------------------------------------------------------
 ruleTester.run('jsx', thePlug, {
 
-  valid: [
-    {
-      options: [{ max: 0, inline: true }],
-      code: `
+  valid: [{
+    options: [{ max: 0, inline: true }],
+    code: `
       const JsxMyXsj = () => {
         return (<div>
           <h1>test</h1>
         </div>)
       };
       `,
-    },
-    {
-      options: [{ max: 0, inline: true }],
-      code: `
+  },
+  {
+    options: [{ max: 0, inline: true }],
+    code: `
       const MyXsj = (<div>
           <h1>test</h1>
         </div>);
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0, inline: true }],
-      code: `
+  {
+    options: [{ max: 0, inline: true }],
+    code: `
       const MyXsj = <div>
           <h1>test</h1>
         </div>
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0, inline: true }],
-      code: `
+  {
+    options: [{ max: 0, inline: true }],
+    code: `
       const JsxMyXsj = () => {
         return (
 
@@ -315,25 +296,19 @@ ruleTester.run('jsx', thePlug, {
       };
 
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
-
-  ],
-
-  invalid: [
-
     {
-      options: [{ max: 0, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const JsxMyXsj = (props) => {
         return <div>
 
@@ -342,34 +317,32 @@ ruleTester.run('jsx', thePlug, {
         </div>
       };
       `,
-      output: `
+    output: `
       const JsxMyXsj = (props) => {
         return <div> <h1>{props.title}</h1> </div>
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const XsjMyJsx = (props) => {
         // @note -> the () are part of the ReturnStatement not JSXStatment
         return (
@@ -386,7 +359,7 @@ ruleTester.run('jsx', thePlug, {
         );
       };
       `,
-      output: `
+    output: `
       const XsjMyJsx = (props) => {
         // @note -> the () are part of the ReturnStatement not JSXStatment
         return (
@@ -395,21 +368,19 @@ ruleTester.run('jsx', thePlug, {
         );
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const EatMyLines = () =>
         <div
 
@@ -419,44 +390,42 @@ ruleTester.run('jsx', thePlug, {
 
         >;
       `,
-      output: `
+    output: `
       const EatMyLines = () =>
         <div><h1>I Eat Lines Only</h1>
         {/* no empty space <-> no change */}
         </div>;
       `,
+  },
+
+
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
-
-
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const EatMyLines = () =>
         <div
 
@@ -472,22 +441,20 @@ ruleTester.run('jsx', thePlug, {
 
         >;
       `,
-      output: `
+    output: `
       const EatMyLines = () =>
         <div><h1>I Eat Lines Only</h1></div>;
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 1, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 function ButFragMeWhy() {
   return (
     <>
@@ -499,7 +466,7 @@ function ButFragMeWhy() {
   );
 }
       `,
-      output: `
+    output: `
 function ButFragMeWhy() {
   return (
     <>
@@ -509,25 +476,23 @@ function ButFragMeWhy() {
   );
 }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: true }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: true }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -542,7 +507,7 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     < >
@@ -551,26 +516,24 @@ function SrlyL3gal() {
   );
 }
       `,
+  },
+
+
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
-
-
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -585,7 +548,7 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     <>
@@ -594,21 +557,19 @@ function SrlyL3gal() {
   );
 }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -622,7 +583,7 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     <>
@@ -632,57 +593,55 @@ function SrlyL3gal() {
   );
 }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -711,56 +670,54 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     <><h1>Is This Even Legal? I'd FragIt.</h1></>
   );
 }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 function SrlyL3gal() {
   return (
     <
@@ -789,7 +746,7 @@ function SrlyL3gal() {
   );
 }
       `,
-      output: `
+    output: `
 function SrlyL3gal() {
   return (
     <><h1>
@@ -800,9 +757,7 @@ function SrlyL3gal() {
   );
 }
       `,
-    },
-
-  ],
+  }],
 
 });
 

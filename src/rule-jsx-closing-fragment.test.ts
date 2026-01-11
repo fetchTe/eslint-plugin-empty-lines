@@ -20,10 +20,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['jsx-closing-fragment'] as never;
 
 ruleTester.run('jsx-closing-fragment', thePlug, {
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const KeepItSingle = () => {
         return (<>
 
@@ -32,21 +31,15 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
         </>)
       };
       `,
-    },
-  ],
+  }],
 
-  invalid: [
-
-
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -57,7 +50,7 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
         />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -66,16 +59,14 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
         </>
         );
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -86,7 +77,7 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
 />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -95,16 +86,14 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
         </>
         );
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -115,7 +104,7 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
                                                                               />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -124,22 +113,18 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
         </>
         );
       `,
-    },
+  },
 
-    // whiteSpaceIsEmpty should make no diff
-    {
-      options: [
-        {
-          max: -1, inline: '', whiteSpaceIsEmpty: false,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  // whiteSpaceIsEmpty should make no diff
+  {
+    options: [{
+      max: -1, inline: '', whiteSpaceIsEmpty: false,
+    }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -152,7 +137,7 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -161,23 +146,19 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
         </>
         );
       `,
-    },
+  },
 
 
-    // whiteSpaceIsEmpty should make no diff
-    {
-      options: [
-        {
-          max: -1, inline: '', whiteSpaceIsEmpty: false,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  // whiteSpaceIsEmpty should make no diff
+  {
+    options: [{
+      max: -1, inline: '', whiteSpaceIsEmpty: false,
+    }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
 const NoHands =
         <>
 
@@ -188,30 +169,26 @@ const NoHands =
 
                                                                               >;
       `,
-      output: `
+    output: `
 const NoHands =
         <>
 
           <h2>No Hands!</h2>
         </>;
       `,
-    },
+  },
 
 
-    // whiteSpaceIsEmpty should make no diff
-    {
-      options: [
-        {
-          max: -1, inline: '', whiteSpaceIsEmpty: true,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  // whiteSpaceIsEmpty should make no diff
+  {
+    options: [{
+      max: -1, inline: '', whiteSpaceIsEmpty: true,
+    }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -224,7 +201,7 @@ const NoHands =
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -233,17 +210,15 @@ const NoHands =
         </>
         );
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -256,7 +231,7 @@ const NoHands =
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -265,6 +240,5 @@ const NoHands =
         </>
         );
       `,
-    },
-  ],
+  }],
 });

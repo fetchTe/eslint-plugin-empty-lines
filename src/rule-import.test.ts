@@ -93,25 +93,19 @@ ruleTester.run('import', thePlug, {
           return true
         }
       `,
+    }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-
-  ],
-
-  invalid: [
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
         import {
           useTests,
 
@@ -129,7 +123,7 @@ ruleTester.run('import', thePlug, {
           return true
         }
       `,
-      output: `
+    output: `
         import {
           useTests,
           ohNo,
@@ -143,21 +137,19 @@ ruleTester.run('import', thePlug, {
           return true
         }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
         function MyTest() {
           import(
 
@@ -169,7 +161,7 @@ ruleTester.run('import', thePlug, {
           return true
         }
       `,
-      output: `
+    output: `
         function MyTest() {
           import(
           'groovyModule'
@@ -177,8 +169,5 @@ ruleTester.run('import', thePlug, {
           return true
         }
       `,
-    },
-
-
-  ],
+  }],
 });

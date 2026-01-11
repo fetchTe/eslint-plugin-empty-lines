@@ -67,21 +67,17 @@ ruleTester.run('object-expression', thePlug, {
           b: 2,
         };
       `,
-    },
-
-  ],
+    }],
 
 
   invalid: [
     // Object expression with too many empty lines
     {
       options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 1 },
+      }],
       code: `
         const boogieObject = {
           a: 1,
@@ -101,12 +97,10 @@ ruleTester.run('object-expression', thePlug, {
 
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         const dynomiteObject = {
           a: 1,
@@ -126,17 +120,14 @@ ruleTester.run('object-expression', thePlug, {
     // Nested object expressions with too many empty lines at different levels
     {
       options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 1 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 1 },
+      }],
       code: `
     const funkyObject = {
       a: 1,
@@ -168,17 +159,14 @@ ruleTester.run('object-expression', thePlug, {
 
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
     const farOutObject = {
       a: 1,
@@ -209,17 +197,14 @@ ruleTester.run('object-expression', thePlug, {
     // Empty lines at the beginning and end of object expressions
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      }],
       code: `
     const groovyObject = {
 
@@ -234,8 +219,5 @@ ruleTester.run('object-expression', thePlug, {
       b: 2,
     };
   `,
-    },
-
-
-  ],
+    }],
 });

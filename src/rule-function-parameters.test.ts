@@ -98,22 +98,17 @@ ruleTester.run('function-parameters', thePlug, {
           return a + param5;
         }
       `,
-    },
-
-
-  ],
+    }],
 
 
   invalid: [
     // Function parameters
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      }],
       code: `
         function harem(
           baron,
@@ -136,12 +131,10 @@ ruleTester.run('function-parameters', thePlug, {
     },
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      }],
       code: `
         function baron(karen, harem
 
@@ -161,12 +154,10 @@ ruleTester.run('function-parameters', thePlug, {
     },
     {
       options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 1 },
+      }],
       code: `
         const heron = (
           baron,
@@ -191,16 +182,14 @@ ruleTester.run('function-parameters', thePlug, {
     },
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         const baron =
 
@@ -228,24 +217,22 @@ ruleTester.run('function-parameters', thePlug, {
     },
     {
       options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
+      errors: [{
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 1, max: 0 },
+      },
+      {
+        messageId: MID_DEFAULT,
+        data: { count: 2, max: 0 },
+      }],
       code: `
         const runinOnFumes = (
           baron,
@@ -277,7 +264,6 @@ ruleTester.run('function-parameters', thePlug, {
           return a + harem;
         }
       `,
-    },
-  ],
+    }],
 
 });

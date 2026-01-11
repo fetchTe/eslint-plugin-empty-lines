@@ -128,23 +128,16 @@ ruleTester.run('for', thePlug, {
           return sum;
         }
       `,
-    },
+    }],
 
 
-  ],
-
-
-  invalid: [
-
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         const forPeace = () => {
           let ipeace = 0;
           for (let i = 0; i < 420; i++) {
@@ -156,7 +149,7 @@ ruleTester.run('for', thePlug, {
           return ipeace;
         }
       `,
-      output: `
+    output: `
         const forPeace = () => {
           let ipeace = 0;
           for (let i = 0; i < 420; i++) {
@@ -167,18 +160,16 @@ ruleTester.run('for', thePlug, {
           return ipeace;
         }
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
         const forHate = () => {
           const ihate = [1, 2, 3];
           for (const hate of ihate) {
@@ -190,7 +181,7 @@ ruleTester.run('for', thePlug, {
           return null;
         }
       `,
-      output: `
+    output: `
         const forHate = () => {
           const ihate = [1, 2, 3];
           for (const hate of ihate) {
@@ -200,17 +191,15 @@ ruleTester.run('for', thePlug, {
           return null;
         }
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         const forLove = () => {
           const ilove = { a: 1, b: 2, c: 3 };
 
@@ -222,7 +211,7 @@ ruleTester.run('for', thePlug, {
           return true;
         }
       `,
-      output: `
+    output: `
         const forLove = () => {
           const ilove = { a: 1, b: 2, c: 3 };
 
@@ -233,38 +222,36 @@ ruleTester.run('for', thePlug, {
           return true;
         }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      // @id::3:239
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    // @id::3:239
+    code: `
         const forAll = () => {
           const ilove = { a: 1, b: 2, c: 3 };
           const ihate = [1, 2, 3];
@@ -289,7 +276,7 @@ ruleTester.run('for', thePlug, {
           return true;
         }
       `,
-      output: `
+    output: `
         const forAll = () => {
           const ilove = { a: 1, b: 2, c: 3 };
           const ihate = [1, 2, 3];
@@ -307,21 +294,19 @@ ruleTester.run('for', thePlug, {
           return true;
         }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 4, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 4, max: 0 },
+    }],
+    code: `
         const forIsBefore = () => {
           for (let i = 0; i < 420; i++) {
 
@@ -334,25 +319,23 @@ ruleTester.run('for', thePlug, {
           }
         }
       `,
-      output: `
+    output: `
         const forIsBefore = () => {
           for (let i = 0; i < 420; i++) {
             const item = i;
           }
         }
       `,
-    },
+  },
 
 
-    {
-      name: 'doc1',
-      options: [{ max: 0}],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-      ],
-      code: `
+  {
+    name: 'doc1',
+    options: [{ max: 0}],
+    errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } }],
+    code: `
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -365,7 +348,7 @@ const forLoopMyForLoop = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     // 6flags 4ev3r
@@ -375,17 +358,15 @@ const forLoopMyForLoop = () => {
   }
 };
 `,
-    },
+  },
 
-    {
-      name: 'doc2',
-      options: [{ max: 0, whiteSpaceIsEmpty: true }],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
-      ],
-      code: `
+  {
+    name: 'doc2',
+    options: [{ max: 0, whiteSpaceIsEmpty: true }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      {messageId: MID_DEFAULT, data: { count: 1, max: 0 } }],
+    code: `
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -399,7 +380,7 @@ const forLoopMyLoop = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     for (const loopDeLoop of rollerCoaster[i]) {
@@ -410,16 +391,14 @@ const forLoopMyLoop = () => {
   }
 };
 `,
-    },
+  },
 
-    {
-      name: 'doc4',
-      options: [{ max: 1 }],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 4, max: 1 } },
-        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-      ],
-      code: `
+  {
+    name: 'doc4',
+    options: [{ max: 1 }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 4, max: 1 } },
+      {messageId: MID_DEFAULT, data: { count: 2, max: 1 } }],
+    code: `
 const forLoopMyLoop = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];
   for (const item of rollerCoaster) {
@@ -436,7 +415,7 @@ const forLoopMyLoop = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyLoop = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];
   for (const item of rollerCoaster) {
@@ -449,18 +428,16 @@ const forLoopMyLoop = () => {
   }
 };
 `,
-    },
+  },
 
 
-    {
-      name: 'doc3',
-      options: [{ max: 1 }],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-      ],
-      code: `
+  {
+    name: 'doc3',
+    options: [{ max: 1 }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+      {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+      {messageId: MID_DEFAULT, data: { count: 2, max: 1 } }],
+    code: `
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -481,7 +458,7 @@ const forLoopMyLoopReverse = () => {
   }
 };
 `,
-      output: `
+    output: `
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -499,9 +476,6 @@ const forLoopMyLoopReverse = () => {
   }
 };
 `,
-    },
-
-
-  ],
+  }],
 
 });

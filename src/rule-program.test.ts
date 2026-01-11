@@ -15,10 +15,9 @@ const thePlug = plugin.rules['program'] as never;
 
 
 ruleTester.run('program', thePlug, {
-  valid: [
-    {
-      options: [{ max: 10 }],
-      code: `
+  valid: [{
+    options: [{ max: 10 }],
+    code: `
 
 // A program that does nothing but includes elements for each rule type
 
@@ -110,11 +109,11 @@ const inMyHeadAWaltzPlays = () => {
 inMyHeadAWaltzPlays()
 
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0, whiteSpaceIsEmpty: false }],
-      code: `
+  {
+    options: [{ max: 0, whiteSpaceIsEmpty: false }],
+    code: `
       // A program that does nothing but includes elements for each rule type
       // ruleClass: a simple class definition
       class TestThatTune {
@@ -175,13 +174,13 @@ inMyHeadAWaltzPlays()
       }
       inMyHeadAWaltzPlays()
       `,
-    },
+  },
 
 
-    // whitespace empty lines
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: false }],
-      code: `
+  // whitespace empty lines
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: false }],
+    code: `
 
 
 // ruleClass: a simple class definition
@@ -269,23 +268,18 @@ const inMyHeadAWaltzPlays = () => {
 }
 inMyHeadAWaltzPlays()
 `,
-    },
+  }],
 
-
-  ],
-
-  invalid: [
-
-    {
-      options: [{ max: 0, whiteSpaceIsEmpty: true}],
-      errors: Array(15).fill({
-        messageId: MID_DEFAULT,
-        data: { count: 1, max: 0 },
-      }).concat(Array(4).fill({
-        messageId: MID_DEFAULT,
-        data: { count: 2, max: 0 },
-      })),
-      code: `
+  invalid: [{
+    options: [{ max: 0, whiteSpaceIsEmpty: true}],
+    errors: Array(15).fill({
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }).concat(Array(4).fill({
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    })),
+    code: `
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
   const danceSteps = [];
@@ -378,7 +372,7 @@ const inMyHeadAWaltzPlays = () => {
   return [finalPerformance, intensity, ['(', danceSteps.join(' → '), ')'].join('')].join(' ');
 };
 `.trim(),
-      output: `
+    output: `
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
   const danceSteps = [];
@@ -449,8 +443,5 @@ const inMyHeadAWaltzPlays = () => {
 };
 `.trim(),
 
-    },
-
-
-  ],
+  }],
 });

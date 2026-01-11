@@ -14,10 +14,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['while'] as never;
 
 ruleTester.run('while', thePlug, {
-  valid: [
-    {
-      options: [{ max: 1 }],
-      code: `
+  valid: [{
+    options: [{ max: 1 }],
+    code: `
         function whizBangLoop() {
           let i = 0;
           while (i < 5) {
@@ -27,10 +26,10 @@ ruleTester.run('while', thePlug, {
           }
         }
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
 let i = 0;
 do {
   console.log(i);
@@ -38,11 +37,11 @@ do {
   i++;
 } while (i < 5);
       `,
-    },
-    // whitespace empty lines
-    {
-      options: [{ max: 0, whiteSpaceIsEmpty: false }],
-      code: `
+  },
+  // whitespace empty lines
+  {
+    options: [{ max: 0, whiteSpaceIsEmpty: false }],
+    code: `
         function spaceLoop() {
           let i = 0;
           while (i < 5) {
@@ -54,22 +53,16 @@ do {
           }
         }
       `,
-    },
+  }],
 
 
-  ],
-
-
-  invalid: [
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function bumpyLoop() {
           let i = 0;
           while (i < 5) {
@@ -82,7 +75,7 @@ do {
 
         }
       `,
-      output: `
+    output: `
         function bumpyLoop() {
           let i = 0;
           while (i < 5) {
@@ -94,21 +87,19 @@ do {
 
         }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 let doThe = 0;
 do {
 
@@ -117,25 +108,23 @@ do {
   i++;
 } while (i < 5);
 `,
-      output: `
+    output: `
 let doThe = 0;
 do {
   console.log('dew: ' + i);
   i++;
 } while (i < 5);
 `,
-    },
+  },
 
-    // whitespace non-empty lines
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: true }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  // whitespace non-empty lines
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: true }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         function whitespaceWobble() {
           let i = 0;
           while (i < 5) {
@@ -146,7 +135,7 @@ do {
           }
         }
       `,
-      output: `
+    output: `
         function whitespaceWobble() {
           let i = 0;
           while (i < 5) {
@@ -156,22 +145,20 @@ do {
           }
         }
       `,
+  },
+
+
+  {
+    options: [{ max: 1}],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
     },
-
-
     {
-      options: [{ max: 1}],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 const clap = () => {
 
   let x = 10;
@@ -193,7 +180,7 @@ const clap = () => {
 }
 
       `,
-      output: `
+    output: `
 const clap = () => {
 
   let x = 10;
@@ -213,10 +200,7 @@ const clap = () => {
 }
 
       `,
-    },
-
-
-  ],
+  }],
 
 
 });

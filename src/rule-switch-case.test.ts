@@ -15,9 +15,8 @@ const thePlug = plugin.rules['switch-case'] as never;
 
 
 ruleTester.run('switch-case', thePlug, {
-  valid: [
-    {
-      code: `
+  valid: [{
+    code: `
         function getSwitchy(value) {
           switch (value) {
             case 1:
@@ -31,10 +30,10 @@ ruleTester.run('switch-case', thePlug, {
           }
         }
       `,
-      options: [{ max: 0 }],
-    },
-    {
-      code: `
+    options: [{ max: 0 }],
+  },
+  {
+    code: `
         function switchMeOn(value) {
           switch (value) {
             case 1:
@@ -50,24 +49,20 @@ ruleTester.run('switch-case', thePlug, {
           }
         }
       `,
-      options: [{ max: 1 }],
-    },
-  ],
+    options: [{ max: 1 }],
+  }],
 
-  invalid: [
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
         function funkySwitch(value) {
           switch (value) {
             case 1:
@@ -86,7 +81,7 @@ ruleTester.run('switch-case', thePlug, {
               console.log('default');
           }
         }`,
-      output: `
+    output: `
         function funkySwitch(value) {
           switch (value) {
             case 1:
@@ -102,10 +97,10 @@ ruleTester.run('switch-case', thePlug, {
               console.log('default');
           }
         }`,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
         function switchMeOff(value) {
           switch (value) {
             case 1:
@@ -127,13 +122,11 @@ ruleTester.run('switch-case', thePlug, {
           }
         }`,
 
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      output: `
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    output: `
         function switchMeOff(value) {
           switch (value) {
             case 1:
@@ -152,6 +145,5 @@ ruleTester.run('switch-case', thePlug, {
               console.log('default');
           }
         }`,
-    },
-  ],
+  }],
 });

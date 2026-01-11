@@ -31,17 +31,13 @@ const thePlug = plugin.rules['jsx-closing'] as never;
 // -----------------------------------------------------------------------------
 ruleTester.run('jsx-closing', thePlug, {
   valid: [],
-  invalid: [
-
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -55,7 +51,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -65,21 +61,19 @@ ruleTester.run('jsx-closing', thePlug, {
         </div>)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -95,7 +89,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -105,21 +99,19 @@ ruleTester.run('jsx-closing', thePlug, {
         </div>)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: true}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 4, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 4, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div
 
@@ -140,7 +132,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div
 
@@ -154,21 +146,19 @@ ruleTester.run('jsx-closing', thePlug, {
         </div >)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
 const Other = <div
 
 >
@@ -183,7 +173,7 @@ const Other = <div
 
         >;
       `,
-      output: `
+    output: `
 const Other = <div
 
 >
@@ -193,75 +183,67 @@ const Other = <div
 
         </div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
 
 
         >;
       `,
-      output: `
+    output: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
 
 
         >;`,
-      output: `
+    output: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div>;`,
-    },
+  },
 
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></
 
         div>
       };
       `,
-      output: `
+    output: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></div>
       };
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 5, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 5, max: -1 },
+    }],
+    code: `
       const OverLimit = () =>
 
         <
@@ -280,7 +262,7 @@ const Other = <div
 
         >;
       `,
-      output: `
+    output: `
       const OverLimit = () =>
 
         <
@@ -293,16 +275,14 @@ const Other = <div
           <h3>Exceeded Empty Lines</h3>
         </div>;
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -318,7 +298,7 @@ const Other = <div
         );
       }
       `,
-      output: `
+    output: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -330,20 +310,18 @@ const Other = <div
         );
       }
       `,
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
     },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       function AnotherExcess() {
 
         return (<section>
@@ -356,7 +334,7 @@ const Other = <div
         /section>);
       }
       `,
-      output: `
+    output: `
       function AnotherExcess() {
 
         return (<section>
@@ -365,21 +343,19 @@ const Other = <div
         </section>);
       }
       `,
-    },
+  },
 
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    },
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InMyLines = () => {
         return (<section>
 
@@ -391,7 +367,7 @@ const Other = <div
         /section>);
       };
       `,
-      output: `
+    output: `
       const InMyLines = () => {
         return (<section>
 
@@ -399,18 +375,16 @@ const Other = <div
         </section>);
       };
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -421,7 +395,7 @@ const Other = <div
         />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -430,16 +404,14 @@ const Other = <div
         </>
         );
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -450,7 +422,7 @@ const Other = <div
 />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -459,16 +431,14 @@ const Other = <div
         </>
         );
       `,
-    },
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -479,7 +449,7 @@ const Other = <div
                                                                               />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -488,22 +458,18 @@ const Other = <div
         </>
         );
       `,
-    },
+  },
 
-    // whiteSpaceIsEmpty should make no diff
-    {
-      options: [
-        {
-          max: -1, inline: '', whiteSpaceIsEmpty: false,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  // whiteSpaceIsEmpty should make no diff
+  {
+    options: [{
+      max: -1, inline: '', whiteSpaceIsEmpty: false,
+    }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -516,7 +482,7 @@ const Other = <div
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -525,23 +491,19 @@ const Other = <div
         </>
         );
       `,
-    },
+  },
 
 
-    // whiteSpaceIsEmpty should make no diff
-    {
-      options: [
-        {
-          max: -1, inline: '', whiteSpaceIsEmpty: false,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  // whiteSpaceIsEmpty should make no diff
+  {
+    options: [{
+      max: -1, inline: '', whiteSpaceIsEmpty: false,
+    }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
 const NoHands =
         <>
 
@@ -552,30 +514,26 @@ const NoHands =
 
                                                                               >;
       `,
-      output: `
+    output: `
 const NoHands =
         <>
 
           <h2>No Hands!</h2>
         </>;
       `,
-    },
+  },
 
 
-    // whiteSpaceIsEmpty should make no diff
-    {
-      options: [
-        {
-          max: -1, inline: '', whiteSpaceIsEmpty: true,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  // whiteSpaceIsEmpty should make no diff
+  {
+    options: [{
+      max: -1, inline: '', whiteSpaceIsEmpty: true,
+    }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -588,7 +546,7 @@ const NoHands =
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -597,17 +555,15 @@ const NoHands =
         </>
         );
       `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 3, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 3, max: -1 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -620,7 +576,7 @@ const NoHands =
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -629,10 +585,7 @@ const NoHands =
         </>
         );
       `,
-    },
-
-
-  ],
+  }],
 });
 
 
@@ -641,17 +594,13 @@ const NoHands =
 // -----------------------------------------------------------------------------
 ruleTester.run('jsx-closing', thePlug, {
   valid: [],
-  invalid: [
-
-    {
-      options: [{ max: 1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -664,7 +613,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -675,17 +624,15 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-    },
+  },
 
-    {
-      options: [{ max: 2, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 3, max: 2 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 2, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 3, max: 2 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -701,7 +648,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -715,17 +662,15 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-    },
+  },
 
-    {
-      options: [{ max: 3, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 4, max: 3 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 3, inline: true}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 4, max: 3 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div
 
@@ -746,7 +691,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div
 
@@ -765,21 +710,19 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
 const Other = <div
 
 >
@@ -794,7 +737,7 @@ const Other = <div
 
         >;
       `,
-      output: `
+    output: `
 const Other = <div
 
 >
@@ -804,84 +747,76 @@ const Other = <div
 
         </div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
 
 
         >;
       `,
-      output: `
+    output: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div>;
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
 
 
         >;`,
-      output: `
+    output: `
       const TooManyLines = () => <div><h1>Too many line breaks</h1></div
         >;`,
-    },
+  },
 
 
-    {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></
 
         div>
       };
       `,
-      output: `
+    output: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></div>
       };
       `,
+  },
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
     {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
+    {
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const OverLimit = () =>
 
         <
@@ -900,7 +835,7 @@ const Other = <div
 
         >;
       `,
-      output: `
+    output: `
       const OverLimit = () =>
 
         <
@@ -913,16 +848,14 @@ const Other = <div
           <h3>Exceeded Empty Lines</h3>
         </div>;
       `,
-    },
-    {
-      options: [{ max: 1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -937,7 +870,7 @@ const Other = <div
         );
       }
       `,
-      output: `
+    output: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -949,20 +882,18 @@ const Other = <div
         );
       }
       `,
+  },
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
     {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       function AnotherExcess() {
 
         return (<section>
@@ -975,7 +906,7 @@ const Other = <div
         /section>);
       }
       `,
-      output: `
+    output: `
       function AnotherExcess() {
 
         return (<section>
@@ -984,21 +915,19 @@ const Other = <div
         </section>);
       }
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InMyLines = () => {
         return (<section>
 
@@ -1010,7 +939,7 @@ const Other = <div
         /section>);
       };
       `,
-      output: `
+    output: `
       const InMyLines = () => {
         return (<section>
 
@@ -1018,21 +947,19 @@ const Other = <div
         </section>);
       };
       `,
-    },
+  },
 
 
-    /**                                                                   @fragments
+  /**                                                                   @fragments
 @desc: fragments
 ***                                                                           */
-    {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -1043,7 +970,7 @@ const Other = <div
         />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -1052,16 +979,14 @@ const Other = <div
         </>
         );
       `,
-    },
-    {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -1072,7 +997,7 @@ const Other = <div
 />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -1081,16 +1006,14 @@ const Other = <div
         </>
         );
       `,
-    },
-    {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -1101,7 +1024,7 @@ const Other = <div
                                                                               />
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -1110,26 +1033,22 @@ const Other = <div
         </>
         );
       `,
-    },
+  },
 
-    // whiteSpaceIsEmpty should make a diff
+  // whiteSpaceIsEmpty should make a diff
+  {
+    options: [{
+      max: 0, inline: '', whiteSpaceIsEmpty: false,
+    }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [
-        {
-          max: 0, inline: '', whiteSpaceIsEmpty: false,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -1142,7 +1061,7 @@ const Other = <div
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -1151,27 +1070,23 @@ const Other = <div
         </>
         );
       `,
+  },
+
+
+  // whiteSpaceIsEmpty should make a diff
+  {
+    options: [{
+      max: 0, inline: '', whiteSpaceIsEmpty: false,
+    }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
-
-
-    // whiteSpaceIsEmpty should make a diff
     {
-      options: [
-        {
-          max: 0, inline: '', whiteSpaceIsEmpty: false,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 const NoHands =
         <>
 
@@ -1182,34 +1097,30 @@ const NoHands =
 
                                                                               >;
       `,
-      output: `
+    output: `
 const NoHands =
         <>
 
           <h2>No Hands!</h2>
         </>;
       `,
+  },
+
+
+  // whiteSpaceIsEmpty should make a diff
+  {
+    options: [{
+      max: 0, inline: '', whiteSpaceIsEmpty: true,
+    }],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
     },
-
-
-    // whiteSpaceIsEmpty should make a diff
     {
-      options: [
-        {
-          max: 0, inline: '', whiteSpaceIsEmpty: true,
-        },
-      ],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -1222,7 +1133,7 @@ const NoHands =
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -1231,21 +1142,19 @@ const NoHands =
         </>
         );
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const InlineSpace = () =>
         (
         <>
@@ -1258,7 +1167,7 @@ const NoHands =
                                                                               >
         );
       `,
-      output: `
+    output: `
       const InlineSpace = () =>
         (
         <>
@@ -1267,10 +1176,7 @@ const NoHands =
         </>
         );
       `,
-    },
-
-
-  ],
+  }],
 });
 
 
@@ -1279,10 +1185,9 @@ const NoHands =
 // -----------------------------------------------------------------------------
 ruleTester.run('jsx-closing', thePlug, {
 
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const KeepItSingle = () => {
         return (<div>
 
@@ -1291,10 +1196,10 @@ ruleTester.run('jsx-closing', thePlug, {
         </div>)
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function NoEmptyLinesHere() {
         return <div
           class=".test"
@@ -1304,10 +1209,10 @@ ruleTester.run('jsx-closing', thePlug, {
         >
       }
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const JustEnough = () => (
         <div
           class=".test"
@@ -1321,19 +1226,15 @@ ruleTester.run('jsx-closing', thePlug, {
         >
       );
       `,
-    },
-  ],
+  }],
 
-  invalid: [
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  invalid: [{
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       const TooManyLines = () => {
         return (<div>
 
@@ -1346,7 +1247,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-      output: `
+    output: `
       const TooManyLines = () => {
         return (<div>
 
@@ -1358,39 +1259,35 @@ ruleTester.run('jsx-closing', thePlug, {
         >)
       };
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></
 
         div>
       };
       `,
-      output: `
+    output: `
       const AbsolutelyNone = () => {
         return <div><p>No breaks allowed!</p></
         div>
       };
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const OverLimit = () =>
 
         <div>
@@ -1404,7 +1301,7 @@ ruleTester.run('jsx-closing', thePlug, {
 
         >;
       `,
-      output: `
+    output: `
       const OverLimit = () =>
 
         <div>
@@ -1416,16 +1313,14 @@ ruleTester.run('jsx-closing', thePlug, {
         div
         >;
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -1440,7 +1335,7 @@ ruleTester.run('jsx-closing', thePlug, {
         );
       }
       `,
-      output: `
+    output: `
       function FragmentedTooMuch() {
         return (
           <>
@@ -1453,20 +1348,18 @@ ruleTester.run('jsx-closing', thePlug, {
         );
       }
       `,
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       function AnotherExcess() {
 
         return (<section>
@@ -1479,7 +1372,7 @@ ruleTester.run('jsx-closing', thePlug, {
         /section>);
       }
       `,
-      output: `
+    output: `
       function AnotherExcess() {
 
         return (<section>
@@ -1490,16 +1383,14 @@ ruleTester.run('jsx-closing', thePlug, {
         /section>);
       }
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const NoInlineSpace = () =>
         (
         <>
@@ -1510,7 +1401,7 @@ ruleTester.run('jsx-closing', thePlug, {
         />
         );
       `,
-      output: `
+    output: `
       const NoInlineSpace = () =>
         (
         <>
@@ -1520,55 +1411,48 @@ ruleTester.run('jsx-closing', thePlug, {
         />
         );
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 const NoSpaceForLife = () => <>
     <h1>Why Dont You Do What I Want You To Do</h1>
   </
 
     >;
 `,
-      output: `
+    output: `
 const NoSpaceForLife = () => <>
     <h1>Why Dont You Do What I Want You To Do</h1>
   </
     >;
 `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const NoSpaceForLife = () => <>
           <h1>Why Dont You Do What I Want You To Do</h1>
         </
 
           >;
 `,
-      output: `
+    output: `
       const NoSpaceForLife = () => <>
           <h1>Why Dont You Do What I Want You To Do</h1>
         </
           >;
 `,
-    },
-
-
-  ],
+  }],
 });
 
 
@@ -1658,25 +1542,20 @@ ruleTester.run('jsx-closing', thePlug, {
         >
       );
       `,
+    }],
+
+
+  invalid: [{
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
     },
-
-  ],
-
-
-  invalid: [
     {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const InlineForced = () => {
         return (<div>
 
@@ -1688,7 +1567,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >);
       };
       `,
-      output: `
+    output: `
       const InlineForced = () => {
         return (<div>
 
@@ -1697,18 +1576,16 @@ ruleTester.run('jsx-closing', thePlug, {
         </div>);
       };
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_SOFT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const TooManyLinesWithInline = () => {
         return (<div>
 
@@ -1720,7 +1597,7 @@ ruleTester.run('jsx-closing', thePlug, {
         >);
       };
       `,
-      output: `
+    output: `
       const TooManyLinesWithInline = () => {
         return (<div>
 
@@ -1730,42 +1607,38 @@ ruleTester.run('jsx-closing', thePlug, {
         </div>);
       };
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0}],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0}],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 const NoSpaceForLife = () => <>
     <h1>Why Dont You Do What I Want You To Do</h1>
   <
 
   />;
 `,
-      output: `
+    output: `
 const NoSpaceForLife = () => <>
     <h1>Why Dont You Do What I Want You To Do</h1>
   <
   />;
 `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const NoInline = () => {
         return (<div>
 
@@ -1777,7 +1650,7 @@ const NoSpaceForLife = () => <>
         >);
       };
       `,
-      output: `
+    output: `
       const NoInline = () => {
         return (<div>
 
@@ -1788,23 +1661,21 @@ const NoSpaceForLife = () => <>
         >);
       };
       `,
+  },
+
+
+
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: 0 },
     },
-
-
-
     {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const NoInline = () => {
         return (<div>
           <h1>How Many Is Too Many?</h1>
@@ -1814,7 +1685,7 @@ const NoSpaceForLife = () => <>
         >);
       };
       `,
-      output: `
+    output: `
       const NoInline = () => {
         return (<div>
           <h1>How Many Is Too Many?</h1>
@@ -1822,91 +1693,81 @@ const NoSpaceForLife = () => <>
         </div>);
       };
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: -1, inline: '\t'}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: '\t'}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
 \t\tconst InlineForcedPlusTabs = () =>
 \t\t\t<h1>Tim 3:16—All Scripture is God-breathed and spaced, not tabbed.<
 \t\t\t\t/h1
 \t\t
 \t\t\t\t>;\n`,
-      output: `
+    output: `
 \t\tconst InlineForcedPlusTabs = () =>
 \t\t\t<h1>Tim 3:16—All Scripture is God-breathed and spaced, not tabbed.<\t/h1\t>;
 `,
-    },
+  },
 
-    {
-      options: [{ max: -1, inline: ''}],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 2, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: ''}],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 2, max: -1 },
+    }],
+    code: `
 \t\tconst InlineForcedPlusTabs = () => <h1>John 3:16—For God So Loved the World, that he gave his only begotten Tab key<
 \t\t\t\t/h1
 \t\t
 \t\t\t\t>;\n`,
-      output: `
+    output: `
 \t\tconst InlineForcedPlusTabs = () => <h1>John 3:16—For God So Loved the World, that he gave his only begotten Tab key</h1>;
 `,
-    },
+  },
 
 
 
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
 const NoSpaceForLife = () => <>
     <h1>Why Dont You Do What I Want You To Do</h1>
   </
 
     >;
 `,
-      output: `
+    output: `
 const NoSpaceForLife = () => <>
     <h1>Why Dont You Do What I Want You To Do</h1>
   </>;
 `,
-    },
-    {
-      options: [{ max: -1, inline: '' }],
-      errors: [
-        {
-          messageId: MID_INLINE_HARD,
-          data: { count: 1, max: -1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: -1, inline: '' }],
+    errors: [{
+      messageId: MID_INLINE_HARD,
+      data: { count: 1, max: -1 },
+    }],
+    code: `
       const NoSpaceForLife = () => <>
           <h1>Why Dont You Do What I Want You To Do</h1>
         </
 
           >;
 `,
-      output: `
+    output: `
       const NoSpaceForLife = () => <>
           <h1>Why Dont You Do What I Want You To Do</h1>
         </>;
 `,
-    },
-
-  ],
+  }],
 });

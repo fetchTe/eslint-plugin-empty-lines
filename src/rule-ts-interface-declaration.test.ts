@@ -23,10 +23,9 @@ const thePlug = plugin.rules['ts-interface-declaration'] as never;
 
 
 ruleTester.run('ts-interface-declaration', thePlug, {
-  valid: [
-    {
-      options: [{ max: 1 }],
-      code: `
+  valid: [{
+    options: [{ max: 1 }],
+    code: `
 interface PirateShip {
   shipName: string;
 
@@ -39,10 +38,43 @@ interface PirateShip {
   cannons: number;
 }
       `,
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
+interface PirateShip {
+  shipName: string;
+  captain: string;
+  crewSize: number;
+  treasureChest: string[];
+  cannons: number;
+}
+      `,
+  }],
+
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
     {
-      options: [{ max: 0 }],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
+interface PirateShip {
+  shipName: string;
+
+  captain: string;
+
+  crewSize: number;
+  treasureChest: string[];
+  cannons: number;
+}
+      `,
+    output: `
 interface PirateShip {
   shipName: string;
   captain: string;
@@ -51,59 +83,19 @@ interface PirateShip {
   cannons: number;
 }
       `,
+  },
+
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-  ],
-
-
-  invalid: [
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
-interface PirateShip {
-  shipName: string;
-
-  captain: string;
-
-  crewSize: number;
-  treasureChest: string[];
-  cannons: number;
-}
-      `,
-      output: `
-interface PirateShip {
-  shipName: string;
-  captain: string;
-  crewSize: number;
-  treasureChest: string[];
-  cannons: number;
-}
-      `,
-    },
-
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 interface SpaceShip extends PirateShip {
   fuelType: string;
 
@@ -112,17 +104,14 @@ interface SpaceShip extends PirateShip {
 }
 
       `,
-      output: `
+    output: `
 interface SpaceShip extends PirateShip {
   fuelType: string;
   lasers: number;
 }
 
       `,
-    },
-
-
-  ],
+  }],
 
 
 });

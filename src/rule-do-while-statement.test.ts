@@ -15,10 +15,9 @@ const thePlug = plugin.rules['do-while-statement'] as never;
 
 
 ruleTester.run('do-while-statement', thePlug, {
-  valid: [
-    {
-      options: [{ max: 1 }],
-      code: `
+  valid: [{
+    options: [{ max: 1 }],
+    code: `
 let i = 0;
 do {
   console.log(i);
@@ -26,11 +25,11 @@ do {
   i++;
 } while (i < 5);
       `,
-    },
-    // whitespace empty lines
-    {
-      options: [{ max: 0, whiteSpaceIsEmpty: false }],
-      code: `
+  },
+  // whitespace empty lines
+  {
+    options: [{ max: 0, whiteSpaceIsEmpty: false }],
+    code: `
         function spaceLoop() {
           let i = 0;
           do {
@@ -42,27 +41,20 @@ do {
           } while (i < 5);
         }
       `,
+  }],
+
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
-
-
-  ],
-
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 let doThe = 0;
 do {
 
@@ -71,25 +63,23 @@ do {
   i++;
 } while (i < 5);
 `,
-      output: `
+    output: `
 let doThe = 0;
 do {
   console.log('dew: ' + i);
   i++;
 } while (i < 5);
 `,
-    },
+  },
 
-    // whitespace non-empty lines
-    {
-      options: [{ max: 1, whiteSpaceIsEmpty: true }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  // whitespace non-empty lines
+  {
+    options: [{ max: 1, whiteSpaceIsEmpty: true }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 
         function whitespaceWobble() {
           let doYo = 0;
@@ -102,7 +92,7 @@ do {
           } while (i < 5);
         }
       `,
-      output: `
+    output: `
 
         function whitespaceWobble() {
           let doYo = 0;
@@ -114,18 +104,16 @@ do {
           } while (i < 5);
         }
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 1}],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1}],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
 const clap = () => {
 
   let x = 10;
@@ -150,7 +138,7 @@ const clap = () => {
 }
 
 `,
-      output: `
+    output: `
 const clap = () => {
 
   let x = 10;
@@ -174,10 +162,7 @@ const clap = () => {
 }
 
 `,
-    },
-
-
-  ],
+  }],
 
 
 });

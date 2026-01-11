@@ -16,10 +16,9 @@ const thePlug = plugin.rules['array-pattern'] as never;
 
 ruleTester.run('array-pattern', thePlug, {
 
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
         const arrayMe = ([
           a,
           b,
@@ -28,10 +27,10 @@ ruleTester.run('array-pattern', thePlug, {
           return a + b + c;
         };
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
         const arrayMe = ([
           a,
 
@@ -44,24 +43,19 @@ ruleTester.run('array-pattern', thePlug, {
           return a + b + c;
         };
       `,
+  }],
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-  ],
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 0 },
+    }],
+    code: `
         const anArrayPattern = ([
           a,
 
@@ -75,7 +69,7 @@ ruleTester.run('array-pattern', thePlug, {
           return a + b + c;
         };
       `,
-      output: `
+    output: `
         const anArrayPattern = ([
           a,
           b,
@@ -84,21 +78,19 @@ ruleTester.run('array-pattern', thePlug, {
           return a + b + c;
         };
       `,
-    },
+  },
 
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    },
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
         const [
           a,
 
@@ -110,7 +102,7 @@ ruleTester.run('array-pattern', thePlug, {
           c,
         ] = [1, 2, 3];
       `,
-      output: `
+    output: `
         const [
           a,
 
@@ -119,16 +111,14 @@ ruleTester.run('array-pattern', thePlug, {
           c,
         ] = [1, 2, 3];
       `,
-    },
+  },
 
 
-    {
-      options: [{ max: 0, inline: ' ' }],
-      errors: [
-        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
-        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: ' ' }],
+    errors: [{messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
+      {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }}],
+    code: `
 const celestialBody = {
   orbit: ['sun',
 
@@ -143,7 +133,7 @@ const celestialBody = {
     ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
 };
 `,
-      output: `
+    output: `
 const celestialBody = {
   orbit: ['sun',
 
@@ -154,17 +144,15 @@ const celestialBody = {
     ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
 };
 `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       (function () {
         var bar;
         for ([bar.a,
@@ -173,7 +161,7 @@ const celestialBody = {
           bar.b, bar.c = d] in array);
       }());
       `,
-      output: `
+    output: `
       (function () {
         var bar;
         for ([bar.a,
@@ -181,14 +169,14 @@ const celestialBody = {
           bar.b, bar.c = d] in array);
       }());
       `,
-    },
+  },
 
 
-    {
-      name: 'doc2',
-      options: [{ max: 0 }],
-      errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 }}],
-      code: `
+  {
+    name: 'doc2',
+    options: [{ max: 0 }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 }}],
+    code: `
 const topTierArray = (trinity = [
   'primal',
 
@@ -204,7 +192,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 `,
-      output: `
+    output: `
 const topTierArray = (trinity = [
   'primal',
 
@@ -219,7 +207,5 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 `,
-    },
-
-  ],
+  }],
 });

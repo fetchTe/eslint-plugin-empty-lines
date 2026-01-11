@@ -22,18 +22,17 @@ const thePlug = plugin.rules['jsx-opening'] as never;
 
 ruleTester.run('jsx-opening', thePlug, {
 
-  valid: [
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
       const ZeroTolerance = () => {
         return (<div><p>Keep it compact!</p></div>);
       };
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       const SingleBreakAllowed = () => {
         return (
           <header>
@@ -43,10 +42,10 @@ ruleTester.run('jsx-opening', thePlug, {
         );
       };
       `,
-    },
-    {
-      options: [{ max: 2 }],
-      code: `
+  },
+  {
+    options: [{ max: 2 }],
+    code: `
       const AlmostTooMuch = () => (
         <main
 
@@ -59,10 +58,10 @@ ruleTester.run('jsx-opening', thePlug, {
         </main>
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    code: `
       function Minimalist() {
         return (
           <>
@@ -73,23 +72,19 @@ ruleTester.run('jsx-opening', thePlug, {
         );
       }
       `,
-    },
-  ],
+  }],
 
-  invalid: [
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       const OneExtraLine = () => (
         <
 
@@ -103,7 +98,7 @@ ruleTester.run('jsx-opening', thePlug, {
         >
       );
       `,
-      output: `
+    output: `
       const OneExtraLine = () => (
         <
         div
@@ -115,16 +110,14 @@ ruleTester.run('jsx-opening', thePlug, {
         >
       );
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
       const DoubleTrouble = () => (
         <div
 
@@ -134,7 +127,7 @@ ruleTester.run('jsx-opening', thePlug, {
         </div>
       );
       `,
-      output: `
+    output: `
       const DoubleTrouble = () => (
         <div
 
@@ -143,20 +136,18 @@ ruleTester.run('jsx-opening', thePlug, {
         </div>
       );
       `,
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
     },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
       function ExcessivelyVerbose() {
         return (
           <main>
@@ -175,7 +166,7 @@ ruleTester.run('jsx-opening', thePlug, {
         );
       }
       `,
-      output: `
+    output: `
       function ExcessivelyVerbose() {
         return (
           <main>
@@ -192,16 +183,14 @@ ruleTester.run('jsx-opening', thePlug, {
         );
       }
       `,
-    },
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
       const TripleMess = () => (
         <footer
 
@@ -213,7 +202,7 @@ ruleTester.run('jsx-opening', thePlug, {
         </footer>
       );
       `,
-      output: `
+    output: `
       const TripleMess = () => (
         <footer
 
@@ -223,16 +212,14 @@ ruleTester.run('jsx-opening', thePlug, {
         </footer>
       );
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-      ],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
+    }],
+    code: `
       const OverzealousGaps = () =>
         <div
 
@@ -241,27 +228,25 @@ ruleTester.run('jsx-opening', thePlug, {
           <h1>Trim the fat!</h1>
         </div>;
       `,
-      output: `
+    output: `
       const OverzealousGaps = () =>
         <div
           id="too-much-space">
           <h1>Trim the fat!</h1>
         </div>;
       `,
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
     },
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 1 },
+    }],
+    code: `
       const SpacingNightmare = () =>
         (
           <
@@ -280,7 +265,7 @@ ruleTester.run('jsx-opening', thePlug, {
           </>
         );
       `,
-      output: `
+    output: `
       const SpacingNightmare = () =>
         (
           <
@@ -295,6 +280,5 @@ ruleTester.run('jsx-opening', thePlug, {
           </>
         );
       `,
-    },
-  ],
+  }],
 });

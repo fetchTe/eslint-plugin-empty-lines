@@ -16,32 +16,30 @@ const thePlug = plugin.rules['array-expression'] as never;
 
 ruleTester.run('array-expression', thePlug, {
 
-  valid: [
-
-    {
-      options: [{ max: 0 }],
-      code: `
+  valid: [{
+    options: [{ max: 0 }],
+    code: `
 const fn = () => ([
 true,
 'in an array, not function',
 false,
 ]);
       `,
-    },
-    {
-      options: [{ max: 0 }],
-      code: `
+  },
+  {
+    options: [{ max: 0 }],
+    code: `
         const myArray = [
           1,
           2,
           3,
         ];
       `,
-    },
+  },
 
-    {
-      options: [{ max: 1 }],
-      code: `
+  {
+    options: [{ max: 1 }],
+    code: `
         const nestedArray = [
           1,
 
@@ -54,26 +52,20 @@ false,
           3,
         ];
       `,
+  }],
+
+
+  invalid: [{
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 0 },
     },
-
-  ],
-
-
-  invalid: [
-
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 3, max: 0 },
+    }],
+    code: `
         const myArray = [
           1,
 
@@ -85,27 +77,25 @@ false,
           3,
         ];
       `,
-      output: `
+    output: `
         const myArray = [
           1,
           2,
           3,
         ];
       `,
+  },
+  {
+    options: [{ max: 1 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
     },
     {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 2, max: 1 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 2, max: 1 },
+    }],
+    code: `
         const nestedArray = [
           1,
 
@@ -120,7 +110,7 @@ false,
           3,
         ];
       `,
-      output: `
+    output: `
         const nestedArray = [
           1,
 
@@ -133,21 +123,19 @@ false,
           3,
         ];
       `,
-    },
+  },
 
+  {
+    options: [{ max: 0 }],
+    errors: [{
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    },
     {
-      options: [{ max: 0 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
-        },
-      ],
-      code: `
+      messageId: MID_DEFAULT,
+      data: { count: 1, max: 0 },
+    }],
+    code: `
 const fn = () => ([
 true,
 
@@ -156,22 +144,20 @@ true,
 false,
 ]);
       `,
-      output: `
+    output: `
 const fn = () => ([
 true,
 'in an array, not function',
 false,
 ]);
       `,
-    },
+  },
 
-    {
-      options: [{ max: 0, inline: ' ' }],
-      errors: [
-        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
-        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
-      ],
-      code: `
+  {
+    options: [{ max: 0, inline: ' ' }],
+    errors: [{messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
+      {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }}],
+    code: `
 const celestialBody = {
   orbit: ['sun',
 
@@ -186,7 +172,7 @@ const celestialBody = {
     ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
 };
 `,
-      output: `
+    output: `
 const celestialBody = {
   orbit: ['sun', 'moon', 'stars'],
   describe: ([
@@ -197,13 +183,13 @@ const celestialBody = {
     ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
 };
 `,
-    },
+  },
 
-    {
-      name: 'doc2',
-      options: [{ max: 0 }],
-      errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 }}],
-      code: `
+  {
+    name: 'doc2',
+    options: [{ max: 0 }],
+    errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 }}],
+    code: `
 const topTierArray = (trinity = [
   'primal',
 
@@ -219,7 +205,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 `,
-      output: `
+    output: `
 const topTierArray = (trinity = [
   'primal',
   'fission',
@@ -234,8 +220,5 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 `,
-    },
-
-
-  ],
+  }],
 });
