@@ -1,0 +1,306 @@
+## `{{id}}`
+{{untested}}{{alias}}
+#### Description
+This rule limits the number of consecutive empty lines allowed within {{desc}}.{{note}}
+{{alt}}
+#### Options
+- `max`
+  - Default: `{{max}}`
+  - The maximum number of consecutive empty lines allowed
+- `whiteSpaceIsEmpty`
+  - Default: `false`
+  - If lines containing only whitespace should be treated as empty
+
+#### Scope
+```
+{{targets}}
+```
+
+#### 🟢 Pass
+```js
+{{pass}}
+```
+
+#### 🔴 Fail
+```js
+{{fail}}
+```
+
+{{docs}}
+
+<br/><br/><br/>
+
+
+<!-- AUTO_GEN:SPLIT_PART -->
+
+# One Doc to Rule the All
+
+
+<details>
+<summary><b>Scope/Hierarchy Reference Tree</b> <i>(click to reveal)</i> </summary>
+
+> simplified for brevity–for the full spec visit: [typescript-eslint.io/.../ast-spec](https://typescript-eslint.io/packages/typescript-estree/ast-spec/)
+
+```
+⟳=recursive
+■=tested-rule
+└── Program ⟳
+    ├── <Declarations>
+    │   ├── ImportDeclaration
+    │   │   ├── ImportSpecifier
+    │   │   ├── ImportDefaultSpecifier
+    │   │   ├── ImportNamespaceSpecifier
+    │   │   └── ImportAttribute
+    │   ├── ExportAllDeclaration
+    │   ├── ExportDefaultDeclaration
+    │   ├── ExportNamedDeclaration
+    │   │   └── ExportSpecifier
+    │   ├── VariableDeclaration
+    │   │   └── VariableDeclarator
+    │   │       ├── ArrayPattern
+    │   │       ├── ObjectPattern
+    │   │       └── AssignmentPattern
+    │   ├── FunctionDeclaration ⟳
+    │   │   └── BlockStatement ⟳
+    │   └── ClassDeclaration ⟳
+    │       ├── Decorator
+    │       └── ClassBody ⟳
+    │           ├── MethodDefinition ⟳
+    │           │   └── BlockStatement ⟳
+    │           ├── PropertyDefinition
+    │           ├── AccessorProperty
+    │           └── StaticBlock
+    │
+    ├── <Statements>
+    │   ├── BlockStatement ⟳
+    │   ├── ExpressionStatement
+    │   │   ├── AssignmentExpression ⟳
+    │   │   ├── BinaryExpression ⟳
+    │   │   ├── LogicalExpression ⟳
+    │   │   ├── ConditionalExpression ⟳
+    │   │   ├── SequenceExpression ⟳
+    │   │   ├── CallExpression ⟳
+    │   │   │   └── Identifier
+    │   │   ├── NewExpression ⟳
+    │   │   │   └── Identifier
+    │   │   ├── ChainExpression
+    │   │   ├── TaggedTemplateExpression
+    │   │   └── ArrowFunctionExpression ⟳
+    │   │       └── BlockStatement ⟳
+    │   ├── BreakStatement
+    │   ├── ContinueStatement
+    │   ├── DebuggerStatement
+    │   ├── EmptyStatement
+    │   ├── LabeledStatement
+    │   ├── ReturnStatement
+    │   └── ThrowStatement
+    │
+    ├── <Control Flow>
+    │   ├── IfStatement ⟳
+    │   │   ├── BlockStatement ⟳
+    │   │   └── ElseStatement
+    │   │       └── BlockStatement ⟳
+    │   ├── SwitchStatement ⟳
+    │   │   └── SwitchCase ⟳
+    │   │       └── BlockStatement ⟳
+    │   ├── TryStatement ⟳
+    │   │   ├── BlockStatement ⟳
+    │   │   ├── CatchClause ⟳
+    │   │   │   └── BlockStatement ⟳
+    │   │   └── FinallyStatement
+    │   │       └── BlockStatement ⟳
+    │   ├── WhileStatement ⟳
+    │   │   └── BlockStatement ⟳
+    │   ├── DoWhileStatement ⟳
+    │   │   └── BlockStatement ⟳
+    │   ├── ForStatement ⟳
+    │   │   └── BlockStatement ⟳
+    │   ├── ForInStatement ⟳
+    │   │   └── BlockStatement ⟳
+    │   ├── ForOfStatement ⟳
+    │   │   └── BlockStatement ⟳
+    │   └── WithStatement ⟳
+    │       └── BlockStatement ⟳
+    │
+    ├── <Expressions>
+    │   ├── AwaitExpression ⟳
+    │   ├── YieldExpression ⟳
+    │   ├── UnaryExpression
+    │   ├── UpdateExpression
+    │   ├── MemberExpression ⟳
+    │   ├── MetaProperty
+    │   ├── ThisExpression
+    │   ├── Super
+    │   ├── PrivateIdentifier
+    │   ├── ObjectExpression ⟳
+    │   │   ├── Property ⟳
+    │   │   │   ├── Literal
+    │   │   │   ├── Identifier
+    │   │   │   └── ComputedPropertyName
+    │   │   └── AccessorProperty
+    │   ├── ArrayExpression ⟳
+    │   │   └── SpreadElement ⟳
+    │   └── TemplateLiteral ⟳
+    │       └── TemplateElement
+    │
+    ├── <JSX>
+    │   ├── JSXElement ⟳
+    │   │   ├── JSXOpeningElement
+    │   │   │   └── JSXAttribute ⟳
+    │   │   ├── JSXClosingElement
+    │   │   ├── JSXIdentifier
+    │   │   └── JSXMemberExpression
+    │   ├── JSXFragment ⟳
+    │   │   ├── JSXOpeningFragment
+    │   │   └── JSXClosingFragment
+    │   ├── JSXExpressionContainer
+    │   │   └── JSXEmptyExpression
+    │   ├── JSXSpreadAttribute ⟳
+    │   ├── JSXSpreadChild ⟳
+    │   ├── JSXNamespacedName
+    │   └── JSXText
+    │
+    ├── <Misc>
+    │    ├── ImportExpression
+    │    ├── RestElement
+    │    └── FunctionExpression ⟳
+    │        └── BlockStatement ⟳
+    │
+    └── <TypeScript>
+        ├── TSAbstractAccessorProperty
+        ├── TSAbstractMethodDefinition ⟳
+        ├── TSAbstractPropertyDefinition
+        ├── TSArrayType ⟳
+        ├── TSAsExpression
+        ├── TSClassImplements ⟳
+        ├── TSConditionalType ⟳
+        ├── TSConstructorType ⟳
+        ├── TSConstructSignatureDeclaration ⟳
+        ├── TSDeclareFunction
+        ├── TSEmptyBodyFunctionExpression
+        ├── TSEnumBody ⟳
+        │   ├── TSEnumDeclaration
+        │   └── TSEnumMember
+        ├── TSExportAssignment
+        ├── TSExternalModuleReference
+        ├── TSFunctionType ⟳
+        ├── TSImportEqualsDeclaration
+        ├── TSImportType
+        ├── TSIndexedAccessType
+        ├── TSIndexSignature
+        ├── TSInferType
+        ├── TSInstantiationExpression
+        ├── TSInterfaceBody ⟳
+        ├── TSInterfaceHeritage
+        ├── TSIntersectionType ⟳
+        ├── TSInterfaceDeclaration ⟳
+        ├── TSLiteralType ⟳
+        ├── TSMappedType ⟳
+        ├── TSMethodSignature ⟳
+        ├── TSModuleBlock ⟳
+        │   └── TSModuleDeclaration
+        ├── TSNamedTupleMember
+        ├── TSNamespaceExportDeclaration
+        ├── TSNonNullExpression
+        ├── TSOptionalType
+        ├── TSParameterProperty
+        ├── TSPropertySignature
+        ├── TSQualifiedName
+        ├── TSRestType
+        ├── TSSatisfiesExpression
+        ├── TSTemplateLiteralType ⟳
+        ├── TSThisType
+        ├── TSTupleType ⟳
+        │   └── TSNamedTupleMember
+        ├── TSTypeAliasDeclaration
+        ├── TSTypeAnnotation
+        ├── TSTypeAssertion
+        ├── TSTypeLiteral ⟳
+        ├── TSTypeOperator
+        ├── TSTypeParameter
+        │   ├── TSTypeParameterDeclaration
+        │   └── TSTypeParameterInstantiation
+        ├── TSTypePredicate
+        ├── TSTypeQuery
+        ├── TSTypeReference
+        ├── TSUnionType ⟳
+        │
+        └── <Keyword>
+            ├── TSAbstractKeyword
+            ├── TSAnyKeyword
+            ├── TSAsyncKeyword
+            ├── TSBigIntKeyword
+            ├── TSBooleanKeyword
+            ├── TSDeclareKeyword
+            ├── TSExportKeyword
+            ├── TSIntrinsicKeyword
+            ├── TSNeverKeyword
+            ├── TSNullKeyword
+            ├── TSNumberKeyword
+            ├── TSObjectKeyword
+            ├── TSPrivateKeyword
+            ├── TSProtectedKeyword
+            ├── TSPublicKeyword
+            ├── TSReadonlyKeyword
+            ├── TSStaticKeyword
+            ├── TSStringKeyword
+            ├── TSSymbolKeyword
+            ├── TSUndefinedKeyword
+            ├── TSUnknownKeyword
+            └── TSVoidKeyword
+```
+
+</details>
+
+| Table                                                                      | of                                                                         | Contents                                                                   |                                                                            |
+| :--------------------------------------------------------------------------| :--------------------------------------------------------------------------| :--------------------------------------------------------------------------| :--------------------------------------------------------------------------|
+| _*_ =tested                                                                | [`import-namespace-specifier`](#import-namespace-specifier)                | [`ternary`](#ternary)                                                      | [`ts-namespace-export-declaration`](#ts-namespace-export-declaration)      |
+| [`accessor-property`](#accessor-property)                                  | [`import-specifier`](#import-specifier)                                    | [`this-expression`](#this-expression)                                      | [`ts-never-keyword`](#ts-never-keyword)                                    |
+| [`array`](#array)                                                          | [`jsx`](#jsx)                                                              | [`throw-statement`](#throw-statement)                                      | [`ts-non-null-expression`](#ts-non-null-expression)                        |
+| [`array-assignment`](#array-assignment)                                    | [`jsx-attribute`](#jsx-attribute)                                          | [`try`](#try)                                                              | [`ts-null-keyword`](#ts-null-keyword)                                      |
+| [`array-expression`](#array-expression)                                    | [`jsx-closing`](#jsx-closing)                                              | [`try-statement`](#try-statement)                                          | [`ts-number-keyword`](#ts-number-keyword)                                  |
+| [`array-pattern`](#array-pattern)                                          | [`jsx-closing-element`](#jsx-closing-element)                              | [`ts-abstract-accessor-property`](#ts-abstract-accessor-property)          | [`ts-object-keyword`](#ts-object-keyword)                                  |
+| [`arrow-function-expression`](#arrow-function-expression)                  | [`jsx-closing-fragment`](#jsx-closing-fragment)                            | [`ts-abstract-keyword`](#ts-abstract-keyword)                              | [`ts-optional-type`](#ts-optional-type)                                    |
+| [`assignment-expression`](#assignment-expression)                          | [`jsx-element`](#jsx-element)                                              | [`ts-abstract-method-definition`](#ts-abstract-method-definition)          | [`ts-parameter-property`](#ts-parameter-property)                          |
+| [`assignment-pattern`](#assignment-pattern)                                | [`jsx-empty-expression`](#jsx-empty-expression)                            | [`ts-abstract-property-definition`](#ts-abstract-property-definition)      | [`ts-private-keyword`](#ts-private-keyword)                                |
+| [`await-expression`](#await-expression)                                    | [`jsx-expression-container`](#jsx-expression-container)                    | [`ts-any-keyword`](#ts-any-keyword)                                        | [`ts-property-signature`](#ts-property-signature)                          |
+| [`binary`](#binary)                                                        | [`jsx-fragment`](#jsx-fragment)                                            | [`ts-array-type`](#ts-array-type)                                          | [`ts-protected-keyword`](#ts-protected-keyword)                            |
+| [`binary-expression`](#binary-expression)                                  | [`jsx-identifier`](#jsx-identifier)                                        | [`ts-as-expression`](#ts-as-expression)                                    | [`ts-public-keyword`](#ts-public-keyword)                                  |
+| [`block-statement`](#block-statement)                                      | [`jsx-member-expression`](#jsx-member-expression)                          | [`ts-async-keyword`](#ts-async-keyword)                                    | [`ts-qualified-name`](#ts-qualified-name)                                  |
+| [`break-statement`](#break-statement)                                      | [`jsx-namespaced-name`](#jsx-namespaced-name)                              | [`ts-big-int-keyword`](#ts-big-int-keyword)                                | [`ts-readonly-keyword`](#ts-readonly-keyword)                              |
+| [`call-expression`](#call-expression)                                      | [`jsx-opening`](#jsx-opening)                                              | [`ts-boolean-keyword`](#ts-boolean-keyword)                                | [`ts-rest-type`](#ts-rest-type)                                            |
+| [`catch-clause`](#catch-clause)                                            | [`jsx-opening-element`](#jsx-opening-element)                              | [`ts-call-signature-declaration`](#ts-call-signature-declaration)          | [`ts-satisfies-expression`](#ts-satisfies-expression)                      |
+| [`chain-expression`](#chain-expression)                                    | [`jsx-opening-fragment`](#jsx-opening-fragment)                            | [`ts-class-implements`](#ts-class-implements)                              | [`ts-static-keyword`](#ts-static-keyword)                                  |
+| [`class-body`](#class-body)                                                | [`jsx-spread-attribute`](#jsx-spread-attribute)                            | [`ts-conditional-type`](#ts-conditional-type)                              | [`ts-string-keyword`](#ts-string-keyword)                                  |
+| [`class-declaration`](#class-declaration)                                  | [`jsx-spread-child`](#jsx-spread-child)                                    | [`ts-construct-signature-declaration`](#ts-construct-signature-declaration)| [`ts-symbol-keyword`](#ts-symbol-keyword)                                  |
+| [`class-expression`](#class-expression)                                    | [`jsx-text`](#jsx-text)                                                    | [`ts-constructor-type`](#ts-constructor-type)                              | [`ts-template-literal-type`](#ts-template-literal-type)                    |
+| [`conditional-expression`](#conditional-expression)                        | [`labeled-statement`](#labeled-statement)                                  | [`ts-declare-function`](#ts-declare-function)                              | [`ts-this-type`](#ts-this-type)                                            |
+| [`continue-statement`](#continue-statement)                                | [`literal`](#literal)                                                      | [`ts-declare-keyword`](#ts-declare-keyword)                                | [`ts-tuple-type`](#ts-tuple-type)                                          |
+| [`debugger-statement`](#debugger-statement)                                | [`logical-expression`](#logical-expression)                                | [`ts-empty-body-function-expression`](#ts-empty-body-function-expression)  | [`ts-type`](#ts-type)                                                      |
+| [`decorator`](#decorator)                                                  | [`member-expression`](#member-expression)                                  | [`ts-enum-body`](#ts-enum-body)                                            | [`ts-type-alias-declaration`](#ts-type-alias-declaration)                  |
+| [`do-while-statement`](#do-while-statement)                                | [`meta-property`](#meta-property)                                          | [`ts-enum-declaration`](#ts-enum-declaration)                              | [`ts-type-annotation`](#ts-type-annotation)                                |
+| [`empty-statement`](#empty-statement)                                      | [`method-definition`](#method-definition)                                  | [`ts-enum-member`](#ts-enum-member)                                        | [`ts-type-assertion`](#ts-type-assertion)                                  |
+| [`export`](#export)                                                        | [`new-expression`](#new-expression)                                        | [`ts-export-assignment`](#ts-export-assignment)                            | [`ts-type-literal`](#ts-type-literal)                                      |
+| [`export-all-declaration`](#export-all-declaration)                        | [`object`](#object)                                                        | [`ts-export-keyword`](#ts-export-keyword)                                  | [`ts-type-operator`](#ts-type-operator)                                    |
+| [`export-default-declaration`](#export-default-declaration)                | [`object-assignment`](#object-assignment)                                  | [`ts-external-module-reference`](#ts-external-module-reference)            | [`ts-type-parameter`](#ts-type-parameter)                                  |
+| [`export-named-declaration`](#export-named-declaration)                    | [`object-expression`](#object-expression)                                  | [`ts-function-type`](#ts-function-type)                                    | [`ts-type-parameter-declaration`](#ts-type-parameter-declaration)          |
+| [`export-specifier`](#export-specifier)                                    | [`object-pattern`](#object-pattern)                                        | [`ts-import-equals-declaration`](#ts-import-equals-declaration)            | [`ts-type-parameter-instantiation`](#ts-type-parameter-instantiation)      |
+| [`expression-statement`](#expression-statement)                            | [`private-identifier`](#private-identifier)                                | [`ts-import-type`](#ts-import-type)                                        | [`ts-type-predicate`](#ts-type-predicate)                                  |
+| [`for`](#for)                                                              | [`program`](#program)                                                      | [`ts-index-signature`](#ts-index-signature)                                | [`ts-type-query`](#ts-type-query)                                          |
+| [`for-in-statement`](#for-in-statement)                                    | [`property`](#property)                                                    | [`ts-indexed-access-type`](#ts-indexed-access-type)                        | [`ts-type-reference`](#ts-type-reference)                                  |
+| [`for-of-statement`](#for-of-statement)                                    | [`property-definition`](#property-definition)                              | [`ts-infer-type`](#ts-infer-type)                                          | [`ts-undefined-keyword`](#ts-undefined-keyword)                            |
+| [`for-statement`](#for-statement)                                          | [`rest-element`](#rest-element)                                            | [`ts-instantiation-expression`](#ts-instantiation-expression)              | [`ts-union-type`](#ts-union-type)                                          |
+| [`function`](#function)                                                    | [`return`](#return)                                                        | [`ts-interface`](#ts-interface)                                            | [`ts-unknown-keyword`](#ts-unknown-keyword)                                |
+| [`function-declaration`](#function-declaration)                            | [`return-statement`](#return-statement)                                    | [`ts-interface-body`](#ts-interface-body)                                  | [`ts-void-keyword`](#ts-void-keyword)                                      |
+| [`function-expression`](#function-expression)                              | [`sequence-expression`](#sequence-expression)                              | [`ts-interface-declaration`](#ts-interface-declaration)                    | [`unary-expression`](#unary-expression)                                    |
+| [`function-parameters`](#function-parameters)                              | [`spread-element`](#spread-element)                                        | [`ts-interface-heritage`](#ts-interface-heritage)                          | [`update-expression`](#update-expression)                                  |
+| [`identifier`](#identifier)                                                | [`static-block`](#static-block)                                            | [`ts-intersection-type`](#ts-intersection-type)                            | [`variable-declaration`](#variable-declaration)                            |
+| [`if`](#if)                                                                | [`super`](#super)                                                          | [`ts-intrinsic-keyword`](#ts-intrinsic-keyword)                            | [`variable-declarator`](#variable-declarator)                              |
+| [`if-statement`](#if-statement)                                            | [`switch`](#switch)                                                        | [`ts-literal-type`](#ts-literal-type)                                      | [`while`](#while)                                                          |
+| [`import`](#import)                                                        | [`switch-case`](#switch-case)                                              | [`ts-mapped-type`](#ts-mapped-type)                                        | [`while-statement`](#while-statement)                                      |
+| [`import-attribute`](#import-attribute)                                    | [`switch-statement`](#switch-statement)                                    | [`ts-method-signature`](#ts-method-signature)                              | [`with-statement`](#with-statement)                                        |
+| [`import-declaration`](#import-declaration)                                | [`tagged-template-expression`](#tagged-template-expression)                | [`ts-module-block`](#ts-module-block)                                      | [`yield-expression`](#yield-expression)                                    |
+| [`import-default-specifier`](#import-default-specifier)                    | [`template-element`](#template-element)                                    | [`ts-module-declaration`](#ts-module-declaration)                          |                                                                            |
+| [`import-expression`](#import-expression)                                  | [`template-literal`](#template-literal)                                    | [`ts-named-tuple-member`](#ts-named-tuple-member)                          |                                                                            |
+
+---
