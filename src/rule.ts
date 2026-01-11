@@ -134,7 +134,7 @@ export const checkRule = (
     if (isInlineForce) { continue; }
 
     const line = lines[i - 1];
-    if ((whiteSpaceIsEmpty || !line.length) && !line.trim().length) {
+    if ((whiteSpaceIsEmpty || !line?.length) && !line?.trim().length) {
       emptyLineStart = consecutiveEmptyLines === 0 ? i : emptyLineStart;
       consecutiveEmptyLines++;
       continue;
@@ -194,9 +194,9 @@ export const checkRule = (
       const endLine = lines[endIdx];
 
       location.start.line = lineToRemove;
-      location.start.column = previousLineText.length;
+      location.start.column = previousLineText?.length ?? 0;
       location.end.line = (violation.startLine) + (violation.consecutiveCount);
-      location.end.column = endLine.length;
+      location.end.column = endLine?.length ?? 0;
     }
 
     // if inline, but not force, we take indentation into account

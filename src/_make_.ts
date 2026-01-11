@@ -63,7 +63,7 @@ const [
   .split(toHtmlCmt(`${KEY_AG}:SPLIT_PART`))
   .filter(Boolean)
   .map(v => NL + v.trim() + NL);
-
+if (!DOC_TMPL) { throw new Error(`DOC_TMPL undefined; should never happen -> check: ${PATH_DOC_TMPL}`) }
 
 // -----------------------------------------------------------------------------
 // types
@@ -238,7 +238,9 @@ const ruleAnnotationParse = (ruleFileTxt: string): ParsedData => {
   let match;
   while ((match = regex.exec(block)) !== null) {
     const [_, key, value] = match;
-    result[key as keyof ParsedData] = value.trim();
+    const mval = value?.trim();
+    if (!mval) { throw new Error(`match value missing: ${key}`); }
+    result[key as keyof ParsedData] = mval;
   }
   result.tbit = result.tbit.trim().length ? ` - ${result.tbit}`.trimEnd() : '';
   result.note = result.note.trim();
@@ -284,12 +286,12 @@ const ruleFileParser = (ruleFileTxt: string) => {
     max: 1,
     targets: Array.from(ruleFileTxt
       .matchAll(/(\w+)\s*\(node\)/g))
-      .map(v => v[1].trim()),
+      .map(v => v[1]?.trim()).filter(Boolean) as string[],
     ...ruleAnnotationParse(ruleFileTxt),
   };
   const idMatch = ruleFileTxt.match(/id:\s*['"]([^'"]+)['"]/);
   if (!idMatch?.[1]) {
-    console.log(ansi.red(`id missing: ` + result.targets.join(', ')));
+    console.log(ansi.red('id missing: ' + result.targets.join(', ')));
     throw new Error('id missing');
   }
   result.id = idMatch[1];
@@ -374,7 +376,7 @@ const cleanCode = (val = '') => {
   val = val.trim();
   const lines = val.trim().split(NL);
   const idx = lines.length > 1 ? 1 : 0;
-  const trim = Math.max(0, lines[idx].length - lines[idx].trim().length - 2);
+  const trim = Math.max(0, (lines[idx]?.length ?? 0) - (lines[idx]?.trim().length ?? 0) - 2);
   if (!trim) { return lines.join(NL); }
   const out: string[] = [];
   for (const item of lines) {
@@ -397,7 +399,7 @@ const toMdLinkList = (val = '', makeBracket = false, dpath = './docs/') => {
     console.error(`Bad Format: ${val}`);
     throw new Error('fix');
   }
-  return (/\[(.*?)\]/).exec(val)?.[1].split(',')
+  return (/\[(.*?)\]/).exec(val)?.[1]?.split(',')
     .map(toPascyCase)
     .map(toDashyCase)
     .map(v => `[\`/${v}\`](${dpath}${v}.md)`).join(', ') ?? val;
@@ -470,6 +472,7 @@ const organizeAliases = (input: string): string => {
     const ruleName = getRule(line);
     if (!ruleName) { continue; }
     for (const item of (line.includes('alias for') ? getRules(line).slice(1) : [])) {
+      if (!item) { continue; }
       relMap.set(item, (relMap.get(item) ?? []).concat(ruleName));
       aliasMap.add(ruleName);
     }
@@ -477,6 +480,7 @@ const organizeAliases = (input: string): string => {
     // this op is reverse of alias
     const isConvenience = line.includes('- convenience/rule');
     for (const item of (isConvenience ? getRules(line).slice(1) : [])) {
+      if (!item) { continue; }
       relMap.set(ruleName, (relMap.get(ruleName) ?? []).concat(item));
       convenienceMap.add(item);
     }
@@ -567,7 +571,7 @@ const createDoc = () => {
   }).flat();
 
   return {
-    get all() { return _all; },
+    get all() { return _all ?? ''; },
     set all(val: string) { _all = val; },
     get okRul() { return _okRul; },
     set okRul(val: string) { _okRul = val; },
@@ -684,6 +688,7 @@ const regen = () => {
       console.log(ansi.blue(` + alias: `) + ansi.gray(aliasExport));
       // clone to avoid shoting our foot off
       data[aliasExport] = JSON.parse(JSON.stringify(data[id]));
+      if (!data[aliasExport]) { throw new Error(`bad aliasExport: ${aliasExport}`); }
       const aid = alias.replace('rule-', '');
       data[aliasExport].id = aliasExport;
       const aliasMd = toMdLinkList(aliasExport, true);
@@ -840,7 +845,7 @@ const theDoubleCheck = () => {
 /**
  * init
  */
-const init = () => {
+const init = (): void => {
   try {
     log.init('theDoubleCheck');
     theDoubleCheck();
@@ -848,10 +853,11 @@ const init = () => {
     const data = regen();
     !IS_DRY && fs.writeFileSync(path.join(PATH_DIR, 'debug.json'), JSON.stringify(data, null, 2));
     log.done('regen');
+    process.exitCode = 0;
   } catch (error) {
     log.ectx(error);
     console.error(ansi.bold.red('[ERRO] _make_.ts failed due to above error'));
-    return null;
+    process.exitCode = 1;
   }
 };
 init();

@@ -26,7 +26,8 @@ const ruleFunctionParameters = createNewRule({
       const start = node.loc.start.line;
       const end = node.body.type === 'BlockStatement'
         ? node.body.loc.start.line
-        : node.params[node.params.length - 1].loc.end.line;
+        // should always be defined, but if not, default to start to skip
+        : node.params[node.params.length - 1]?.loc?.end?.line ?? start;
       IS_DEBUG && console.log('[params]'.padEnd(50, '-'), start, end);
       start !== end
         && checkRule(node, context, processedRanges, opts, start, end);
@@ -41,7 +42,8 @@ const ruleFunctionParameters = createNewRule({
         : node.loc.start.line;
       const end = node.body.type === 'BlockStatement'
         ? node.body.loc.start.line
-        : node.params[node.params.length - 1].loc.end.line;
+        // should always be defined, but if not, default to start to skip
+        : node.params[node.params.length - 1]?.loc?.end?.line ?? start;
       IS_DEBUG && console.log('[params]'.padEnd(50, '-'), start, end);
       start !== end
         && checkRule(node, context, processedRanges, opts, start, end);
@@ -54,7 +56,8 @@ const ruleFunctionParameters = createNewRule({
         : node.loc.start.line;
       const end = node.body.type === 'BlockStatement'
         ? node.body.loc.start.line
-        : node.params[node.params.length - 1].loc.end.line;
+        // should always be defined, but if not, default to start to skip
+        : node.params[node.params.length - 1]?.loc?.end?.line ?? start;
       IS_DEBUG && console.log('[params]'.padEnd(50, '-'), start, end);
       start !== end
         && checkRule(node, context, processedRanges, opts, start, end);
