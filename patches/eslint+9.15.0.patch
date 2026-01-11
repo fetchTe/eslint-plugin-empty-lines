@@ -1,0 +1,72 @@
+diff --git a/node_modules/eslint/lib/rule-tester/rule-tester.js b/node_modules/eslint/lib/rule-tester/rule-tester.js
+index 2ee64ba..e9ecc03 100644
+--- a/node_modules/eslint/lib/rule-tester/rule-tester.js
++++ b/node_modules/eslint/lib/rule-tester/rule-tester.js
+@@ -14,6 +14,7 @@ const
+     assert = require("node:assert"),
+     util = require("node:util"),
+     path = require("node:path"),
++    fs = require("node:fs"),
+     equal = require("fast-deep-equal"),
+     Traverser = require("../shared/traverser"),
+     { getRuleOptionsSchema } = require("../config/flat-config-helpers"),
+@@ -372,6 +373,39 @@ const DESCRIBE = Symbol("describe");
+ const IT = Symbol("it");
+ const IT_ONLY = Symbol("itOnly");
+ 
++const isString = str => typeof str === 'string';
++const diffStrings = (str1, str2, showPrv = null) => {
++  str1 = !isString(str1) ? '' : str1;
++  str2 = !isString(str2) ? '' : str2;
++  const lines1 = (str1 || '').split('\n');
++  const lines2 = (str2 || '').split('\n');
++  const maxLines = Math.max(lines1.length, lines2.length);
++  const toGray = (val = '') => '\x1b[90m' + val + '\x1b[0m';
++  for (let i = 0; i < maxLines; i++) {
++    const line1 = lines1[i] || '';
++    const line2 = lines2[i] || '';
++    if (line1 === line2) {
++      console.log(toGray(line1));
++      continue
++    }
++    let j = 0;
++    while (j < line1.length && j < line2.length && line1[j] === line2[j]) { j++; }
++    const outputLine1 = j < line1.length
++      ? toGray(line1.substring(0, j)) + '\x1b[31m' + line1.substring(j) + '\x1b[0m'
++      : toGray(line1);
++    const outputLine2 = j < line2.length
++      ? toGray(line2.substring(0, j)) + '\x1b[32m' + line2.substring(j) + '\x1b[0m'
++      : toGray(line2)
++    if (showPrv === null ) {
++      console.log(outputLine1);
++      console.log(outputLine2);
++      continue
++    }
++    showPrv && console.log(outputLine1);
++    !showPrv && console.log(outputLine2);
++  }
++};
++
+ /**
+  * This is `it` default handler if `it` don't exist.
+  * @this {Mocha}
+@@ -385,7 +419,18 @@ function itDefaultHandler(text, method) {
+         return method.call(this);
+     } catch (err) {
+         if (err instanceof assert.AssertionError) {
+-            err.message += ` (${util.inspect(err.actual)} ${err.operator} ${util.inspect(err.expected)})`;
++          if (isString(err.expected) || isString(err.actual)) {
++            console.error('\n=> EXPECT >' + ''.padEnd(100, '='))
++            console.warn(err.expected)
++            console.error(''.padEnd(111, '=') + '\n')
++            console.error('\n=> ACTUAL   >' + ''.padEnd(100, '='))
++            diffStrings(err.expected, err.actual, false)
++            console.error(''.padEnd(111, '=') + '\n')
++            fs.writeFileSync(path.join(process.cwd(), '_actual_.txt'), err.actual)
++            err.message += ` (CHECK ABOVE ERROR)`;
++            // err.message += ` (${util.inspect(err.actual)} ${err.operator} ${util.inspect(err.expected)})`;
++          }
++          // if (err.expected.trim().length && err?.actual?.trim().length) {}
+         }
+         throw err;
+     }
