@@ -1,0 +1,57 @@
+{
+  "name": "eslint-plugin-empty-newlines",
+  "version": "0.0.1",
+  "description": "ESlint plugin to enforce a maximum number of empty lines in anywhere you please",
+  "license": "MIT",
+  "keywords": [
+    "eslint",
+    "eslint-plugin",
+    "whitespace",
+    "new-line",
+    "empty-line",
+    "stylistic"
+  ],
+  "files": ["dist"],
+  "main": "dist/index.js",
+  "module": "src/index.ts",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "author": {
+    "name": "te",
+    "email": "me@fetchTe.com",
+    "url": "https://fetchTe.com"
+  },
+  "homepage": "https://github.com/fetchTe/eslint-plugin-empty-newlines",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fetchTe/eslint-plugin-empty-newlines.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fetchTe/eslint-plugin-empty-newlines/issues"
+  },
+  "engines": {
+    "node": ">=16.20.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@typescript-eslint/utils": "8.15.0"
+  },
+  "devDependencies": {
+    "eslint": "9.15.0",
+    "@typescript-eslint/types": "8.15.0",
+    "@eslint/js": "9.15.0",
+    "@stylistic/eslint-plugin": "2.11.0",
+    "@types/eslint": "9.6.1",
+    "@types/node": "22.9.1",
+    "@typescript-eslint/parser": "8.15.0",
+    "bun-types": "1.1.36",
+    "eslint-import-resolver-typescript": "3.6.3",
+    "eslint-plugin-import": "2.31.0",
+    "eslint-plugin-prefer-arrow-functions": "3.4.1",
+    "globals": "15.12.0",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.15.0"
+  }
+}
