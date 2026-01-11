@@ -24,7 +24,7 @@ import {
 // constants
 // -----------------------------------------------------------------------------
 const OUT_DIR = `./${META.docs}`;
-const IS_DRY = !!(process.env['IS_DRY'] ?? false);
+const IS_DRY = !!(process.argv.includes('--dry') ?? false);
 
 const COL = process.stdout.columns;
 const TB = String.fromCharCode(9); // tab
@@ -200,17 +200,18 @@ const buildMakefileTests = (files: string[]) => {
   let makeTest = `
 .PHONY: test
 test: ## runs all tests for all rules
-${TB}@$(MAKE) _linit MSG="test"${NL}`;
+${TB}@$(MAKE) MSG="test" _init${NL}`;
   for (const rule of files.map(v => path.basename(v).replace('.ts', '')).sort(naturalSort)) {
+    const mkRule = rule.replaceAll('-', '_');
     makefile += `
-.PHONY: test-${rule}
-test-${rule}: ## runs test for ${rule}
-${TB}@$(MAKE) _linit MSG="test-${rule}"
-${TB}@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/${rule}.test.ts
-${TB}@$(MAKE) _ldone MSG="test-${rule}"${nl(2)}`;
-    makeTest += `${TB}@$(MAKE) test-${rule}${NL}`;
+.PHONY: test_${mkRule}
+test_${mkRule}: # runs test for ${rule}
+${TB}@$(MAKE) LEN="0" MSG="test_${mkRule}" _init
+${TB}@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/${rule}.test.ts
+${TB}@$(MAKE) LEN="0" MSG="test_${mkRule}" _done${nl(2)}`;
+    makeTest += `${TB}@$(MAKE) test_${mkRule}${NL}`;
   }
-  makeTest += `${TB}@$(MAKE) _ldone MSG="test"`;
+  makeTest += `${TB}@$(MAKE) MSG="test" _done`;
   return [makefile, makeTest];
 };
 
@@ -643,7 +644,7 @@ const createDoc = () => {
 /**
  * makefile/index/doc maker
  */
-const makeIt = () => {
+const regen = () => {
   const doc = createDoc();
   const data: Record<string, Struc> = {};
 
@@ -843,10 +844,10 @@ const init = () => {
   try {
     log.init('theDoubleCheck');
     theDoubleCheck();
-    log.init('makeIt', true, true);
-    const data = makeIt();
+    log.init('regen', true, true);
+    const data = regen();
     !IS_DRY && fs.writeFileSync(path.join(PATH_DIR, 'debug.json'), JSON.stringify(data, null, 2));
-    log.done('makeIt');
+    log.done('regen');
   } catch (error) {
     log.ectx(error);
     console.error(ansi.bold.red('[ERRO] _make_.ts failed due to above error'));

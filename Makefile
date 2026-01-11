@@ -1,134 +1,323 @@
-.POSIX:
-.SILENT: help _clog dep-check
+#------------------------------------------------------------------------------#
+# @docs: www.gnu.org/software/make/manual/make.txt
+# @note: compliant per POSIX.1-2024, but doesn't ascend to strict divine compliance
+#      : tested against pdpmake (github.com/rmyorston/pdpmake) as .POSIX is a lie
+# @cred: github.com/fetchTe/bun-make
+#------------------------------------------------------------------------------#
+.PRAGMA: command_comment posix_2024
+.NOTPARALLEL:
 
-SRC  = ./src
-DST = ./dist
-
-# lazy package.json meta
-VER  = $(shell if [ -f "package.json" ]; then grep -o '"version": *"[^"]*"' package.json | sed 's/.*: *"//; s/"//g'; else echo "0.0.0"; fi)
-PKG  = $(shell if [ -f "package.json" ]; then grep -m1 -o '"name": *"[^"]*"' package.json | sed 's/.*: *"//; s/"//g'; else echo "pkg"; fi)
-DESC = $(shell if [ -f "package.json" ]; then grep -o '"description": *"[^"]*"' package.json | sed 's/.*: *"//; s/"//g'; else echo ""; fi)
 
 #------------------------------------------------------------------------------#
-# Flags (if a flag is passed directly overrides .env)
-#  - make meta DEBUG=1
-#  - make meta ENV=1
-#  - make meta ENV=other
-#------------------------------------------------------------------------------#
-
-#! [0|1] build debug flag
-DEBUG ?= 0
-#! [0|1] eslint perf timing flag
-TIMING ?= 0
-#! [0|1] verbose makefile debug
-MKLOG ?= 0
-
-# poor form to set MAKEFLAGS, but its preferable to package.json scripts
-ifeq ($(MKLOG),0)
-	MAKEFLAGS += --no-print-directory
-endif
-
-#------------------------------------------------------------------------------#
-# @id::default/checks
+# @note: sets default (make) command e.g. if 'all: build' executes 'make build' on 'make'
 #------------------------------------------------------------------------------#
 .PHONY: all
 all: help
 
-.PHONY: aok
-aok: ## check if src/deps is a-ok
-	@$(MAKE) _ldone MSG="aok"
-	@sh -c '\
-	[ -z "$(SRC)" ] && echo "FAILED::aok: missing source: \047$(SRC)\047" && exit 1; \
-		command -v bun  >/dev/null 2>&1 || { echo "FAILED::aok: bun is not installed and required: https://bun.sh"; exit 1; }; \
-	'
+
+#------------------------------------------------------------------------------#
+# @id:filepath constants
+#------------------------------------------------------------------------------#
+# source dir
+SRC = $(CURDIR)/src
+# entrypoint
+ENT = $(SRC)/index.ts
+
+# build/output dir
+DST = $(CURDIR)/dist
+# test(s) (if un/not-defined or dir, recursive test search: bun.sh/docs/cli/test#run-tests)
+TES = $(SRC)
+# node/binaries (tsc, eslint)
+NOM = $(CURDIR)/node_modules
+BIN = $(NOM)/.bin
+# eslint config
+ESL = $(CURDIR)/eslint.config.mjs
 
 
 #------------------------------------------------------------------------------#
-# @id::build
+# @id:flags (regardless of place/order, Make tenderly accepts all variable assignments)
+#  > make WATCH=1 target
+#  > make target WATCH=1
+#  > WATCH=1 make target
+#    - a shell environment variable assignment that is passed to 'make';
+#      persists throughout the entire invocation, including sub/recursive ones
+#------------------------------------------------------------------------------#
+
+#: bun flags
+#! [? ] bun build flag(s) (e.g: make BUN="--banner='// bake until golden brown'")
+BUN ?=
+
+#: build flags
+#! [?1] builds the cjs (CommonJS) target on 'make release'
+CJS ?= 1
+#! [?js|mjs] default esm build extension
+EXE ?= js
+#! [?0] build target env (-1=bun, 0=node, 1=dom, 2=dom+iife, 3=dom+iife+userscript)
+TAR ?= 0
+
+#! [?1] builds minified (*.min.{mjs,cjs,js}) targets on 'make release'
+MIN ?= 0
+
+#: env flags
+#! [?1] fail fast (bail) on the first test or lint error
+BAIL ?= 1
+#! [?DEV|PROD|TEST] sets the 'ENV' & 'IS_*' static build variables (else auto-set)
+ENV ?= DEV
+#! [?0] sets the 'IS_TEST' static build variable (always 1 if test target)
+TEST ?= 0
+#! [?0] sets the '--watch' flag for bun/tsc (e.g: WATCH=1 make test)
+WATCH ?= 0
+
+#: log flags
+#! [?0] enables verbose logging and sets the 'IS_DEBUG' static build variable
+DEBUG ?= 0
+#! [?0] disables pretty-printed/log target (INIT/DONE) info
+QUIET ?= 0
+#! [?0] disables color logging/ANSI codes
+NO_COLOR ?= 0
+#! [0|1] eslint perf timing flag
+TIMING ?= 0
+
+
+#------------------------------------------------------------------------------#
+# @id:extra customize-able bun flags
+#------------------------------------------------------------------------------#
+# bun shared/common flags (*.*) -> applied to both default/build & min builds
+BFLG_SHR= --packages=external
+# bun build lib (non-min) flags (*.{js,cjs,mjs})
+BFLG_LIB= --sourcemap=linked
+# bun build min flags (*.min.{js,cjs,mjs})
+BFLG_MIN= --minify --sourcemap=none
+
+
+#------------------------------------------------------------------------------#
+# @id:cross-os variable (assumes unix-y or msys2 on windows, if not, adjust accordingly)
+#------------------------------------------------------------------------------#
+BIN_BUN= bun
+# required for help only; otherwise optional
+_VFLG  = $$([ "$(DEBUG)" = "1" ] && echo " --verbose" || echo "")
+BIN_AWK= awk
+CMD_RM = rm -fr $(_VFLG)
+CMD_CP = cp $(_VFLG)
+CMD_MK = mkdir -p $(_VFLG)
+DEVNUL = /dev/null
+TMCOLS = $$(tput cols 2>$(DEVNUL) || echo 0)
+# for non-GNU-y make implementations (pdpmake) that follow the POSIX standard
+MKFILE = $$([ -z "$(MAKEFILE_LIST)" ] && echo "./Makefile" || echo "$(MAKEFILE_LIST)")
+# GNUMAKEFLAGS is for flags that do not alter behavior, per the GNU scripture
+GNUMAKEFLAGS += --no-print-directory
+
+
+#------------------------------------------------------------------------------#
+# @id:internal
+#------------------------------------------------------------------------------#
+# bun .js build to target iife (acts as a conditional)
+_BIIF != { [ "$(TAR)" = "2" ] || [ "$(TAR)" = "3" ]; } && echo "iife" || echo "esm"
+# bun build target
+_BTAR = $$( { [ "$(TAR)" = "-1" ] && echo "bun" || { [ "$(TAR)" = "0" ] && echo "node" || echo "browser"; }; })
+
+# min logic for cjs
+_MIN_CJS=$$([ "$(MIN)" = "0" ] && echo "0" || echo "$(CJS)")
+# bail flag
+_BAIL = $$([ "$(BAIL)" = "1" ] && echo " --bail" || echo "")
+# watch flag
+_WFLG = $$([ "$(WATCH)" = "1" ] && echo " --watch" || echo "")
+# bun default positional
+_BPOS = build
+# bun format
+_BFMT = esm
+# bun ext file/format
+_BEXE = js
+# bun variable flags - if undefined ignored
+_BFLG_VAR =--target=$(_BTAR) $(BFLG_SHR)
+# bun output location
+_BOUT =
+
+# bun private/dynamic flags
+_BFLG =
+# bun '--define' env/vars - strings need to be escaped -> "\"example\""
+_BFLG_DEF =--define ENV="\"$(ENV)\"" --define IS_FORMAT="\"$(_BFMT)\"" --define IS_DEBUG="$(DEBUG)" --define IS_DEV="$(IS_DEV)" --define IS_PROD="$(IS_PROD)" --define IS_TEST="$(IS_TEST)" --define IS_WATCH="$(WATCH)"
+# eslint flags
+_EFLG =
+# tsc flags
+_TFLG =
+
+# lazy conditionals; passed to factories to set flags dynamically
+# @note: re-evaluated each time they're referenced in a target, rather than being
+#        evaluated at first parsed, in javascript terms: $$(cmd) is like () => cmd
+IS_DEV  = $$([ "$(ENV)" = "DEV" ]  && echo 1 || echo 0)
+IS_PROD = $$([ "$(ENV)" = "PROD" ]  && echo 1 || echo 0)
+IS_TEST = $$([ "$(ENV)" = "TEST" ] && echo 1 || echo $(TEST))
+
+
+#------------------------------------------------------------------------------#
+# @id::release
+#------------------------------------------------------------------------------#
+.PHONY:release
+release: ## clean, setup, build, lint, test, aok (everything but the kitchen sink)
+	@$(MAKE) MSG="release" LEN="-1" _init
+	@# rm/mk/and build fresh with ENV="TEST"
+	@$(MAKE) MSG="release:test" SYM="--" COLOR="1;36" _init
+	@$(CMD_RM) "$(DST)" || true
+	@$(CMD_MK) "$(DST)" || { $(MAKE) MSG="failed to create $(DST)" _erro; exit 1; }
+	@# buid in prod with IS_TEST (skip min builds)
+	@$(MAKE) ENV="PROD" TEST="1" MIN="0" _build_code_factory || { $(MAKE) MSG="build target failed... abort" _erro; exit 1; }
+	@# lint es/ts (must run indv in order to exit properly)
+	@$(MAKE) MSG="release:lint" SYM="--" COLOR="1;36" _init
+	@$(MAKE) BAIL="1" lint_eslint || { $(MAKE) MSG="target lint_eslint failed..." _erro; exit 1; }
+	@$(MAKE) BAIL="1" lint_tsc || { $(MAKE) MSG="target lint_tsc failed..." _erro; exit 1; }
+	@# run tests (could also be run pre-lint if preferred)
+	@$(MAKE) _BPOS="test" _BOUT="$(TES)" ENV="TEST" _bun_factory || { $(MAKE) MSG="test target failed...abort" _erro; exit 1; }
+	@# everythings aok -> re-build with min builds and without IS_TEST
+	@$(MAKE) MSG="release:build" SYM="--" COLOR="1;36" _init
+	@$(CMD_RM) "$(DST)" || true
+	@$(CMD_MK) "$(DST)" || { $(MAKE) MSG="failed to create $(DST)" _erro; exit 1; }
+	@$(MAKE) ENV="PROD" TEST="0" MIN="$(MIN)" _build_code_factory  || { $(MAKE) MSG="build target failed... abort" _erro; exit 1; }
+	@$(MAKE) regen  || { $(MAKE) MSG="regen target failed... abort" _erro; exit 1; }
+	@$(MAKE) MSG="release" LEN="-1" _done
+
+
+#------------------------------------------------------------------------------#
+# @id::build targets
+# @note: indv build(s) is far more reliable and provides better control of output
 #------------------------------------------------------------------------------#
 .PHONY: build
-build:  ## lints, tests, and builds
-	@$(MAKE) _linit MSG="build"
-	@$(MAKE) aok
-	@$(MAKE) lint
-	@$(MAKE) build-declarations
-	@$(MAKE) build-mjs
-	@$(MAKE) build-cjs
-	@$(MAKE) regen
-	@$(MAKE) _ldone MSG="build"
+build: ## builds the .{js,d.ts} (skips: lint, test, and .min.* build)
+	@$(MAKE) MSG="build ENV=$(ENV) -> IS_PROD=$(IS_PROD)" LEN="60" _init
+	@$(MAKE) MIN="0" CJS="0" _build_code_factory
+	@$(MAKE) MSG="build ENV=$(ENV) -> IS_PROD=$(IS_PROD)" LEN="60" _done
 
-.PHONY: build-cjs
-build-cjs:  ## build cjs export
-	@$(MAKE) _linit MSG="build-cjs"
-	@bun build --entrypoints $(SRC)/index.ts \
-		--define IS_DEBUG="$(DEBUG)" \
-		--target node \
-		--format cjs \
-		--packages=external \
-		--sourcemap=inline > $(DST)/index.cjs
-	@$(MAKE) _ldone MSG="build-cjs"
+.PHONY: build_cjs
+build_cjs:  ## builds the .cjs export
+	@$(MAKE) _BFMT="cjs" _BEXE="cjs" _BFLG="$(BFLG_LIB)" _bun_code_factory
 
-.PHONY: build-declarations
-build-declarations: ## build ts-declarations
-	@$(MAKE) _linit MSG="build-declarations"
-	./node_modules/.bin/tsc --emitDeclarationOnly --project tsconfig.types.json
-	@mv -v $(DST)/src/index.d.ts $(DST)
-	@rm -rf $(DST)/src
-	@$(MAKE) _ldone MSG="build-declarations"
+.PHONY: build_cjs_min
+build_cjs_min:  # builds the .min.cjs export
+	@$(MAKE) _BFMT="cjs" _BEXE="min.cjs" _BFLG="$(BFLG_MIN)" _bun_code_factory
 
-.PHONY: build-mjs
-build-mjs:  ## builds defualt js export
-	@$(MAKE) _linit MSG="build-mjs"
-	@bun build --entrypoints $(SRC)/index.ts \
-		--outdir $(DST) \
-		--define IS_DEBUG="$(DEBUG)" \
-		--target node \
-		--packages=external \
-		--sourcemap=external
-	@$(MAKE) _ldone MSG="build-mjs"
+.PHONY: build_esm
+build_esm:  ## builds the .js (esm) export
+	@$(MAKE) _BFMT="$(_BIIF)" _BEXE="$(EXE)" _BFLG="$(BFLG_LIB)" _bun_code_factory
+
+.PHONY: build_esm_min
+build_esm_min:  # builds the .min.js (esm) export
+	@$(MAKE) _BFMT="$(_BIIF)" _BEXE="min.$(EXE)" _BFLG="$(BFLG_MIN)" _bun_code_factory
+
+.PHONY: build_declarations
+build_declarations: ## builds typescript .d.{ts,mts,cts} declarations
+	@$(MAKE) MSG="build_declarations" _init
+	@# correctness matters not, only the output, so strict/checks are disabled
+	@$(BIN)/tsc --project "$(CURDIR)/tsconfig.types.json" $(_TFLG) \
+		--declaration \
+		--declarationMap \
+		--declarationDir "$(DST)" \
+		--emitDeclarationOnly \
+		--noEmit false \
+		--stripInternal \
+		--noCheck
+	@# a conveniently hacky method to generate *.d.{cts,mts}
+	@echo "Array.from(new Bun.Glob('**/*.d.ts').scanSync({cwd:'$(DST)',absolute:!0})).forEach(f=>{const c=(e,d=[f,f.slice(0,-2)+e])=>{$(DEBUG) && console.log(d.join(' -> '));try{require('fs').copyFileSync(...d)}catch(c){console.error(c)}};c('cts'),c('mts')});" \
+		| $(BIN_BUN) run -
+	@$(MAKE) MSG="build_declarations" _done
+
+
+#------------------------------------------------------------------------------#
+# @id:build factory(s)
+#------------------------------------------------------------------------------#
+.ONESHELL:
+.PHONY: _build_code_factory
+_build_code_factory: # private code build .{js,cjs,mjs,d.ts}
+	@# basic a-ok checks (+424µs - if curious)
+	@test -d "$(SRC)" || { $(MAKE) MSG="missing source directory: $(SRC)" _erro; exit 1; }
+	@test -d "$(NOM)" || { $(MAKE) MSG="missing node_modules, to fix run: make install" _erro; exit 1; }
+	@command -v "$(BIN_BUN)" >$(DEVNUL) 2>&1 || { $(MAKE) MSG="bun is not installed/found and required: https://bun.sh" _erro; exit 1; }
+	@# could run parrell via & or 'make -j4 build_esm build_esm ...' if need 4 speed
+	@$(MAKE) build_esm || { $(MAKE) MSG="build_esm target failed... abort" _erro; exit 1; }
+	@$(MAKE) build_declarations || { $(MAKE) MSG="build_declarations target failed... abort" _erro; exit 1; }
+	@[ "$(CJS)" = "0" ] && true || $(MAKE) build_cjs || { $(MAKE) MSG="build_cjs target failed... abort" _erro; exit 1; }
+	@# indv conds needed since pdpmake lacks .ONESHELL
+	@[ "$(MIN)" = "0" ] && true || $(MAKE) build_esm_min || { $(MAKE) MSG="build_esm_min target failed... abort" _erro; exit 1; }
+	@[ "$(_MIN_CJS)" = "0" ] && true || $(MAKE) build_cjs_min || { $(MAKE) MSG="build_cjs_min target failed... abort" _erro; exit 1; }
+
+.PHONY: _bun_factory
+_bun_factory: # private bun factory
+	@$(MAKE) MSG="bun $(_BPOS) $(_BEXE) / $(_BFMT)" _init
+	@# print/debug full command
+	@[ "$(DEBUG)" != "1" ] && true || echo " $(BIN_BUN) $(_VFLG) $(_BPOS) $(BUN) $(_BFLG_VAR) $(_BFLG) $(_WFLG) $(_BAIL) $(_BFLG_DEF) $(_BOUT)"
+	@# flag priority -> last takes the cake
+	@$(BIN_BUN) $(_VFLG) $(_BPOS) $(BUN) $(BFLG_SHR) $(_BFLG_VAR) $(_BFLG) $(_WFLG) $(_BAIL) \
+		$(_BFLG_DEF) \
+		$(_BOUT)
+
+.PHONY: _bun_code_factory
+_bun_code_factory: # private bun code build (wrapper) factory
+	@[ "$(_BIIF)" = "iife" ] && [ "$(_BIIF)" != "$(_BFMT)" ] && exit 0 || true
+	@$(MAKE) _BPOS="build" _BOUT="--format $(_BFMT) --entry-naming \"[dir]/[name].$(_BEXE)\" --entrypoints $(ENT) --outdir \"$(DST)\"" _bun_factory
+
+
+#------------------------------------------------------------------------------#
+# @id::install/update
+#------------------------------------------------------------------------------#
+.PHONY: install
+install: ## installs dependencies via bun
+	@$(MAKE) MSG="install" LEN="-1" _init
+	@$(BIN_BUN) $(_VFLG) install --save-text-lockfile
+	@$(MAKE) MSG="install" LEN="-1" _done
+
+.PHONY: update
+update: ## updates dependencies
+	@$(MAKE) MSG="update" LEN="-1" _init
+	$(BIN_BUN) $(_VFLG) update --latest
+	@$(MAKE) MSG="update" LEN="-1" _done
+
+.PHONY: update_dry
+update_dry: ## lists dependencies that would be updated via 'make update'
+	@$(BIN_BUN) $(_VFLG) outdated
 
 
 #------------------------------------------------------------------------------#
 # @id::lint
+# @docs: typescriptlang.org/docs/handbook/compiler-options.html
+#      : eslint.org/docs/latest/use/command-line-interface
 #------------------------------------------------------------------------------#
-.PHONY: lint-eslint
-lint-eslint: ## lint project via eslint
-	@$(MAKE) _linit MSG="lint-eslint"
-	@./node_modules/.bin/eslint --config ./eslint.config.mjs --cache "src/"
-	@$(MAKE) _ldone MSG="lint-eslint"
-
-.PHONY: lint-eslint-fix
-lint-eslint-fix: ## auto lint fix project via eslint
-	@$(MAKE) _linit MSG="lint-eslint-fix"
-	@./node_modules/.bin/eslint --config ./eslint.config.mjs --cache --fix  "src/"
-	@$(MAKE) _ldone MSG="lint-eslint-fix"
-
-.PHONY: lint-tsc
-lint-tsc: ## lint project via tsc
-	@$(MAKE) _linit MSG="lint-tsc"
-	@./node_modules/.bin/tsc --noEmit --project ./tsconfig.json --pretty
-	@$(MAKE) _ldone MSG="lint-tsc"
-
 .PHONY: lint
-lint: ## lints tsc/eslint project
-	@$(MAKE) _linit MSG="lint"
-	@./node_modules/.bin/eslint --config ./eslint.config.mjs --exit-on-fatal-error "src/"
-	@$(MAKE) lint-tsc
-	@$(MAKE) _ldone MSG="lint"
+lint: ## lints via tsc & eslint
+	@$(MAKE) MSG="lint" LEN="-1" _init
+	@$(MAKE) lint_tsc || exit 1
+	@$(MAKE) lint_eslint || exit 1
 
-.PHONY: patch-eslint
-patch-eslint: ## pretty test diffs & outputs _actual_.txt for easy-copy-paste
-	@$(MAKE) _linit MSG="patch-eslint"
-	bun install --yarn
-	bunx patch-package
-	@$(MAKE) _ldone MSG="patch-eslint"
+.PHONY: _lint_eslint_factory
+_lint_eslint_factory: # internal eslint factory
+	@$(BIN)/eslint $(_EFLG) \
+	$$([ "$(BAIL)" = "1" ] && echo " --max-warnings=0 --exit-on-fatal-error" || echo "") \
+	--config $(ESL) \
+	--cache \
+	"$(SRC)/" && $(MAKE) COLOR="1;92" LEN="0" MSG="[PASS] lint_eslint" _pretty_printer
+
+.PHONY: lint_eslint
+lint_eslint: ## lints via eslint
+	@$(MAKE) LEN="0" MSG="lint_eslint" _init
+	@$(MAKE) _lint_eslint_factory \
+		|| { [ "$(BAIL)" = "1" ] && $(MAKE) MSG="lint_eslint - target (lint_eslint) failed..." _erro; exit 1; }
+
+.PHONY: lint_eslint_fix
+lint_eslint_fix: ## lints and auto-fixes via eslint --fix
+	@$(MAKE) LEN="0" MSG="lint_eslint_fix" _init
+	@$(MAKE) _EFLG="--fix" _lint_eslint_factory
+
+.PHONY: lint_tsc
+lint_tsc: ## lints via tsc
+	@$(MAKE) LEN="0" MSG="lint_tsc" _init
+	@$(BIN)/tsc $(_WFLG) --noEmit --pretty --project "$(CURDIR)/tsconfig.json" && \
+		$(MAKE) COLOR="1;92" LEN="0" MSG="[PASS] lint_tsc" _pretty_printer \
+		|| { [ "$(BAIL)" = "1" ] && $(MAKE) MSG="lint_tsc - target (lint_tsc) failed..." _erro; exit 1; }
 
 
 #------------------------------------------------------------------------------#
 # @id::make/gen/script/update
 #------------------------------------------------------------------------------#
-.PHONY: promote-untested
-promote-untested: ## promote an untested target rule (moves/updates file/test files into src)
+.PHONY: promote_untested
+promote_untested: ## promote an untested target rule (moves/updates file/test files into src)
 	@$(MAKE) _clog COLOR_CODE="31" MSG=" Enter an untested target rule name (example: rule-catch-clause)" NL="2"
 	@read -p "  > " target; \
 	mv ./src/untested/rule-$$target.ts ./src/rule-$$target.ts; \
@@ -141,427 +330,414 @@ promote-untested: ## promote an untested target rule (moves/updates file/test fi
 		-e "s|'_[^']*'|'$$target'|" \
 		"./src/rule-$$target.test.ts"
 
-.PHONY: deps-update
-deps-update: ## updates dependencies
-	@$(MAKE) _linit MSG="deps-update"
-	bun update --latest
-	@$(MAKE) _ldone MSG="deps-update"
-
-.PHONY: deps-update-dry
-deps-update-dry: ## list dependencies to be updated via deps-update
-	@$(MAKE) _linit MSG="deps-update-dry"
-	@bun outdated
-	@$(MAKE) _ldone MSG="deps-update-dry"
-
 
 .PHONY: regen
 regen: ## update/regenerate index/makefile and makes all docs for all rules
-	@$(MAKE) _linit MSG="regen"
-	@bun run $(SRC)/_make_.ts
-	@$(MAKE) _ldone MSG="regen"
+	@$(MAKE) MSG="regen" _init
+	@$(BIN_BUN) run $(SRC)/_make_.ts
+	@$(MAKE) MSG="regen" _done
 
 
-.PHONY: regen-dry
-regen-dry: export IS_DRY := 1  ## update/regenerate index/makefile and makes all docs for all rules
-regen-dry:
-	@$(MAKE) _linit MSG="regen-dry"
-	@bun run $(SRC)/_make_.ts
-	@$(MAKE) _ldone MSG="regen-dry"
+.PHONY: regen_dry
+regen_dry: ## update/regenerate index/makefile and makes all docs for all rules
+	@$(MAKE) MSG="regen_dry" _init
+	@$(BIN_BUN) run $(SRC)/_make_.ts --dry
+	@$(MAKE) MSG="regen_dry" _done
 
 
 #------------------------------------------------------------------------------#
-# @id::Generated Tests
+# @id::AUTO GENERATED TESTS -> 'make remake'
 #------------------------------------------------------------------------------#
 
 # AUTO_GEN:TEST
 
-.PHONY: test-rule-array-expression
-test-rule-array-expression: ## runs test for rule-array-expression
-	@$(MAKE) _linit MSG="test-rule-array-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-array-expression"
+.PHONY: test_rule_array_expression
+test_rule_array_expression: # runs test for rule-array-expression
+	@$(MAKE) MSG="test_rule_array_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-expression.test.ts
+	@$(MAKE) MSG="test_rule_array_expression" _done
 
 
-.PHONY: test-rule-array-pattern
-test-rule-array-pattern: ## runs test for rule-array-pattern
-	@$(MAKE) _linit MSG="test-rule-array-pattern"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-pattern.test.ts
-	@$(MAKE) _ldone MSG="test-rule-array-pattern"
+.PHONY: test_rule_array_pattern
+test_rule_array_pattern: # runs test for rule-array-pattern
+	@$(MAKE) MSG="test_rule_array_pattern" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-pattern.test.ts
+	@$(MAKE) MSG="test_rule_array_pattern" _done
 
 
-.PHONY: test-rule-arrow-function-expression
-test-rule-arrow-function-expression: ## runs test for rule-arrow-function-expression
-	@$(MAKE) _linit MSG="test-rule-arrow-function-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-arrow-function-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-arrow-function-expression"
+.PHONY: test_rule_arrow_function_expression
+test_rule_arrow_function_expression: # runs test for rule-arrow-function-expression
+	@$(MAKE) MSG="test_rule_arrow_function_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-arrow-function-expression.test.ts
+	@$(MAKE) MSG="test_rule_arrow_function_expression" _done
 
 
-.PHONY: test-rule-binary
-test-rule-binary: ## runs test for rule-binary
-	@$(MAKE) _linit MSG="test-rule-binary"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary.test.ts
-	@$(MAKE) _ldone MSG="test-rule-binary"
+.PHONY: test_rule_binary
+test_rule_binary: # runs test for rule-binary
+	@$(MAKE) MSG="test_rule_binary" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary.test.ts
+	@$(MAKE) MSG="test_rule_binary" _done
 
 
-.PHONY: test-rule-binary-expression
-test-rule-binary-expression: ## runs test for rule-binary-expression
-	@$(MAKE) _linit MSG="test-rule-binary-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-binary-expression"
+.PHONY: test_rule_binary_expression
+test_rule_binary_expression: # runs test for rule-binary-expression
+	@$(MAKE) MSG="test_rule_binary_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary-expression.test.ts
+	@$(MAKE) MSG="test_rule_binary_expression" _done
 
 
-.PHONY: test-rule-call-expression
-test-rule-call-expression: ## runs test for rule-call-expression
-	@$(MAKE) _linit MSG="test-rule-call-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-call-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-call-expression"
+.PHONY: test_rule_call_expression
+test_rule_call_expression: # runs test for rule-call-expression
+	@$(MAKE) MSG="test_rule_call_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-call-expression.test.ts
+	@$(MAKE) MSG="test_rule_call_expression" _done
 
 
-.PHONY: test-rule-class-body
-test-rule-class-body: ## runs test for rule-class-body
-	@$(MAKE) _linit MSG="test-rule-class-body"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-class-body.test.ts
-	@$(MAKE) _ldone MSG="test-rule-class-body"
+.PHONY: test_rule_class_body
+test_rule_class_body: # runs test for rule-class-body
+	@$(MAKE) MSG="test_rule_class_body" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-class-body.test.ts
+	@$(MAKE) MSG="test_rule_class_body" _done
 
 
-.PHONY: test-rule-conditional-expression
-test-rule-conditional-expression: ## runs test for rule-conditional-expression
-	@$(MAKE) _linit MSG="test-rule-conditional-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-conditional-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-conditional-expression"
+.PHONY: test_rule_conditional_expression
+test_rule_conditional_expression: # runs test for rule-conditional-expression
+	@$(MAKE) MSG="test_rule_conditional_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-conditional-expression.test.ts
+	@$(MAKE) MSG="test_rule_conditional_expression" _done
 
 
-.PHONY: test-rule-do-while-statement
-test-rule-do-while-statement: ## runs test for rule-do-while-statement
-	@$(MAKE) _linit MSG="test-rule-do-while-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-do-while-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-do-while-statement"
+.PHONY: test_rule_do_while_statement
+test_rule_do_while_statement: # runs test for rule-do-while-statement
+	@$(MAKE) MSG="test_rule_do_while_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-do-while-statement.test.ts
+	@$(MAKE) MSG="test_rule_do_while_statement" _done
 
 
-.PHONY: test-rule-export
-test-rule-export: ## runs test for rule-export
-	@$(MAKE) _linit MSG="test-rule-export"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export.test.ts
-	@$(MAKE) _ldone MSG="test-rule-export"
+.PHONY: test_rule_export
+test_rule_export: # runs test for rule-export
+	@$(MAKE) MSG="test_rule_export" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export.test.ts
+	@$(MAKE) MSG="test_rule_export" _done
 
 
-.PHONY: test-rule-export-named-declaration
-test-rule-export-named-declaration: ## runs test for rule-export-named-declaration
-	@$(MAKE) _linit MSG="test-rule-export-named-declaration"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export-named-declaration.test.ts
-	@$(MAKE) _ldone MSG="test-rule-export-named-declaration"
+.PHONY: test_rule_export_named_declaration
+test_rule_export_named_declaration: # runs test for rule-export-named-declaration
+	@$(MAKE) MSG="test_rule_export_named_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export-named-declaration.test.ts
+	@$(MAKE) MSG="test_rule_export_named_declaration" _done
 
 
-.PHONY: test-rule-for
-test-rule-for: ## runs test for rule-for
-	@$(MAKE) _linit MSG="test-rule-for"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for.test.ts
-	@$(MAKE) _ldone MSG="test-rule-for"
+.PHONY: test_rule_for
+test_rule_for: # runs test for rule-for
+	@$(MAKE) MSG="test_rule_for" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for.test.ts
+	@$(MAKE) MSG="test_rule_for" _done
 
 
-.PHONY: test-rule-for-in-statement
-test-rule-for-in-statement: ## runs test for rule-for-in-statement
-	@$(MAKE) _linit MSG="test-rule-for-in-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-in-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-for-in-statement"
+.PHONY: test_rule_for_in_statement
+test_rule_for_in_statement: # runs test for rule-for-in-statement
+	@$(MAKE) MSG="test_rule_for_in_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-in-statement.test.ts
+	@$(MAKE) MSG="test_rule_for_in_statement" _done
 
 
-.PHONY: test-rule-for-of-statement
-test-rule-for-of-statement: ## runs test for rule-for-of-statement
-	@$(MAKE) _linit MSG="test-rule-for-of-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-of-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-for-of-statement"
+.PHONY: test_rule_for_of_statement
+test_rule_for_of_statement: # runs test for rule-for-of-statement
+	@$(MAKE) MSG="test_rule_for_of_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-of-statement.test.ts
+	@$(MAKE) MSG="test_rule_for_of_statement" _done
 
 
-.PHONY: test-rule-for-statement
-test-rule-for-statement: ## runs test for rule-for-statement
-	@$(MAKE) _linit MSG="test-rule-for-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-for-statement"
+.PHONY: test_rule_for_statement
+test_rule_for_statement: # runs test for rule-for-statement
+	@$(MAKE) MSG="test_rule_for_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-statement.test.ts
+	@$(MAKE) MSG="test_rule_for_statement" _done
 
 
-.PHONY: test-rule-function
-test-rule-function: ## runs test for rule-function
-	@$(MAKE) _linit MSG="test-rule-function"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function.test.ts
-	@$(MAKE) _ldone MSG="test-rule-function"
+.PHONY: test_rule_function
+test_rule_function: # runs test for rule-function
+	@$(MAKE) MSG="test_rule_function" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function.test.ts
+	@$(MAKE) MSG="test_rule_function" _done
 
 
-.PHONY: test-rule-function-declaration
-test-rule-function-declaration: ## runs test for rule-function-declaration
-	@$(MAKE) _linit MSG="test-rule-function-declaration"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-declaration.test.ts
-	@$(MAKE) _ldone MSG="test-rule-function-declaration"
+.PHONY: test_rule_function_declaration
+test_rule_function_declaration: # runs test for rule-function-declaration
+	@$(MAKE) MSG="test_rule_function_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-declaration.test.ts
+	@$(MAKE) MSG="test_rule_function_declaration" _done
 
 
-.PHONY: test-rule-function-expression
-test-rule-function-expression: ## runs test for rule-function-expression
-	@$(MAKE) _linit MSG="test-rule-function-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-function-expression"
+.PHONY: test_rule_function_expression
+test_rule_function_expression: # runs test for rule-function-expression
+	@$(MAKE) MSG="test_rule_function_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-expression.test.ts
+	@$(MAKE) MSG="test_rule_function_expression" _done
 
 
-.PHONY: test-rule-function-parameters
-test-rule-function-parameters: ## runs test for rule-function-parameters
-	@$(MAKE) _linit MSG="test-rule-function-parameters"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-parameters.test.ts
-	@$(MAKE) _ldone MSG="test-rule-function-parameters"
+.PHONY: test_rule_function_parameters
+test_rule_function_parameters: # runs test for rule-function-parameters
+	@$(MAKE) MSG="test_rule_function_parameters" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-parameters.test.ts
+	@$(MAKE) MSG="test_rule_function_parameters" _done
 
 
-.PHONY: test-rule-if-statement
-test-rule-if-statement: ## runs test for rule-if-statement
-	@$(MAKE) _linit MSG="test-rule-if-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-if-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-if-statement"
+.PHONY: test_rule_if_statement
+test_rule_if_statement: # runs test for rule-if-statement
+	@$(MAKE) MSG="test_rule_if_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-if-statement.test.ts
+	@$(MAKE) MSG="test_rule_if_statement" _done
 
 
-.PHONY: test-rule-import
-test-rule-import: ## runs test for rule-import
-	@$(MAKE) _linit MSG="test-rule-import"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import.test.ts
-	@$(MAKE) _ldone MSG="test-rule-import"
+.PHONY: test_rule_import
+test_rule_import: # runs test for rule-import
+	@$(MAKE) MSG="test_rule_import" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import.test.ts
+	@$(MAKE) MSG="test_rule_import" _done
 
 
-.PHONY: test-rule-import-declaration
-test-rule-import-declaration: ## runs test for rule-import-declaration
-	@$(MAKE) _linit MSG="test-rule-import-declaration"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-declaration.test.ts
-	@$(MAKE) _ldone MSG="test-rule-import-declaration"
+.PHONY: test_rule_import_declaration
+test_rule_import_declaration: # runs test for rule-import-declaration
+	@$(MAKE) MSG="test_rule_import_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-declaration.test.ts
+	@$(MAKE) MSG="test_rule_import_declaration" _done
 
 
-.PHONY: test-rule-import-expression
-test-rule-import-expression: ## runs test for rule-import-expression
-	@$(MAKE) _linit MSG="test-rule-import-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-import-expression"
+.PHONY: test_rule_import_expression
+test_rule_import_expression: # runs test for rule-import-expression
+	@$(MAKE) MSG="test_rule_import_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-expression.test.ts
+	@$(MAKE) MSG="test_rule_import_expression" _done
 
 
-.PHONY: test-rule-jsx
-test-rule-jsx: ## runs test for rule-jsx
-	@$(MAKE) _linit MSG="test-rule-jsx"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx"
+.PHONY: test_rule_jsx
+test_rule_jsx: # runs test for rule-jsx
+	@$(MAKE) MSG="test_rule_jsx" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx.test.ts
+	@$(MAKE) MSG="test_rule_jsx" _done
 
 
-.PHONY: test-rule-jsx-closing
-test-rule-jsx-closing: ## runs test for rule-jsx-closing
-	@$(MAKE) _linit MSG="test-rule-jsx-closing"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-closing"
+.PHONY: test_rule_jsx_closing
+test_rule_jsx_closing: # runs test for rule-jsx-closing
+	@$(MAKE) MSG="test_rule_jsx_closing" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing.test.ts
+	@$(MAKE) MSG="test_rule_jsx_closing" _done
 
 
-.PHONY: test-rule-jsx-closing-element
-test-rule-jsx-closing-element: ## runs test for rule-jsx-closing-element
-	@$(MAKE) _linit MSG="test-rule-jsx-closing-element"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-element.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-closing-element"
+.PHONY: test_rule_jsx_closing_element
+test_rule_jsx_closing_element: # runs test for rule-jsx-closing-element
+	@$(MAKE) MSG="test_rule_jsx_closing_element" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-element.test.ts
+	@$(MAKE) MSG="test_rule_jsx_closing_element" _done
 
 
-.PHONY: test-rule-jsx-closing-fragment
-test-rule-jsx-closing-fragment: ## runs test for rule-jsx-closing-fragment
-	@$(MAKE) _linit MSG="test-rule-jsx-closing-fragment"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-fragment.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-closing-fragment"
+.PHONY: test_rule_jsx_closing_fragment
+test_rule_jsx_closing_fragment: # runs test for rule-jsx-closing-fragment
+	@$(MAKE) MSG="test_rule_jsx_closing_fragment" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-fragment.test.ts
+	@$(MAKE) MSG="test_rule_jsx_closing_fragment" _done
 
 
-.PHONY: test-rule-jsx-element
-test-rule-jsx-element: ## runs test for rule-jsx-element
-	@$(MAKE) _linit MSG="test-rule-jsx-element"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-element.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-element"
+.PHONY: test_rule_jsx_element
+test_rule_jsx_element: # runs test for rule-jsx-element
+	@$(MAKE) MSG="test_rule_jsx_element" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-element.test.ts
+	@$(MAKE) MSG="test_rule_jsx_element" _done
 
 
-.PHONY: test-rule-jsx-empty-expression
-test-rule-jsx-empty-expression: ## runs test for rule-jsx-empty-expression
-	@$(MAKE) _linit MSG="test-rule-jsx-empty-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-empty-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-empty-expression"
+.PHONY: test_rule_jsx_empty_expression
+test_rule_jsx_empty_expression: # runs test for rule-jsx-empty-expression
+	@$(MAKE) MSG="test_rule_jsx_empty_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-empty-expression.test.ts
+	@$(MAKE) MSG="test_rule_jsx_empty_expression" _done
 
 
-.PHONY: test-rule-jsx-expression-container
-test-rule-jsx-expression-container: ## runs test for rule-jsx-expression-container
-	@$(MAKE) _linit MSG="test-rule-jsx-expression-container"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-expression-container.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-expression-container"
+.PHONY: test_rule_jsx_expression_container
+test_rule_jsx_expression_container: # runs test for rule-jsx-expression-container
+	@$(MAKE) MSG="test_rule_jsx_expression_container" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-expression-container.test.ts
+	@$(MAKE) MSG="test_rule_jsx_expression_container" _done
 
 
-.PHONY: test-rule-jsx-fragment
-test-rule-jsx-fragment: ## runs test for rule-jsx-fragment
-	@$(MAKE) _linit MSG="test-rule-jsx-fragment"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-fragment.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-fragment"
+.PHONY: test_rule_jsx_fragment
+test_rule_jsx_fragment: # runs test for rule-jsx-fragment
+	@$(MAKE) MSG="test_rule_jsx_fragment" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-fragment.test.ts
+	@$(MAKE) MSG="test_rule_jsx_fragment" _done
 
 
-.PHONY: test-rule-jsx-opening
-test-rule-jsx-opening: ## runs test for rule-jsx-opening
-	@$(MAKE) _linit MSG="test-rule-jsx-opening"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-opening"
+.PHONY: test_rule_jsx_opening
+test_rule_jsx_opening: # runs test for rule-jsx-opening
+	@$(MAKE) MSG="test_rule_jsx_opening" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening.test.ts
+	@$(MAKE) MSG="test_rule_jsx_opening" _done
 
 
-.PHONY: test-rule-jsx-opening-element
-test-rule-jsx-opening-element: ## runs test for rule-jsx-opening-element
-	@$(MAKE) _linit MSG="test-rule-jsx-opening-element"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-element.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-opening-element"
+.PHONY: test_rule_jsx_opening_element
+test_rule_jsx_opening_element: # runs test for rule-jsx-opening-element
+	@$(MAKE) MSG="test_rule_jsx_opening_element" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-element.test.ts
+	@$(MAKE) MSG="test_rule_jsx_opening_element" _done
 
 
-.PHONY: test-rule-jsx-opening-fragment
-test-rule-jsx-opening-fragment: ## runs test for rule-jsx-opening-fragment
-	@$(MAKE) _linit MSG="test-rule-jsx-opening-fragment"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-fragment.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-opening-fragment"
+.PHONY: test_rule_jsx_opening_fragment
+test_rule_jsx_opening_fragment: # runs test for rule-jsx-opening-fragment
+	@$(MAKE) MSG="test_rule_jsx_opening_fragment" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-fragment.test.ts
+	@$(MAKE) MSG="test_rule_jsx_opening_fragment" _done
 
 
-.PHONY: test-rule-jsx-spread-attribute
-test-rule-jsx-spread-attribute: ## runs test for rule-jsx-spread-attribute
-	@$(MAKE) _linit MSG="test-rule-jsx-spread-attribute"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-spread-attribute.test.ts
-	@$(MAKE) _ldone MSG="test-rule-jsx-spread-attribute"
+.PHONY: test_rule_jsx_spread_attribute
+test_rule_jsx_spread_attribute: # runs test for rule-jsx-spread-attribute
+	@$(MAKE) MSG="test_rule_jsx_spread_attribute" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-spread-attribute.test.ts
+	@$(MAKE) MSG="test_rule_jsx_spread_attribute" _done
 
 
-.PHONY: test-rule-logical-expression
-test-rule-logical-expression: ## runs test for rule-logical-expression
-	@$(MAKE) _linit MSG="test-rule-logical-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-logical-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-logical-expression"
+.PHONY: test_rule_logical_expression
+test_rule_logical_expression: # runs test for rule-logical-expression
+	@$(MAKE) MSG="test_rule_logical_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-logical-expression.test.ts
+	@$(MAKE) MSG="test_rule_logical_expression" _done
 
 
-.PHONY: test-rule-object-expression
-test-rule-object-expression: ## runs test for rule-object-expression
-	@$(MAKE) _linit MSG="test-rule-object-expression"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-expression.test.ts
-	@$(MAKE) _ldone MSG="test-rule-object-expression"
+.PHONY: test_rule_object_expression
+test_rule_object_expression: # runs test for rule-object-expression
+	@$(MAKE) MSG="test_rule_object_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-expression.test.ts
+	@$(MAKE) MSG="test_rule_object_expression" _done
 
 
-.PHONY: test-rule-object-pattern
-test-rule-object-pattern: ## runs test for rule-object-pattern
-	@$(MAKE) _linit MSG="test-rule-object-pattern"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-pattern.test.ts
-	@$(MAKE) _ldone MSG="test-rule-object-pattern"
+.PHONY: test_rule_object_pattern
+test_rule_object_pattern: # runs test for rule-object-pattern
+	@$(MAKE) MSG="test_rule_object_pattern" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-pattern.test.ts
+	@$(MAKE) MSG="test_rule_object_pattern" _done
 
 
-.PHONY: test-rule-program
-test-rule-program: ## runs test for rule-program
-	@$(MAKE) _linit MSG="test-rule-program"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-program.test.ts
-	@$(MAKE) _ldone MSG="test-rule-program"
+.PHONY: test_rule_program
+test_rule_program: # runs test for rule-program
+	@$(MAKE) MSG="test_rule_program" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-program.test.ts
+	@$(MAKE) MSG="test_rule_program" _done
 
 
-.PHONY: test-rule-return-statement
-test-rule-return-statement: ## runs test for rule-return-statement
-	@$(MAKE) _linit MSG="test-rule-return-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-return-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-return-statement"
+.PHONY: test_rule_return_statement
+test_rule_return_statement: # runs test for rule-return-statement
+	@$(MAKE) MSG="test_rule_return_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-return-statement.test.ts
+	@$(MAKE) MSG="test_rule_return_statement" _done
 
 
-.PHONY: test-rule-switch-case
-test-rule-switch-case: ## runs test for rule-switch-case
-	@$(MAKE) _linit MSG="test-rule-switch-case"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-case.test.ts
-	@$(MAKE) _ldone MSG="test-rule-switch-case"
+.PHONY: test_rule_switch_case
+test_rule_switch_case: # runs test for rule-switch-case
+	@$(MAKE) MSG="test_rule_switch_case" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-case.test.ts
+	@$(MAKE) MSG="test_rule_switch_case" _done
 
 
-.PHONY: test-rule-switch-statement
-test-rule-switch-statement: ## runs test for rule-switch-statement
-	@$(MAKE) _linit MSG="test-rule-switch-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-switch-statement"
+.PHONY: test_rule_switch_statement
+test_rule_switch_statement: # runs test for rule-switch-statement
+	@$(MAKE) MSG="test_rule_switch_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-statement.test.ts
+	@$(MAKE) MSG="test_rule_switch_statement" _done
 
 
-.PHONY: test-rule-try-statement
-test-rule-try-statement: ## runs test for rule-try-statement
-	@$(MAKE) _linit MSG="test-rule-try-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-try-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-try-statement"
+.PHONY: test_rule_try_statement
+test_rule_try_statement: # runs test for rule-try-statement
+	@$(MAKE) MSG="test_rule_try_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-try-statement.test.ts
+	@$(MAKE) MSG="test_rule_try_statement" _done
 
 
-.PHONY: test-rule-ts-interface-declaration
-test-rule-ts-interface-declaration: ## runs test for rule-ts-interface-declaration
-	@$(MAKE) _linit MSG="test-rule-ts-interface-declaration"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-interface-declaration.test.ts
-	@$(MAKE) _ldone MSG="test-rule-ts-interface-declaration"
+.PHONY: test_rule_ts_interface_declaration
+test_rule_ts_interface_declaration: # runs test for rule-ts-interface-declaration
+	@$(MAKE) MSG="test_rule_ts_interface_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-interface-declaration.test.ts
+	@$(MAKE) MSG="test_rule_ts_interface_declaration" _done
 
 
-.PHONY: test-rule-ts-type-alias-declaration
-test-rule-ts-type-alias-declaration: ## runs test for rule-ts-type-alias-declaration
-	@$(MAKE) _linit MSG="test-rule-ts-type-alias-declaration"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-alias-declaration.test.ts
-	@$(MAKE) _ldone MSG="test-rule-ts-type-alias-declaration"
+.PHONY: test_rule_ts_type_alias_declaration
+test_rule_ts_type_alias_declaration: # runs test for rule-ts-type-alias-declaration
+	@$(MAKE) MSG="test_rule_ts_type_alias_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-alias-declaration.test.ts
+	@$(MAKE) MSG="test_rule_ts_type_alias_declaration" _done
 
 
-.PHONY: test-rule-ts-type-literal
-test-rule-ts-type-literal: ## runs test for rule-ts-type-literal
-	@$(MAKE) _linit MSG="test-rule-ts-type-literal"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-literal.test.ts
-	@$(MAKE) _ldone MSG="test-rule-ts-type-literal"
+.PHONY: test_rule_ts_type_literal
+test_rule_ts_type_literal: # runs test for rule-ts-type-literal
+	@$(MAKE) MSG="test_rule_ts_type_literal" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-literal.test.ts
+	@$(MAKE) MSG="test_rule_ts_type_literal" _done
 
 
-.PHONY: test-rule-while
-test-rule-while: ## runs test for rule-while
-	@$(MAKE) _linit MSG="test-rule-while"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while.test.ts
-	@$(MAKE) _ldone MSG="test-rule-while"
+.PHONY: test_rule_while
+test_rule_while: # runs test for rule-while
+	@$(MAKE) MSG="test_rule_while" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while.test.ts
+	@$(MAKE) MSG="test_rule_while" _done
 
 
-.PHONY: test-rule-while-statement
-test-rule-while-statement: ## runs test for rule-while-statement
-	@$(MAKE) _linit MSG="test-rule-while-statement"
-	@bun run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while-statement.test.ts
-	@$(MAKE) _ldone MSG="test-rule-while-statement"
+.PHONY: test_rule_while_statement
+test_rule_while_statement: # runs test for rule-while-statement
+	@$(MAKE) MSG="test_rule_while_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while-statement.test.ts
+	@$(MAKE) MSG="test_rule_while_statement" _done
 
 .PHONY: test
 test: ## runs all tests for all rules
-	@$(MAKE) _linit MSG="test"
-	@$(MAKE) test-rule-array-expression
-	@$(MAKE) test-rule-array-pattern
-	@$(MAKE) test-rule-arrow-function-expression
-	@$(MAKE) test-rule-binary
-	@$(MAKE) test-rule-binary-expression
-	@$(MAKE) test-rule-call-expression
-	@$(MAKE) test-rule-class-body
-	@$(MAKE) test-rule-conditional-expression
-	@$(MAKE) test-rule-do-while-statement
-	@$(MAKE) test-rule-export
-	@$(MAKE) test-rule-export-named-declaration
-	@$(MAKE) test-rule-for
-	@$(MAKE) test-rule-for-in-statement
-	@$(MAKE) test-rule-for-of-statement
-	@$(MAKE) test-rule-for-statement
-	@$(MAKE) test-rule-function
-	@$(MAKE) test-rule-function-declaration
-	@$(MAKE) test-rule-function-expression
-	@$(MAKE) test-rule-function-parameters
-	@$(MAKE) test-rule-if-statement
-	@$(MAKE) test-rule-import
-	@$(MAKE) test-rule-import-declaration
-	@$(MAKE) test-rule-import-expression
-	@$(MAKE) test-rule-jsx
-	@$(MAKE) test-rule-jsx-closing
-	@$(MAKE) test-rule-jsx-closing-element
-	@$(MAKE) test-rule-jsx-closing-fragment
-	@$(MAKE) test-rule-jsx-element
-	@$(MAKE) test-rule-jsx-empty-expression
-	@$(MAKE) test-rule-jsx-expression-container
-	@$(MAKE) test-rule-jsx-fragment
-	@$(MAKE) test-rule-jsx-opening
-	@$(MAKE) test-rule-jsx-opening-element
-	@$(MAKE) test-rule-jsx-opening-fragment
-	@$(MAKE) test-rule-jsx-spread-attribute
-	@$(MAKE) test-rule-logical-expression
-	@$(MAKE) test-rule-object-expression
-	@$(MAKE) test-rule-object-pattern
-	@$(MAKE) test-rule-program
-	@$(MAKE) test-rule-return-statement
-	@$(MAKE) test-rule-switch-case
-	@$(MAKE) test-rule-switch-statement
-	@$(MAKE) test-rule-try-statement
-	@$(MAKE) test-rule-ts-interface-declaration
-	@$(MAKE) test-rule-ts-type-alias-declaration
-	@$(MAKE) test-rule-ts-type-literal
-	@$(MAKE) test-rule-while
-	@$(MAKE) test-rule-while-statement
-	@$(MAKE) _ldone MSG="test"
+	@$(MAKE) MSG="test" _init
+	@$(MAKE) test_rule_array_expression
+	@$(MAKE) test_rule_array_pattern
+	@$(MAKE) test_rule_arrow_function_expression
+	@$(MAKE) test_rule_binary
+	@$(MAKE) test_rule_binary_expression
+	@$(MAKE) test_rule_call_expression
+	@$(MAKE) test_rule_class_body
+	@$(MAKE) test_rule_conditional_expression
+	@$(MAKE) test_rule_do_while_statement
+	@$(MAKE) test_rule_export
+	@$(MAKE) test_rule_export_named_declaration
+	@$(MAKE) test_rule_for
+	@$(MAKE) test_rule_for_in_statement
+	@$(MAKE) test_rule_for_of_statement
+	@$(MAKE) test_rule_for_statement
+	@$(MAKE) test_rule_function
+	@$(MAKE) test_rule_function_declaration
+	@$(MAKE) test_rule_function_expression
+	@$(MAKE) test_rule_function_parameters
+	@$(MAKE) test_rule_if_statement
+	@$(MAKE) test_rule_import
+	@$(MAKE) test_rule_import_declaration
+	@$(MAKE) test_rule_import_expression
+	@$(MAKE) test_rule_jsx
+	@$(MAKE) test_rule_jsx_closing
+	@$(MAKE) test_rule_jsx_closing_element
+	@$(MAKE) test_rule_jsx_closing_fragment
+	@$(MAKE) test_rule_jsx_element
+	@$(MAKE) test_rule_jsx_empty_expression
+	@$(MAKE) test_rule_jsx_expression_container
+	@$(MAKE) test_rule_jsx_fragment
+	@$(MAKE) test_rule_jsx_opening
+	@$(MAKE) test_rule_jsx_opening_element
+	@$(MAKE) test_rule_jsx_opening_fragment
+	@$(MAKE) test_rule_jsx_spread_attribute
+	@$(MAKE) test_rule_logical_expression
+	@$(MAKE) test_rule_object_expression
+	@$(MAKE) test_rule_object_pattern
+	@$(MAKE) test_rule_program
+	@$(MAKE) test_rule_return_statement
+	@$(MAKE) test_rule_switch_case
+	@$(MAKE) test_rule_switch_statement
+	@$(MAKE) test_rule_try_statement
+	@$(MAKE) test_rule_ts_interface_declaration
+	@$(MAKE) test_rule_ts_type_alias_declaration
+	@$(MAKE) test_rule_ts_type_literal
+	@$(MAKE) test_rule_while
+	@$(MAKE) test_rule_while_statement
+	@$(MAKE) MSG="test" _done
 # AUTO_GEN:TEST
 
 
@@ -571,43 +747,52 @@ test: ## runs all tests for all rules
 #------------------------------------------------------------------------------#
 # @id::helpers
 #------------------------------------------------------------------------------#
+# color via assignment operator '!='' to execute a shell/resolve at make parse
+# > CR=reset FW=fg-white-bold FD=fg-white-dim FC=fg-cyan FY=fg-yellow FB=fg-blue BW=bg-white-bold
+CR != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[0m"
+FW != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[1;37m"
+FD != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[2;37m"
+FC != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[0;36m"
+FY != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[0;33m"
+FB != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[0;94m"
+BW != { [ "$(NO_COLOR)" = "1" ] && echo ""; } || echo "\033[1;30;47m"
+NL = \n# new line (helps read-ability)
+
 .PHONY: help
-help: ## display this help screen
-	printf '\n\033[1;7m $(PKG) \033[0m\033[92m  v$(VER)\033[0m\n\033[2m  $(DESC)\033[0m\n\n'
-	printf ' \033[1mUSEAGE\033[0m\n'
-	printf '   \033[92mmake\033[0m \033[94m<target>\033[0m \033[91m[flags...]\033[0m\n\n'
-	printf ' \033[1mTARGETS\033[0m\n'
-	grep -hE '^[A-Za-z0-9_ \-]*?:.*##.*$$' $(MAKEFILE_LIST) \
-		| sort \
-		| awk 'BEGIN {FS = ":.*?## "}; {printf "   \033[94m%-40s\033[0m %s\n", $$1, $$2}'
-	printf '\n \033[1mFLAGS\033[0m\n'
-	awk '/^#!/{ comment = substr($$0,3) } comment && /^[a-zA-Z][a-zA-Z0-9_-]+ ?\?=/{ printf "   \033[91m%-10s\033[0m%-28s%s\n", $$1, $$2, comment }' $(MAKEFILE_LIST) \
-		| column -t -s '?=' \
-		| sort
+help: ## displays (this) help screen
+	@printf "$(BW)#$(CR)$(FW) USAGE$(CR) $(FD)($$(npm pkg get name) v$$(npm pkg get version))$(CR)" \
+		| $(BIN_AWK) --posix '{ gsub(/"/,""); printf "%s", $$0 }'
+	@printf "$(NL)  $(FC)make$(CR) $(FY)[flags...]$(CR) $(FB)<target>$(CR)$(NL)$(NL)"
+	@printf "$(BW)#$(CR)$(FW) TARGET$(CR)$(NL)"
+	@$(BIN_AWK) --posix '/^# *@id::/ { printf "$(FD)  -------------------$(CR)$(NL)"  } \
+	/^[A-Za-z0-9_ -]*:.*##.*$$/ { \
+		target = $$1; gsub(/:.*/, "", target); \
+		desc   = $$0; gsub(/^[^#]*##[[:space:]]*/, "", desc); \
+		printf "   $(FB)%-22s$(CR)%s$(NL)", target, desc \
+	}' $(MKFILE)
+	@printf "$(NL)$(BW)#$(CR)$(FW) FLAGS$(CR)$(NL)"
+	@$(BIN_AWK) --posix '/^#: / { printf "$(FD)  -------------------$(CR)$(NL)"  } \
+	/^#!/ { comment = substr($$0, 3); } \
+	comment && /^[a-zA-Z][a-zA-Z0-9_-]+ ?\?=/ { \
+		printf "   $(FY)%-21s$(CR)%s$(NL)", $$1, comment; \
+	}' $(MKFILE)
 
-
-# pretty color printer
-.PHONY: _clog
-_clog:
-	echo ""
-	sh -c '\
-		CLINE=$$(printf "%0.s~" $$(seq 1 $$(tput cols))); \
-		[ "$(NL)" = "2" -o "$(NL)" = "3" ] && printf "\033[$(COLOR_CODE)m%s\033[0m\n" "$$CLINE"; \
-		printf "\033[$(COLOR_CODE)m$(MSG)\033[0m\n"; \
-		[ "$(NL)" = "2" -o "$(NL)" = "3" ] && printf "\033[$(COLOR_CODE)m%s\033[0m\n" "$$CLINE" \
-	'
-.PHONY: _lblue
-_lblue:
-	@$(MAKE) _clog COLOR_CODE="34" MSG="$(MSG)"
-.PHONY: _lred
-_lred:
-	@$(MAKE) _clog COLOR_CODE="31" MSG="$(MSG)" NL="3"
-.PHONY: _lwarn
-_lwarn:
-	@$(MAKE) _clog COLOR_CODE="105" MSG="$(MSG)"
-.PHONY: _linit
-_linit:
-	@$(MAKE) _clog COLOR_CODE="34" MSG="[INIT] $(MSG)" NL="2"
-.PHONY: _ldone
-_ldone:
-	@$(MAKE) _clog COLOR_CODE="32" MSG="[DONE] $(MSG)" NL="2"
+.PHONY: _pretty_printer
+_pretty_printer: # pretty printer (tr, could be better opt, need to look at os support)
+	@LEN=$${LEN:-46}; \
+	[ "$${QUIET:-0}" -ne 0 ] && exit 0 || [ "$${WATCH:-0}" -eq 1 ] && exit 0; \
+	[ "$$LEN" -eq -1 ] && LEN=$(TMCOLS); \
+	[ "$(TMCOLS)" -eq 0 ] && LEN=0; \
+	CC="$$([ "$(NO_COLOR)" = "1" ] && echo "" || echo "\033[$${COLOR:-34}m")"; \
+	CL=$$(i=0; while [ $$i -lt $$LEN ]; do printf "%s" "$${SYM:--}"; i=$$((i+1)); done); \
+	LL=$$([ "$$LEN" -ne 0 ] && echo "$(NL)" || echo ""); \
+	printf "$${LL}$${CC}%s$(CR)$${LL}$${CC}%s$(CR)$${LL}$${CC}%s$(CR)$(NL)" "$${CL}" "$(MSG)" "$${CL}";
+.PHONY: _erro
+_erro:
+	@$(MAKE) COLOR="1;31" MSG="[ERRO] $(MSG)" SYM="*" LEN="-1" _pretty_printer
+.PHONY: _init
+_init:
+	@$(MAKE) MSG="[INIT] $(MSG)" _pretty_printer
+.PHONY: _done
+_done:
+	@$(MAKE) COLOR="1;92" MSG="[DONE] $(MSG)" _pretty_printer
