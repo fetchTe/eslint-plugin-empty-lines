@@ -135,7 +135,7 @@ const TYPESCRIPT_CONFIG = {
     // stylistic
     // @docs: https://eslint.style/rules
     // -------------------------------------------------------------------------
-    '@stylistic/array-bracket-newline': ['warn', { multiline: true }],
+    '@stylistic/array-bracket-newline': ['off'],
     '@stylistic/array-bracket-spacing': ['warn', 'never', { arraysInArrays: true, singleValue: false }],
     '@stylistic/array-element-newline': ['warn', { consistent: true, multiline: true, minItems: null }],
     '@stylistic/arrow-parens': ['warn', 'as-needed'],
