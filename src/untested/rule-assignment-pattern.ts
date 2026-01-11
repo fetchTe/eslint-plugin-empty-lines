@@ -20,7 +20,7 @@ export interface AssignmentPattern extends BaseNode
 | optional       |           | boolean                          |             |
 | right          |           | Expression                       |             |
 | type           |           | AST_NODE_TYPES.AssignmentPattern |             |
-| typeAnnotation |           | TSTypeAnnotation \| undefined    |             |
+| typeAnnotation |           | TSTypeAnnotation \| `undefined`    |             |
 ***                                                                           */
 import {
   checkRule,

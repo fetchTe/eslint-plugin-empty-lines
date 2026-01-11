@@ -22,7 +22,7 @@ export interface TSTypeAliasDeclaration extends BaseNode
 | id             |           | Identifier                              | The name of the type.                                                                                           |
 | type           |           | AST_NODE_TYPES.TSTypeAliasDeclaration   |                                                                                                                 |
 | typeAnnotation |           | TypeNode                                | The "value" (type) of the declaration                                                                           |
-| typeParameters |           | TSTypeParameterDeclaration \| undefined | The generic type parameters declared for the type. Empty declaration (`<>`) is different from no declaration. |
+| typeParameters |           | TSTypeParameterDeclaration \| `undefined` | The generic type parameters declared for the type. Empty declaration (`<>`) is different from no declaration. |
 ***                                                                           */
 import {
   checkRule,

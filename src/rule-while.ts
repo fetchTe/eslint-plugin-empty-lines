@@ -1,7 +1,7 @@
 /**                                                                       @about
+@tbit: convenience/rule - targets`do-while-statement` and `while-statement`
+@note: convenience/rule - targets`do-while-statement` and `while-statement`
 @targ: DoWhileStatement, WhileStatement
-@tbit: convenience/rule - targets`DoWhileStatement` and `WhileStatement`
-@note: convenience/rule - targets`DoWhileStatement` and `WhileStatement`
 @alt: [DoWhileStatement, WhileStatement]
 @docs: [DoWhileStatement, WhileStatement]
 ***                                                                           */
@@ -11,7 +11,7 @@ import {
 } from './rule';
 
 const ruleWhileStatement = createNewRule({
-  id: 'while-statement',
+  id: 'while',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
   return {

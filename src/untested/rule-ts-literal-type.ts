@@ -13,10 +13,10 @@ export interface TSLiteralType extends BaseNode
 
 **Properties:**
 
-| Property | Modifiers | Type                                 | Description      |  |
-| -------- | --------- | ------------------------------------ | ---------------- |  |
-| literal  |           | LiteralExpression \| UnaryExpression | UpdateExpression |  |
-| type     |           | AST_NODE_TYPES.TSLiteralType         |                  |  |
+| Property | Modifiers | Type                                 | Description      |
+| -------- | --------- | ------------------------------------ | ---------------- |
+| literal  |           | LiteralExpression \| UnaryExpression | UpdateExpression |
+| type     |           | AST_NODE_TYPES.TSLiteralType         |                  |
 ***                                                                           */
 import {
   checkRule,

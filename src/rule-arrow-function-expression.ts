@@ -19,11 +19,11 @@ export interface ArrowFunctionExpression extends BaseNode
 | body           |           | BlockStatement \| Expression            |             |
 | expression     |           | boolean                                 |             |
 | generator      |           | boolean                                 |             |
-| id             |           | null                                    |             |
+| id             |           | `null`                                    |             |
 | params         |           | Parameter                               |             |
-| returnType     |           | TSTypeAnnotation \| undefined           |             |
+| returnType     |           | TSTypeAnnotation \| `undefined`           |             |
 | type           |           | AST_NODE_TYPES.ArrowFunctionExpression  |             |
-| typeParameters |           | TSTypeParameterDeclaration \| undefined |             |
+| typeParameters |           | TSTypeParameterDeclaration \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

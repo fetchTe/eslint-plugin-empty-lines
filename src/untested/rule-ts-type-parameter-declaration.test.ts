@@ -1,22 +1,40 @@
 import {
   RuleTester,
 } from 'eslint';
-import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from '../rule';
-import plugin from './index';
+import plugin from '../index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
-const thePlug = plugin.rules['ts-type-parameter-declaration'] as never;
+const thePlug = plugin.rules['_ts-type-parameter-declaration'] as never;
 
 ruleTester.run('ts-type-parameter-declaration', thePlug, {
-  valid: [],
+  valid: [
+    // -------------------------------------------------------------------------
+    // a valid code/template example
+    // -------------------------------------------------------------------------
+    // {
+    //   options: [{ max: 1 }],
+    //   code: `/* valid code */ `,
+    // },
+  ],
 
-  invalid: [],
+  invalid: [
+    // -------------------------------------------------------------------------
+    // an invalid code/template example
+    // -------------------------------------------------------------------------
+    // {
+    //   options: [{ max: 0 }],
+    //   errors: [
+    //     {
+    //       messageId: MID_DEFAULT,
+    //       data: { count: 2, max: 0 },
+    //     },
+    //   ],
+    //   code: `/* invalid code */`,
+    //   output: `/* valid code */`,
+    // },
+  ],
 });

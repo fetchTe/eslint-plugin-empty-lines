@@ -3,8 +3,6 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
@@ -146,7 +144,6 @@ ruleTester.run('import-declaration', thePlug, {
         }
       `,
     },
-
 
 
   ],

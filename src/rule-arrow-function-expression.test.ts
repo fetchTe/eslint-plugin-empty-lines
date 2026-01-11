@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/indent */
 import {
   RuleTester,
 } from 'eslint';
@@ -7,7 +8,7 @@ import {
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -48,7 +49,7 @@ ruleTester.run('arrow-function-expression', thePlug, {
 
     // white space empty tests
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: true }],
+      options: [{ max: 1, whiteSpaceIsEmpty: true }],
       code: `
         const arrow = () => {
           const a = 1;
@@ -58,7 +59,7 @@ ruleTester.run('arrow-function-expression', thePlug, {
       `,
     },
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       code: `
         const arrow = () => {
           const a = 1;
@@ -68,6 +69,30 @@ ruleTester.run('arrow-function-expression', thePlug, {
           return a;
         }
       `,
+    },
+
+    // white space empty tests
+    {
+      options: [{ max: 1, whiteSpaceIsEmpty: true }],
+      code: `
+        const arrow = () => {
+          const a = 1;
+\t\t\t\t\t
+          return a;
+        }
+      `,
+    },
+    {
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
+code: `
+  const arrow = () => {
+    const a = 1;
+\t\t\t\t\t
+\t\t\t\t\t
+\t\t\t\t\t
+    return a;
+  }
+`,
     },
 
     // nested arrow functions
@@ -246,7 +271,7 @@ ruleTester.run('arrow-function-expression', thePlug, {
     },
 
     {
-      options: [{ max: 0, isWhiteSpaceEmpty: true }],
+      options: [{ max: 0, whiteSpaceIsEmpty: true }],
       errors: [
         {
           messageId: MID_DEFAULT,

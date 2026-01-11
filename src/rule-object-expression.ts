@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: ObjectExpression interface
-@tbit: the proper/fancy name for an object `{dine: 1}`
+@tbit: the fancy name for an object `{settee: 1}`
 @alias: [object]
 @docs:
 #### AST Spec Signature (typescript-eslint)

@@ -15,7 +15,7 @@ export interface ExpressionStatement extends BaseNode
 
 | Property   | Modifiers | Type                               | Description |
 | ---------- | --------- | ---------------------------------- | ----------- |
-| directive  |           | string \| undefined                |             |
+| directive  |           | string \| `undefined`                |             |
 | expression |           | Expression                         |             |
 | type       |           | AST_NODE_TYPES.ExpressionStatement |             |
 ***                                                                           */

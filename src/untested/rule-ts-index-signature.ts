@@ -15,12 +15,12 @@ export interface TSIndexSignature extends BaseNode
 
 | Property       | Modifiers | Type                            | Description |
 | -------------- | --------- | ------------------------------- | ----------- |
-| accessibility  |           | Accessibility \| undefined      |             |
+| accessibility  |           | Accessibility \| `undefined`      |             |
 | parameters     |           | Parameter                       |             |
 | readonly       |           | boolean                         |             |
 | static         |           | boolean                         |             |
 | type           |           | AST_NODE_TYPES.TSIndexSignature |             |
-| typeAnnotation |           | TSTypeAnnotation \| undefined   |             |
+| typeAnnotation |           | TSTypeAnnotation \| `undefined`   |             |
 ***                                                                           */
 import {
   checkRule,

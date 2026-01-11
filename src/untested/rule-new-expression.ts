@@ -18,7 +18,7 @@ export interface NewExpression extends BaseNode
 | arguments     |           | CallExpressionArgument                    |             |
 | callee        |           | Expression                                |             |
 | type          |           | AST_NODE_TYPES.NewExpression              |             |
-| typeArguments |           | TSTypeParameterInstantiation \| undefined |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

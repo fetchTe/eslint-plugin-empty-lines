@@ -1,16 +1,14 @@
 import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './rule';
-import {
   RuleTester,
 } from 'eslint';
+import {
+  MID_DEFAULT,
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parserOptions: {
       ecmaFeatures: {
         jsx: true,

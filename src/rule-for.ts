@@ -1,6 +1,6 @@
 /**                                                                       @about
-@tbit: includes: [`for`](./docs/for-statement.md), [`for...in`](./docs/for-in-statement.md), and [`for...of`](./docs/for-of-statement.md)
-@note: includes: [`for`](./for-statement.md), [`for...in`](./for-in-statement.md), and [`for...of`](./for-of-statement.md)
+@tbit: convenience/rule - targets `for-statement`,`for-in-statement`, and `for-of-statement`
+@note: convenience/rule - targets `for-statement`,`for-in-statement`, and `for-of-statement`
 @targ: ForStatement, ForOfStatement, ForInStatement
 @docs: [ForStatement, ForOfStatement, ForInStatement]
 ***                                                                           */
@@ -10,7 +10,7 @@ import {
 } from './rule';
 
 const ruleForStatement = createNewRule({
-  id: 'for-statement',
+  id: 'for',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
   return {

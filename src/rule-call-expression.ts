@@ -20,7 +20,7 @@ export interface CallExpression extends BaseNode
 | callee        |           | Expression                                |             |
 | optional      |           | boolean                                   |             |
 | type          |           | AST_NODE_TYPES.CallExpression             |             |
-| typeArguments |           | TSTypeParameterInstantiation \| undefined |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

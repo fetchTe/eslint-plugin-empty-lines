@@ -1,6 +1,6 @@
 /**                                                                       @about
-@tbit: convenience/rule - targets `JSXOpeningElement` and `JSXOpeningFragment`
-@note: convenience/rule - targets `JSXOpeningElement` and `JSXOpeningFragment`
+@tbit: convenience/rule - targets `jsx-opening-element` and `jsx-opening-fragment`
+@note: convenience/rule - targets `jsx-opening-element` and `jsx-opening-fragment`
 @targ: JSXOpeningElement, JSXOpeningFragment
 @docs: [JSXOpeningElement, JSXOpeningFragment]
 ***                                                                           */
@@ -10,7 +10,7 @@ import {
 } from './rule';
 
 const ruleJSXOpeningElement = createNewRule({
-  id: 'jsx-opening-element',
+  id: 'jsx-opening',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
   return {

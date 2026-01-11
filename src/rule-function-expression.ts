@@ -18,7 +18,7 @@ export interface FunctionExpression extends FunctionBase
 | Property   | Modifiers | Type                              | Description |
 | ---------- | --------- | --------------------------------- | ----------- |
 | body       |           | BlockStatement                    |             |
-| expression |           | false                             |             |
+| expression |           | `false`                             |             |
 | type       |           | AST_NODE_TYPES.FunctionExpression |             |
 ***                                                                           */
 import {

@@ -3,13 +3,11 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -86,7 +84,7 @@ ruleTester.run('for', thePlug, {
     },
     // whitespace empty lines
     {
-      options: [{ max: 0, isWhiteSpaceEmpty: false }],
+      options: [{ max: 0, whiteSpaceIsEmpty: false }],
       code: `
         function test() {
           const iterable = [1, 2, 3];
@@ -343,6 +341,164 @@ ruleTester.run('for', thePlug, {
           }
         }
       `,
+    },
+
+
+    {
+      name: 'doc1',
+      options: [{ max: 0}],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      ],
+      code: `
+const forLoopMyForLoop = () => {
+  for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
+
+    // 6flags 4ev3r
+    for (let j = 0; j < rollerCoaster[i].length; j++) {
+
+      console.log(rollerCoaster[i][j]);
+    }
+
+  }
+};
+`,
+      output: `
+const forLoopMyForLoop = () => {
+  for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
+    // 6flags 4ev3r
+    for (let j = 0; j < rollerCoaster[i].length; j++) {
+      console.log(rollerCoaster[i][j]);
+    }
+  }
+};
+`,
+    },
+
+    {
+      name: 'doc2',
+      options: [{ max: 0, whiteSpaceIsEmpty: true }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      ],
+      code: `
+const forLoopMyLoop = () => {
+  for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
+
+    for (const loopDeLoop of rollerCoaster[i]) {
+      // inside the for scope
+      const loopDeLoop = rollerCoaster[i];
+
+      console.log(loopDeLoop);
+    }
+
+  }
+};
+`,
+      output: `
+const forLoopMyLoop = () => {
+  for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
+    for (const loopDeLoop of rollerCoaster[i]) {
+      // inside the for scope
+      const loopDeLoop = rollerCoaster[i];
+      console.log(loopDeLoop);
+    }
+  }
+};
+`,
+    },
+
+    {
+      name: 'doc4',
+      options: [{ max: 1 }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 4, max: 1 } },
+        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+      ],
+      code: `
+const forLoopMyLoop = () => {
+  const rollerCoaster = [ ['a'], ['b'], ['c'] ];
+  for (const item of rollerCoaster) {
+    // inside the for scope (inside for-of)
+
+
+
+
+    for (let i = 0; i < item.length; i++) {
+
+
+      console.log(item[i]);
+    }
+  }
+};
+`,
+      output: `
+const forLoopMyLoop = () => {
+  const rollerCoaster = [ ['a'], ['b'], ['c'] ];
+  for (const item of rollerCoaster) {
+    // inside the for scope (inside for-of)
+
+    for (let i = 0; i < item.length; i++) {
+
+      console.log(item[i]);
+    }
+  }
+};
+`,
+    },
+
+
+    {
+      name: 'doc3',
+      options: [{ max: 1 }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+      ],
+      code: `
+const forLoopMyLoopReverse = () => {
+  const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
+  for (const item of rollerCoaster) {
+    // inside for (inside for-of)
+
+
+    for (let i = 0; i < item.length; i++) {
+      // inside for (inside for (inside for-of))
+
+
+      for (const loop in {[item[i]]: item[i]}) {
+        // inside for (inside for-in (inside for (inside for-of)))
+
+
+        console.log(loop);
+      }
+    }
+  }
+};
+`,
+      output: `
+const forLoopMyLoopReverse = () => {
+  const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
+  for (const item of rollerCoaster) {
+    // inside for (inside for-of)
+
+    for (let i = 0; i < item.length; i++) {
+      // inside for (inside for (inside for-of))
+
+      for (const loop in {[item[i]]: item[i]}) {
+        // inside for (inside for-in (inside for (inside for-of)))
+
+        console.log(loop);
+      }
+    }
+  }
+};
+`,
     },
 
 

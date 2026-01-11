@@ -16,8 +16,8 @@ export interface TSTypeParameter extends BaseNode
 | Property   | Modifiers | Type                           | Description |
 | ---------- | --------- | ------------------------------ | ----------- |
 | const      |           | boolean                        |             |
-| constraint |           | TypeNode \| undefined          |             |
-| default    |           | TypeNode \| undefined          |             |
+| constraint |           | TypeNode \| `undefined`          |             |
+| default    |           | TypeNode \| `undefined`          |             |
 | in         |           | boolean                        |             |
 | name       |           | Identifier                     |             |
 | out        |           | boolean                        |             |

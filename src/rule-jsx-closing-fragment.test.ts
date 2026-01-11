@@ -2,15 +2,13 @@ import {
   RuleTester,
 } from 'eslint';
 import {
-  MID_DEFAULT,
   MID_INLINE_HARD,
-  MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parserOptions: {
       ecmaFeatures: {
         jsx: true,
@@ -128,11 +126,11 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
       `,
     },
 
-    // isWhiteSpaceEmpty should make no diff
+    // whiteSpaceIsEmpty should make no diff
     {
       options: [
         {
-          max: -1, inline: '', isWhiteSpaceEmpty: false,
+          max: -1, inline: '', whiteSpaceIsEmpty: false,
         },
       ],
       errors: [
@@ -166,11 +164,11 @@ ruleTester.run('jsx-closing-fragment', thePlug, {
     },
 
 
-    // isWhiteSpaceEmpty should make no diff
+    // whiteSpaceIsEmpty should make no diff
     {
       options: [
         {
-          max: -1, inline: '', isWhiteSpaceEmpty: false,
+          max: -1, inline: '', whiteSpaceIsEmpty: false,
         },
       ],
       errors: [
@@ -200,11 +198,11 @@ const NoHands =
     },
 
 
-    // isWhiteSpaceEmpty should make no diff
+    // whiteSpaceIsEmpty should make no diff
     {
       options: [
         {
-          max: -1, inline: '', isWhiteSpaceEmpty: true,
+          max: -1, inline: '', whiteSpaceIsEmpty: true,
         },
       ],
       errors: [

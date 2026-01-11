@@ -19,7 +19,7 @@ export interface JSXOpeningElement extends BaseNode
 | name          |           | JSXTagNameExpression                      |             |
 | selfClosing   |           | boolean                                   |             |
 | type          |           | AST_NODE_TYPES.JSXOpeningElement          |             |
-| typeArguments |           | TSTypeParameterInstantiation \| undefined |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

@@ -3,14 +3,12 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -78,7 +76,7 @@ class NamedFoo {
   invalid: [
 
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       errors: [
         {
           messageId: MID_DEFAULT,
@@ -143,7 +141,7 @@ const WinnieTheFoo = class NamedWinnieTheFoo {
 
 
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: true }],
+      options: [{ max: 1, whiteSpaceIsEmpty: true }],
       errors: [
         {
           messageId: MID_DEFAULT,

@@ -3,13 +3,12 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
   MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -95,26 +94,28 @@ false,
       `,
     },
     {
-      options: [{ max: 0 }],
+      options: [{ max: 1 }],
       errors: [
         {
           messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
+          data: { count: 2, max: 1 },
         },
         {
           messageId: MID_DEFAULT,
-          data: { count: 1, max: 0 },
+          data: { count: 2, max: 1 },
         },
       ],
       code: `
         const nestedArray = [
           1,
 
-          2, [
-          1,
-          2,
 
-          3,
+          2, [
+            1,
+            2,
+
+
+            3,
           ],
           3,
         ];
@@ -122,10 +123,12 @@ false,
       output: `
         const nestedArray = [
           1,
+
           2, [
-          1,
-          2,
-          3,
+            1,
+            2,
+
+            3,
           ],
           3,
         ];
@@ -160,6 +163,79 @@ true,
 false,
 ]);
       `,
+    },
+
+    {
+      options: [{ max: 0, inline: ' ' }],
+      errors: [
+        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
+        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
+      ],
+      code: `
+const celestialBody = {
+  orbit: ['sun',
+
+    'moon',
+
+    'stars'],
+  describe: ([
+
+             solar,
+
+             lunar, stellar]) =>
+    ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
+};
+`,
+      output: `
+const celestialBody = {
+  orbit: ['sun', 'moon', 'stars'],
+  describe: ([
+
+             solar,
+
+             lunar, stellar]) =>
+    ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
+};
+`,
+    },
+
+    {
+      name: 'doc2',
+      options: [{ max: 0 }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 }},
+      ],
+      code: `
+const topTierArray = (trinity = [
+  'primal',
+
+  'fission',
+  'nuclear',
+]) => {
+  const [
+    rapture,
+
+    ragnarok,
+    armageddon,
+  ] = trinity;
+  return {rapture, ragnarok, armageddon};
+};
+`,
+      output: `
+const topTierArray = (trinity = [
+  'primal',
+  'fission',
+  'nuclear',
+]) => {
+  const [
+    rapture,
+
+    ragnarok,
+    armageddon,
+  ] = trinity;
+  return {rapture, ragnarok, armageddon};
+};
+`,
     },
 
 

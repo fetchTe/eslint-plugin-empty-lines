@@ -1,15 +1,14 @@
 import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './rule';
-import {
   RuleTester,
 } from 'eslint';
+import {
+  MID_DEFAULT,
+  MID_INLINE_SOFT,
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -51,7 +50,7 @@ ruleTester.run('function', thePlug, {
 
     // white space empty
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: true }],
+      options: [{ max: 1, whiteSpaceIsEmpty: true }],
       code: `
         function test() {
           const a = 1;
@@ -61,7 +60,7 @@ ruleTester.run('function', thePlug, {
       `,
     },
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       code: `
         function test() {
           const a = 1;
@@ -71,7 +70,7 @@ ruleTester.run('function', thePlug, {
       `,
     },
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       code: `
         function test() {
           const a = 1;
@@ -85,7 +84,7 @@ ruleTester.run('function', thePlug, {
       `,
     },
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       code: `
         function test() {
           
@@ -210,6 +209,7 @@ false,
       `,
     },
 
+
     {
       options: [{ max: 0 }],
       errors: [
@@ -349,6 +349,34 @@ const groovyFn = () => {
   ];
   return notOk[1];
 };
+      `,
+    },
+
+
+    {
+      options: [{ max: 0, inline: '\n  // yo, tom, clean up your damn code\n  ' }],
+      errors: [
+        {
+          messageId: MID_INLINE_SOFT,
+          data: { count: 2, max: 0 },
+        },
+      ],
+      code: `
+// you should not do this, but you can
+const sillyPad = (val = '', pad = 0) => {
+  const res = String(val).padEnd(pad, ' ');
+
+
+  return res;
+}
+      `,
+      output: `
+// you should not do this, but you can
+const sillyPad = (val = '', pad = 0) => {
+  const res = String(val).padEnd(pad, ' ');
+  // yo, tom, clean up your damn code
+  return res;
+}
       `,
     },
 

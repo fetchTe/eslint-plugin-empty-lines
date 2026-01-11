@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/max-len */
 /* eslint-disable @stylistic/no-multiple-empty-lines */
 import {
   RuleTester,
@@ -9,9 +10,10 @@ import {
 } from './rule';
 import plugin from './index';
 
+
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parserOptions: {
       ecmaFeatures: {
         jsx: true,
@@ -24,9 +26,9 @@ const ruleTester = new RuleTester({
 const thePlug = plugin.rules['jsx-closing'] as never;
 
 
-/**                                                                       @about
-hard inline tests (max=-1 -> nothing else matters we inline everything)
-***                                                                           */
+// -----------------------------------------------------------------------------
+// hard inline tests (max=-1 -> nothing else matters we inline everything)
+// -----------------------------------------------------------------------------
 ruleTester.run('jsx-closing', thePlug, {
   valid: [],
   invalid: [
@@ -400,9 +402,6 @@ const Other = <div
     },
 
 
-    // -------------------------------------------------------------------------
-    // fragments@id::0:404
-    // -------------------------------------------------------------------------
     {
       options: [{ max: -1, inline: ''}],
       errors: [
@@ -491,11 +490,11 @@ const Other = <div
       `,
     },
 
-    // isWhiteSpaceEmpty should make no diff
+    // whiteSpaceIsEmpty should make no diff
     {
       options: [
         {
-          max: -1, inline: '', isWhiteSpaceEmpty: false,
+          max: -1, inline: '', whiteSpaceIsEmpty: false,
         },
       ],
       errors: [
@@ -529,11 +528,11 @@ const Other = <div
     },
 
 
-    // isWhiteSpaceEmpty should make no diff
+    // whiteSpaceIsEmpty should make no diff
     {
       options: [
         {
-          max: -1, inline: '', isWhiteSpaceEmpty: false,
+          max: -1, inline: '', whiteSpaceIsEmpty: false,
         },
       ],
       errors: [
@@ -563,11 +562,11 @@ const NoHands =
     },
 
 
-    // isWhiteSpaceEmpty should make no diff
+    // whiteSpaceIsEmpty should make no diff
     {
       options: [
         {
-          max: -1, inline: '', isWhiteSpaceEmpty: true,
+          max: -1, inline: '', whiteSpaceIsEmpty: true,
         },
       ],
       errors: [
@@ -637,9 +636,9 @@ const NoHands =
 });
 
 
-/**                                                                       @about
-soft inline tests (kinda pointless to  use inline with max above 0, nonetheless)
-***                                                                           */
+// -----------------------------------------------------------------------------
+// soft inline tests (kinda pointless to  use inline with max above 0, nonetheless)
+// -----------------------------------------------------------------------------
 ruleTester.run('jsx-closing', thePlug, {
   valid: [],
   invalid: [
@@ -1113,11 +1112,11 @@ const Other = <div
       `,
     },
 
-    // isWhiteSpaceEmpty should make a diff
+    // whiteSpaceIsEmpty should make a diff
     {
       options: [
         {
-          max: 0, inline: '', isWhiteSpaceEmpty: false,
+          max: 0, inline: '', whiteSpaceIsEmpty: false,
         },
       ],
       errors: [
@@ -1155,11 +1154,11 @@ const Other = <div
     },
 
 
-    // isWhiteSpaceEmpty should make a diff
+    // whiteSpaceIsEmpty should make a diff
     {
       options: [
         {
-          max: 0, inline: '', isWhiteSpaceEmpty: false,
+          max: 0, inline: '', whiteSpaceIsEmpty: false,
         },
       ],
       errors: [
@@ -1193,11 +1192,11 @@ const NoHands =
     },
 
 
-    // isWhiteSpaceEmpty should make a diff
+    // whiteSpaceIsEmpty should make a diff
     {
       options: [
         {
-          max: 0, inline: '', isWhiteSpaceEmpty: true,
+          max: 0, inline: '', whiteSpaceIsEmpty: true,
         },
       ],
       errors: [
@@ -1275,7 +1274,9 @@ const NoHands =
 });
 
 
-
+// -----------------------------------------------------------------------------
+// non-inline but left-padded
+// -----------------------------------------------------------------------------
 ruleTester.run('jsx-closing', thePlug, {
 
   valid: [
@@ -1499,7 +1500,7 @@ ruleTester.run('jsx-closing', thePlug, {
         },
       ],
       code: `
-      const InlineSpace = () =>
+      const NoInlineSpace = () =>
         (
         <>
 
@@ -1510,7 +1511,7 @@ ruleTester.run('jsx-closing', thePlug, {
         );
       `,
       output: `
-      const InlineSpace = () =>
+      const NoInlineSpace = () =>
         (
         <>
 
@@ -1520,6 +1521,53 @@ ruleTester.run('jsx-closing', thePlug, {
         );
       `,
     },
+
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+const NoSpaceForLife = () => <>
+    <h1>Why Dont You Do What I Want You To Do</h1>
+  </
+
+    >;
+`,
+      output: `
+const NoSpaceForLife = () => <>
+    <h1>Why Dont You Do What I Want You To Do</h1>
+  </
+    >;
+`,
+    },
+    {
+      options: [{ max: 0 }],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+      const NoSpaceForLife = () => <>
+          <h1>Why Dont You Do What I Want You To Do</h1>
+        </
+
+          >;
+`,
+      output: `
+      const NoSpaceForLife = () => <>
+          <h1>Why Dont You Do What I Want You To Do</h1>
+        </
+          >;
+`,
+    },
+
+
   ],
 });
 
@@ -1684,6 +1732,31 @@ ruleTester.run('jsx-closing', thePlug, {
       `,
     },
 
+
+    {
+      options: [{ max: 0}],
+      errors: [
+        {
+          messageId: MID_DEFAULT,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+const NoSpaceForLife = () => <>
+    <h1>Why Dont You Do What I Want You To Do</h1>
+  <
+
+  />;
+`,
+      output: `
+const NoSpaceForLife = () => <>
+    <h1>Why Dont You Do What I Want You To Do</h1>
+  <
+  />;
+`,
+    },
+
+
     {
       options: [{ max: 0 }],
       errors: [
@@ -1713,6 +1786,40 @@ ruleTester.run('jsx-closing', thePlug, {
           >
         </div
         >);
+      };
+      `,
+    },
+
+
+
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: 0 },
+        },
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: 0 },
+        },
+      ],
+      code: `
+      const NoInline = () => {
+        return (<div>
+          <h1>How Many Is Too Many?</h1>
+          <h2>Zero: By the Gut Definition</h2
+          >
+        </div
+        >);
+      };
+      `,
+      output: `
+      const NoInline = () => {
+        return (<div>
+          <h1>How Many Is Too Many?</h1>
+          <h2>Zero: By the Gut Definition</h2>
+        </div>);
       };
       `,
     },
@@ -1757,6 +1864,49 @@ ruleTester.run('jsx-closing', thePlug, {
     },
 
 
+
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: -1 },
+        },
+      ],
+      code: `
+const NoSpaceForLife = () => <>
+    <h1>Why Dont You Do What I Want You To Do</h1>
+  </
+
+    >;
+`,
+      output: `
+const NoSpaceForLife = () => <>
+    <h1>Why Dont You Do What I Want You To Do</h1>
+  </>;
+`,
+    },
+    {
+      options: [{ max: -1, inline: '' }],
+      errors: [
+        {
+          messageId: MID_INLINE_HARD,
+          data: { count: 1, max: -1 },
+        },
+      ],
+      code: `
+      const NoSpaceForLife = () => <>
+          <h1>Why Dont You Do What I Want You To Do</h1>
+        </
+
+          >;
+`,
+      output: `
+      const NoSpaceForLife = () => <>
+          <h1>Why Dont You Do What I Want You To Do</h1>
+        </>;
+`,
+    },
 
   ],
 });

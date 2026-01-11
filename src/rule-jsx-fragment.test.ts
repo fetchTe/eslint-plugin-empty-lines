@@ -10,7 +10,7 @@ import plugin from './index';
 
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parserOptions: {
       ecmaFeatures: {
         jsx: true,

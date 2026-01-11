@@ -1,7 +1,7 @@
 /**                                                                       @about
 @targ: ArrayExpression interface
 @alias: [array]
-@tbit: the proper/fancy name for an array `['wine']`
+@tbit: the fancy name for an array `['vino']`
 @docs:
 #### AST Spec Signature (typescript-eslint)
 
@@ -17,7 +17,7 @@ export interface ArrayExpression extends BaseNode
 
 | Property | Modifiers | Type                           | Description |                                                                          |
 | -------- | --------- | ------------------------------ | ----------- | ------------------------------------------------------------------------ |
-| elements |           | (Expression \| SpreadElement   | null)       | an element will be `null` in the case of a sparse array: `\[1, ,3\]` |
+| elements |           | Expression \| SpreadElement    | `null`        | an element will be `null` in the case of a sparse array: `[1, ,3]` |
 | type     |           | AST_NODE_TYPES.ArrayExpression |             |                                                                          |
 ***                                                                           */
 import {

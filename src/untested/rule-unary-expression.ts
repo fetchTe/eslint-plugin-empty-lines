@@ -13,10 +13,10 @@ export interface UnaryExpression extends UnaryExpressionBase
 
 **Properties:**
 
-| Property | Modifiers | Type                           | Description |     |          |          |        |  |
-| -------- | --------- | ------------------------------ | ----------- | --- | -------- | -------- | ------ |  |
-| operator |           | '!' \| '+'                     | '\~'        | '-' | 'delete' | 'typeof' | 'void' |  |
-| type     |           | AST_NODE_TYPES.UnaryExpression |             |     |          |          |        |  |
+| Property | Modifiers | Type                           | Description |     |          |          |        |
+| -------- | --------- | ------------------------------ | ----------- | --- | -------- | -------- | ------ |
+| operator |           | `!` \| `+`                     | `\~`        | `-` | `delete` | `typeof` | `void` |
+| type     |           | AST_NODE_TYPES.UnaryExpression |             |     |          |          |        |
 ***                                                                           */
 import {
   checkRule,

@@ -13,15 +13,15 @@ export interface TSParameterProperty extends BaseNode
 
 **Properties:**
 
-| Property      | Modifiers | Type                               | Description |  |
-| ------------- | --------- | ---------------------------------- | ----------- |  |
-| accessibility |           | Accessibility \| undefined         |             |  |
-| decorators    |           | Decorator                          |             |  |
-| override      |           | boolean                            |             |  |
-| parameter     |           | AssignmentPattern \| BindingName   | RestElement |  |
-| readonly      |           | boolean                            |             |  |
-| static        |           | boolean                            |             |  |
-| type          |           | AST_NODE_TYPES.TSParameterProperty |             |  |
+| Property      | Modifiers | Type                               | Description |
+| ------------- | --------- | ---------------------------------- | ----------- |
+| accessibility |           | Accessibility \| `undefined`         |             |
+| decorators    |           | Decorator                          |             |
+| override      |           | boolean                            |             |
+| parameter     |           | AssignmentPattern \| BindingName   | RestElement |
+| readonly      |           | boolean                            |             |
+| static        |           | boolean                            |             |
+| type          |           | AST_NODE_TYPES.TSParameterProperty |             |
 ***                                                                           */
 import {
   checkRule,

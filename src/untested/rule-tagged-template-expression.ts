@@ -18,7 +18,7 @@ export interface TaggedTemplateExpression extends BaseNode
 | quasi         |           | TemplateLiteral                           |             |
 | tag           |           | Expression                                |             |
 | type          |           | AST_NODE_TYPES.TaggedTemplateExpression   |             |
-| typeArguments |           | TSTypeParameterInstantiation \| undefined |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

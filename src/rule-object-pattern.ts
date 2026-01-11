@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: ObjectPattern interface
-@tbit: aka an object assignment `const {a,z} = obj`
+@tbit: otherwise known as an object assignment `const {a,z} = obj`
 @alias: [object-assignment]
 @docs:
 #### AST Spec Signature (typescript-eslint)
@@ -21,7 +21,7 @@ export interface ObjectPattern extends BaseNode
 | optional       |           | boolean                       |             |
 | properties     |           | (Property \| RestElement)     |             |
 | type           |           | AST_NODE_TYPES.ObjectPattern  |             |
-| typeAnnotation |           | TSTypeAnnotation \| undefined |             |
+| typeAnnotation |           | TSTypeAnnotation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

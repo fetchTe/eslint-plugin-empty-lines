@@ -18,7 +18,7 @@ export interface TSTypePredicate extends BaseNode
 | asserts        |           | boolean                        |             |
 | parameterName  |           | Identifier \| TSThisType       |             |
 | type           |           | AST_NODE_TYPES.TSTypePredicate |             |
-| typeAnnotation |           | TSTypeAnnotation \| null       |             |
+| typeAnnotation |           | TSTypeAnnotation \| `null`       |             |
 ***                                                                           */
 import {
   checkRule,

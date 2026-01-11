@@ -16,9 +16,9 @@ export interface TSImportType extends BaseNode
 | Property      | Modifiers | Type                                 | Description |
 | ------------- | --------- | ------------------------------------ | ----------- |
 | argument      |           | TypeNode                             |             |
-| qualifier     |           | EntityName \| null                   |             |
+| qualifier     |           | EntityName \| `null`                   |             |
 | type          |           | AST_NODE_TYPES.TSImportType          |             |
-| typeArguments |           | TSTypeParameterInstantiation \| null |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `null` |             |
 ***                                                                           */
 import {
   checkRule,

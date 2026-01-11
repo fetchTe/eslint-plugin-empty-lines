@@ -15,7 +15,7 @@ export interface YieldExpression extends BaseNode
 
 | Property | Modifiers | Type                           | Description |
 | -------- | --------- | ------------------------------ | ----------- |
-| argument |           | Expression \| undefined        |             |
+| argument |           | Expression \| `undefined`        |             |
 | delegate |           | boolean                        |             |
 | type     |           | AST_NODE_TYPES.YieldExpression |             |
 ***                                                                           */

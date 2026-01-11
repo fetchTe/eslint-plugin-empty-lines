@@ -1,16 +1,15 @@
 import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './rule';
-import {
   RuleTester,
 } from 'eslint';
+import {
+  MID_DEFAULT,
+  MID_INLINE_SOFT,
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parserOptions: {
       ecmaFeatures: {
         jsx: true,
@@ -35,7 +34,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       `,
     },
     {
-      options: [{ max: 0, isWhiteSpaceEmpty: false }],
+      options: [{ max: 0, whiteSpaceIsEmpty: false }],
       code: `
       const spreadProps = { type: 'button', disabled: true };
       const Button = () => (
@@ -48,7 +47,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       `,
     },
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: true }],
+      options: [{ max: 1, whiteSpaceIsEmpty: true }],
       code: `
       const spreadProps = { type: 'button', disabled: true };
       const Button = () => (
@@ -61,7 +60,7 @@ ruleTester.run('jsx-spread-attribute', thePlug, {
       `,
     },
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       code: `
       const spreadProps = { type: 'button', disabled: true };
       const Button = () => (

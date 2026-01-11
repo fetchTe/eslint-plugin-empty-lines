@@ -1,6 +1,6 @@
 /**                                                                       @about
-@tbit: convenience/rule - targets `JSXClosingElement` and `JSXClosingFragment`
-@note: convenience/rule - targets `JSXClosingElement` and `JSXClosingFragment`
+@tbit: convenience/rule - targets `jsx-closing-element` and `jsx-closing-fragment`
+@note: convenience/rule - targets `jsx-closing-element` and `jsx-closing-fragment`
 @targ: JSXClosingElement, JSXClosingFragment
 @docs: [JSXClosingElement, JSXClosingFragment]
 ***                                                                           */
@@ -10,7 +10,7 @@ import {
 } from './rule';
 
 const ruleJSXClosingFragment = createNewRule({
-  id: 'jsx-closing-fragment',
+  id: 'jsx-closing',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
   return {

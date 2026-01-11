@@ -13,11 +13,11 @@ export interface TSTypeOperator extends BaseNode
 
 **Properties:**
 
-| Property       | Modifiers | Type                          | Description |  |
-| -------------- | --------- | ----------------------------- | ----------- |  |
-| operator       |           | 'keyof' \| 'readonly'         | 'unique'    |  |
-| type           |           | AST_NODE_TYPES.TSTypeOperator |             |  |
-| typeAnnotation |           | TypeNode \| undefined         |             |  |
+| Property       | Modifiers | Type                          | Description |
+| -------------- | --------- | ----------------------------- | ----------- |
+| operator       |           | `keyof` \| `readonly`         | `unique`    |
+| type           |           | AST_NODE_TYPES.TSTypeOperator |             |
+| typeAnnotation |           | TypeNode \| `undefined`         |             |
 ***                                                                           */
 import {
   checkRule,

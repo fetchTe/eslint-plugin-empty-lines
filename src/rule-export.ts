@@ -25,7 +25,7 @@ import {
 } from './rule';
 
 const ruleExportNamedDeclaration = createNewRule({
-  id: 'export-named-declaration',
+  id: 'export',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
   return {

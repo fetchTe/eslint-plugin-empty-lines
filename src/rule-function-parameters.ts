@@ -15,7 +15,7 @@ import {
   createNewRule,
 } from './rule';
 
-const ruleJSX = createNewRule({
+const ruleFunctionParameters = createNewRule({
   id: 'function-parameters',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
@@ -63,4 +63,4 @@ const ruleJSX = createNewRule({
 
 });
 
-export default ruleJSX;
+export default ruleFunctionParameters;

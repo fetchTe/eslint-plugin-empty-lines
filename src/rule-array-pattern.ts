@@ -1,6 +1,6 @@
 /**                                                                       @about
 @targ: ArrayPattern interface
-@tbit: aka an array assignment `const [a, b, c] = array;`
+@tbit: otherwise known as an array assignment `const [a, b, c] = array;`
 @alias: [array-assignment]
 @docs:
 #### AST Spec Signature (typescript-eslint)
@@ -18,10 +18,10 @@ export interface ArrayPattern extends BaseNode
 | Property       | Modifiers | Type                           | Description |
 | -------------- | --------- | ------------------------------ | ----------- |
 | decorators     |           | Decorator                      |             |
-| elements       |           | (DestructuringPattern \| null) |             |
+| elements       |           | (DestructuringPattern \| `null`) |             |
 | optional       |           | boolean                        |             |
 | type           |           | AST_NODE_TYPES.ArrayPattern    |             |
-| typeAnnotation |           | TSTypeAnnotation \| undefined  |             |
+| typeAnnotation |           | TSTypeAnnotation \| `undefined`  |             |
 ***                                                                           */
 import {
   checkRule,

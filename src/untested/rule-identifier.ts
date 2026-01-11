@@ -19,7 +19,7 @@ export interface Identifier extends BaseNode
 | name           |           | string                        |             |
 | optional       |           | boolean                       |             |
 | type           |           | AST_NODE_TYPES.Identifier     |             |
-| typeAnnotation |           | TSTypeAnnotation \| undefined |             |
+| typeAnnotation |           | TSTypeAnnotation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

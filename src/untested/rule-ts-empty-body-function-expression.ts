@@ -15,8 +15,8 @@ export interface TSEmptyBodyFunctionExpression extends FunctionBase
 
 | Property | Modifiers | Type                                         | Description |
 | -------- | --------- | -------------------------------------------- | ----------- |
-| body     |           | null                                         |             |
-| id       |           | null                                         |             |
+| body     |           | `null`                                         |             |
+| id       |           | `null`                                         |             |
 | type     |           | AST_NODE_TYPES.TSEmptyBodyFunctionExpression |             |
 ***                                                                           */
 import {

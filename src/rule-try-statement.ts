@@ -17,8 +17,8 @@ export interface TryStatement extends BaseNode
 | Property  | Modifiers | Type                        | Description |
 | --------- | --------- | --------------------------- | ----------- |
 | block     |           | BlockStatement              |             |
-| finalizer |           | BlockStatement \| null      |             |
-| handler   |           | CatchClause \| null         |             |
+| finalizer |           | BlockStatement \| `null`      |             |
+| handler   |           | CatchClause \| `null`         |             |
 | type      |           | AST_NODE_TYPES.TryStatement |             |
 ***                                                                           */
 import {

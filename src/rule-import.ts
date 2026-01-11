@@ -10,7 +10,7 @@ import {
 } from './rule';
 
 const ruleImportDeclaration = createNewRule({
-  id: 'import-declaration',
+  id: 'import',
 }, (context, [opts]) => {
   const processedRanges: number[] = [];
   return {

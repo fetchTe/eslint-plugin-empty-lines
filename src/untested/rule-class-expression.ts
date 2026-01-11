@@ -15,8 +15,8 @@ export interface ClassExpression extends ClassBase
 
 | Property | Modifiers | Type                           | Description |
 | -------- | --------- | ------------------------------ | ----------- |
-| abstract |           | false                          |             |
-| declare  |           | false                          |             |
+| abstract |           | `false`                          |             |
+| declare  |           | `false`                          |             |
 | type     |           | AST_NODE_TYPES.ClassExpression |             |
 ***                                                                           */
 import {

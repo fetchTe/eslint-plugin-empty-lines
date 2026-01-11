@@ -1,7 +1,7 @@
 /**                                                                       @about
 @file: _utils_.ts
 ***                                                                           */
-/* eslint-disable import/no-unused-modules */
+// eslint-disable-next-line @stylistic/object-curly-newline
 import {getEmbedMeta} from './_macro_' with { type: 'macro'};
 export const META = getEmbedMeta();
 

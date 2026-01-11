@@ -16,7 +16,7 @@ export interface ReturnStatement extends BaseNode
 
 | Property | Modifiers | Type                           | Description |
 | -------- | --------- | ------------------------------ | ----------- |
-| argument |           | Expression \| null             |             |
+| argument |           | Expression \| `null`             |             |
 | type     |           | AST_NODE_TYPES.ReturnStatement |             |
 ***                                                                           */
 import {

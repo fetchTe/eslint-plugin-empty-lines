@@ -3,13 +3,11 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -184,6 +182,117 @@ ruleTester.run('for-in-statement', thePlug, {
         }
       `,
     },
+
+
+    {
+      name: 'doc1',
+      options: [{ max: 0}],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      ],
+      code: `
+const forLoopMyForLoop = () => {
+  for (const i in [ ['a'], ['b'], ['c'] ]) {
+
+    // 6flags 4ev3r
+    for (const j in rollerCoaster[i]) {
+
+      console.log(rollerCoaster[i][j]);
+    }
+
+  }
+};
+`,
+      output: `
+const forLoopMyForLoop = () => {
+  for (const i in [ ['a'], ['b'], ['c'] ]) {
+    // 6flags 4ev3r
+    for (const j in rollerCoaster[i]) {
+      console.log(rollerCoaster[i][j]);
+    }
+  }
+};
+`,
+    },
+
+    {
+      name: 'doc2',
+      options: [{ max: 0, whiteSpaceIsEmpty: true }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 } },
+      ],
+      code: `
+const forLoopMyLoop = () => {
+  for (const i in [ ['a'], ['b'], ['c'] ]) {
+
+    for (const loopDeLoop of rollerCoaster[i]) {
+      // inside the for-of scope
+      const loopDeLoop = rollerCoaster[i];
+
+      console.log(loopDeLoop);
+    }
+
+  }
+};
+`,
+      output: `
+const forLoopMyLoop = () => {
+  for (const i in [ ['a'], ['b'], ['c'] ]) {
+    for (const loopDeLoop of rollerCoaster[i]) {
+      // inside the for-of scope
+      const loopDeLoop = rollerCoaster[i];
+      console.log(loopDeLoop);
+    }
+  }
+};
+`,
+    },
+
+    {
+      name: 'doc3',
+      options: [{ max: 1 }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+      ],
+      code: `
+const forLoopMyLoopReverse = () => {
+  const rollerCoaster = [ ['a'], ['b'], ['c'] ];
+  for (const item of rollerCoaster) {
+    // not inside the for-in scope
+
+
+
+
+    for (const i in item) {
+
+
+      console.log(item[i]);
+    }
+  }
+};
+`,
+      output: `
+const forLoopMyLoopReverse = () => {
+  const rollerCoaster = [ ['a'], ['b'], ['c'] ];
+  for (const item of rollerCoaster) {
+    // not inside the for-in scope
+
+
+
+
+    for (const i in item) {
+
+      console.log(item[i]);
+    }
+  }
+};
+`,
+    },
+
 
   ],
 

@@ -1,16 +1,16 @@
 import {
+  RuleTester,
+} from 'eslint';
+import {
   MID_DEFAULT,
   MID_INLINE_HARD,
   MID_INLINE_SOFT,
 } from './rule';
-import {
-  RuleTester,
-} from 'eslint';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parserOptions: {
       ecmaFeatures: {
         jsx: true,
@@ -363,9 +363,9 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
     },
 
 
-/**                                                                  @non-inline
-@desc: non-inline
-***                                                                           */
+    // -------------------------------------------------------------------------
+    // non-inline
+    // -------------------------------------------------------------------------
     {
       options: [{ max: 0 }],
       errors: [
@@ -554,7 +554,7 @@ ruleTester.run('jsx-opening-fragment', thePlug, {
         </div>;
       `,
     },
-  
+
   ],
 
 

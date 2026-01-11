@@ -17,7 +17,7 @@ export interface TSTypeQuery extends BaseNode
 | ------------- | --------- | ----------------------------------------- | ----------- |
 | exprName      |           | EntityName \| TSImportType                |             |
 | type          |           | AST_NODE_TYPES.TSTypeQuery                |             |
-| typeArguments |           | TSTypeParameterInstantiation \| undefined |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

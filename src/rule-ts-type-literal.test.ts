@@ -1,17 +1,16 @@
-import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './rule';
 import tsParser from '@typescript-eslint/parser';
 import {
   RuleTester,
 } from 'eslint';
+import {
+  MID_DEFAULT,
+  MID_INLINE_SOFT,
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
   languageOptions: {
-    ecmaVersion: 2024,
+    ecmaVersion: 2018,
     parser: tsParser,
     parserOptions: {
       ecmaFeatures: {

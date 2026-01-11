@@ -1,5 +1,6 @@
 /**                                                                       @about
-@tbit: targets whole file (two _entire_ milliseconds faster than default rule)
+@tbit: targets whole file (two <i><ins>entire</ins></i> milliseconds faster
+       than ESLint's `no-multiple-empty-lines` rule)
 @note: this rule targets the entire program, well rather, the entire file.
 @targ: Program interface
 @docs:
@@ -18,9 +19,9 @@ export interface Program extends NodeOrTokenData
 | Property   | Modifiers | Type                   | Description |
 | ---------- | --------- | ---------------------- | ----------- |
 | body       |           | ProgramStatement       |             |
-| comments   |           | Comment \| undefined   |             |
-| sourceType |           | 'module' \| 'script'   |             |
-| tokens     |           | Token \| undefined     |             |
+| comments   |           | Comment \| `undefined`   |             |
+| sourceType |           | `module` \| `script`   |             |
+| tokens     |           | Token \| `undefined`     |             |
 | type       |           | AST_NODE_TYPES.Program |             |
 ***                                                                           */
 import {

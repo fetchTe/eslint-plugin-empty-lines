@@ -16,7 +16,7 @@ export interface JSXElement extends BaseNode
 | Property       | Modifiers | Type                      | Description |
 | -------------- | --------- | ------------------------- | ----------- |
 | children       |           | JSXChild                  |             |
-| closingElement |           | JSXClosingElement \| null |             |
+| closingElement |           | JSXClosingElement \| `null` |             |
 | openingElement |           | JSXOpeningElement         |             |
 | type           |           | AST_NODE_TYPES.JSXElement |             |
 ***                                                                           */

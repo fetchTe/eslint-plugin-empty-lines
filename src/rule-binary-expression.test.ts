@@ -1,21 +1,140 @@
 import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './rule';
-import {
   RuleTester,
 } from 'eslint';
+import {
+  MID_DEFAULT,
+  MID_INLINE_SOFT,
+  MID_INLINE_HARD,
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2021 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
 const thePlug = plugin.rules['binary-expression'] as never;
 
-// inline make sense here
+// -----------------------------------------------------------------------------
+// doc rules
+// -----------------------------------------------------------------------------
+ruleTester.run('binary-expression', thePlug, {
+  valid: [],
+
+  invalid: [
+
+    // handles multiple binary expressions with extra newlines in between.
+    {
+      name: 'doc1',
+
+      options: [{max: 0}],
+      errors: [
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+      ],
+
+      code: `
+const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
+  (xor ^ 0b1010)
+
+      >>> shift
+
+      || butMaybe;`,
+      output: `
+const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
+  (xor ^ 0b1010)
+      >>> shift
+
+      || butMaybe;`,
+    },
+
+    {
+      name: 'doc2',
+      options: [{ max: 1}],
+      errors: [
+        { messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+        { messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
+      ],
+      code: `
+      const radicalBinary = (isVariable = 1) => isVariable
+
+
+        > 3 ? 1
+
+
+        + isVariable : isVariable;
+`,
+      output: `
+      const radicalBinary = (isVariable = 1) => isVariable
+
+        > 3 ? 1
+
+        + isVariable : isVariable;
+`,
+    },
+
+    {
+      name: 'doc3',
+      options: [{max:0, inline: ' '}],
+      errors: [
+        {messageId: MID_INLINE_SOFT, data: {count: 1, max: 0}},
+        {messageId: MID_INLINE_SOFT, data: {count: 1, max: 0}},
+      ],
+
+      code: `
+const tooTrue = (t = 0) => {
+
+  return !!(((t + 1) << 2)
+
+      ^ ((t - 1) >> 2)
+
+      ^ ((t * 2) | 4)
+      ^ ((t / 2) & 4));
+};
+`,
+      output: `
+const tooTrue = (t = 0) => {
+
+  return !!(((t + 1) << 2) ^ ((t - 1) >> 2) ^ ((t * 2) | 4)
+      ^ ((t / 2) & 4));
+};
+`,
+    },
+
+
+    {
+      name: 'doc4',
+      options: [{ max: -1, inline: ''}],
+      errors: [
+        {messageId: MID_INLINE_HARD, data: {count: 10, max: 0}},
+      ],
+      code: `
+const negativeNotNancy = (n = 0) => {
+    return ~(
+        ((n | 0x1F)
+
+         << 2)
+
+        ^ ((n & 0xFF) >> 1)
+        ^ ((n ^ 0xF)
+           | 0x1F)
+        ^ (n
+
+           >>> 2)
+    ) + 1;
+};
+`,
+      output: `
+const negativeNotNancy = (n = 0) => {
+    return ~(((n|0x1F)<<2)^((n&0xFF)>>1)^((n^0xF)|0x1F)^(n>>>2))+1;
+};
+`,
+    },
+
+
+  ],
+
+});
+
 ruleTester.run('binary-expression', thePlug, {
   valid: [
 
@@ -72,7 +191,6 @@ ruleTester.run('binary-expression', thePlug, {
     },
 
 
-
   ],
 
 
@@ -110,6 +228,55 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
       `,
     },
 
+
+    {
+      options: [{max: 0}],
+      errors: [
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
+
+      ],
+
+      code: `
+const theFourthWallIsZero = (i4 = 4) =>
+  i4 - ((((i4 + true)
+
+    * Math.PI ^ (i4 - false) * Math.E)
+
+          & ((i4
+
+              << 2)
+
+          ^ (i4 >> 2))
+          & ((i4
+
+              | i4) ^ (i4
+
+              & i4)))
+
+  % 5 || i4);
+
+`,
+      output: `
+const theFourthWallIsZero = (i4 = 4) =>
+  i4 - ((((i4 + true)
+    * Math.PI ^ (i4 - false) * Math.E)
+          & ((i4
+              << 2)
+          ^ (i4 >> 2))
+          & ((i4
+              | i4) ^ (i4
+              & i4)))
+  % 5 || i4);
+
+`,
+    },
+
     {
       options: [{ max: 0, inline: true}],
       errors: [
@@ -135,32 +302,6 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
       `,
     },
 
-    {
-      options: [{ max: 1, inline: true}],
-      errors: [
-        {
-          messageId: MID_INLINE_SOFT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
-        function radBinary() {
-          const jamminVar = 1
-
-
-
-          + 2;
-          return jamminVar;
-        }
-      `,
-      output: `
-        function radBinary() {
-          const jamminVar = 1
-          + 2;
-          return jamminVar;
-        }
-      `,
-    },
 
     // handles multiple binary expressions with extra newlines in between.
     {
@@ -171,8 +312,7 @@ const dontEatAllMyLoc = (thanosSnap = 0, andRatatat = 1) => {
       ],
 
       code: `
-function funkyMath() {
-  const stellarVar = 1 + 2
+const funky = (math = 1) =>  math + 2
 
 
   + 3
@@ -180,15 +320,12 @@ function funkyMath() {
 
 
   / 4;
-}      
-      `,
+`,
       output: `
-function funkyMath() {
-  const stellarVar = 1 + 2 + 3 / 4;
-}      
-      `,
+const funky = (math = 1) =>  math + 2 + 3 / 4;
+`,
     },
-  
+
 
     // Empty lines around binary expressions inside a function, exceeding the maximum
     {
@@ -216,35 +353,6 @@ function funkyMath() {
         }
       `,
     },
-
-    {
-      options: [{ max: 1 }],
-      errors: [
-        {
-          messageId: MID_DEFAULT,
-          data: { count: 3, max: 1 },
-        },
-      ],
-      code: `
-        function radBinary() {
-          const jamminVar = 1
-
-
-
-          + 2;
-          return jamminVar;
-        }
-      `,
-      output: `
-        function radBinary() {
-          const jamminVar = 1
-
-          + 2;
-          return jamminVar;
-        }
-      `,
-    },
-
 
 
     // handles multiple binary expressions with extra newlines in between.
@@ -275,6 +383,8 @@ function funkyMath() {
 }      
       `,
     },
+
+
   ],
 
 });

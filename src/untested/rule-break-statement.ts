@@ -15,7 +15,7 @@ export interface BreakStatement extends BaseNode
 
 | Property | Modifiers | Type                          | Description |
 | -------- | --------- | ----------------------------- | ----------- |
-| label    |           | Identifier \| null            |             |
+| label    |           | Identifier \| `null`            |             |
 | type     |           | AST_NODE_TYPES.BreakStatement |             |
 ***                                                                           */
 import {

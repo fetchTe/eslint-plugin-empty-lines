@@ -14,12 +14,12 @@ export interface LogicalExpression extends BaseNode
 
 **Properties:**
 
-| Property | Modifiers | Type                             | Description |  |
-| -------- | --------- | -------------------------------- | ----------- |  |
-| left     |           | Expression                       |             |  |
-| operator |           | '&&' \| '??'                     | '||'        |  |
-| right    |           | Expression                       |             |  |
-| type     |           | AST_NODE_TYPES.LogicalExpression |             |  |
+| Property | Modifiers | Type                             | Description |
+| -------- | --------- | -------------------------------- | ----------- |
+| left     |           | Expression                       |             |
+| operator |           | `&&` \| `??` \| `\|\|`           |             |
+| right    |           | Expression                       |             |
+| type     |           | AST_NODE_TYPES.LogicalExpression |             |
 ***                                                                           */
 import {
   checkRule,

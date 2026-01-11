@@ -16,7 +16,7 @@ export interface ExportDefaultDeclaration extends BaseNode
 | Property    | Modifiers | Type                                    | Description                                                   |
 | ----------- | --------- | --------------------------------------- | ------------------------------------------------------------- |
 | declaration |           | DefaultExportDeclarations               | The declaration being exported.                               |
-| exportKind  |           | 'value'                                 | The kind of the export. Always `value` for default exports. |
+| exportKind  |           | 'value'                                 | The kind of the export. Always 'value' for default exports. |
 | type        |           | AST_NODE_TYPES.ExportDefaultDeclaration |                                                               |
 ***                                                                           */
 import {

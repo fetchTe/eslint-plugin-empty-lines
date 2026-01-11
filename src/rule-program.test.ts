@@ -1,15 +1,13 @@
 import {
-  MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
-} from './rule';
-import {
   RuleTester,
 } from 'eslint';
+import {
+  MID_DEFAULT,
+} from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -115,7 +113,7 @@ inMyHeadAWaltzPlays()
     },
 
     {
-      options: [{ max: 0, isWhiteSpaceEmpty: false }],
+      options: [{ max: 0, whiteSpaceIsEmpty: false }],
       code: `
       // A program that does nothing but includes elements for each rule type
       // ruleClass: a simple class definition
@@ -182,7 +180,7 @@ inMyHeadAWaltzPlays()
 
     // whitespace empty lines
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: false }],
+      options: [{ max: 1, whiteSpaceIsEmpty: false }],
       code: `
 
 
@@ -279,7 +277,7 @@ inMyHeadAWaltzPlays()
   invalid: [
 
     {
-      options: [{ max: 0, isWhiteSpaceEmpty: true}],
+      options: [{ max: 0, whiteSpaceIsEmpty: true}],
       errors: Array(15).fill({
         messageId: MID_DEFAULT,
         data: { count: 1, max: 0 },

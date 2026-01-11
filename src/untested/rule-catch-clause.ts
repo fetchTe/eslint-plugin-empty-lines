@@ -16,7 +16,7 @@ export interface CatchClause extends BaseNode
 | Property | Modifiers | Type                       | Description |
 | -------- | --------- | -------------------------- | ----------- |
 | body     |           | BlockStatement             |             |
-| param    |           | BindingName \| null        |             |
+| param    |           | BindingName \| `null`        |             |
 | type     |           | AST_NODE_TYPES.CatchClause |             |
 ***                                                                           */
 import {

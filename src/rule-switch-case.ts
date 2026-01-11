@@ -16,7 +16,7 @@ export interface SwitchCase extends BaseNode
 | Property   | Modifiers | Type                      | Description |
 | ---------- | --------- | ------------------------- | ----------- |
 | consequent |           | Statement                 |             |
-| test       |           | Expression \| null        |             |
+| test       |           | Expression \| `null`        |             |
 | type       |           | AST_NODE_TYPES.SwitchCase |             |
 ***                                                                           */
 import {

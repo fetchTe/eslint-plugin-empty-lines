@@ -15,7 +15,7 @@ export interface UpdateExpression extends UnaryExpressionBase
 
 | Property | Modifiers | Type                            | Description |
 | -------- | --------- | ------------------------------- | ----------- |
-| operator |           | '++' \| '--'                    |             |
+| operator |           | `++` \| `--`                    |             |
 | type     |           | AST_NODE_TYPES.UpdateExpression |             |
 ***                                                                           */
 import {

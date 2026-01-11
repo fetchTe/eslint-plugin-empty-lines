@@ -19,8 +19,8 @@ export interface RestElement extends BaseNode
 | decorators     |           | Decorator                      |             |
 | optional       |           | boolean                        |             |
 | type           |           | AST_NODE_TYPES.RestElement     |             |
-| typeAnnotation |           | TSTypeAnnotation \| undefined  |             |
-| value          |           | AssignmentPattern \| undefined |             |
+| typeAnnotation |           | TSTypeAnnotation \| `undefined`  |             |
+| value          |           | AssignmentPattern \| `undefined` |             |
 ***                                                                           */
 import {
   checkRule,

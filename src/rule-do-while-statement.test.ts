@@ -3,13 +3,11 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
-  MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -31,7 +29,7 @@ do {
     },
     // whitespace empty lines
     {
-      options: [{ max: 0, isWhiteSpaceEmpty: false }],
+      options: [{ max: 0, whiteSpaceIsEmpty: false }],
       code: `
         function spaceLoop() {
           let i = 0;
@@ -84,7 +82,7 @@ do {
 
     // whitespace non-empty lines
     {
-      options: [{ max: 1, isWhiteSpaceEmpty: true }],
+      options: [{ max: 1, whiteSpaceIsEmpty: true }],
       errors: [
         {
           messageId: MID_DEFAULT,
@@ -136,7 +134,7 @@ const clap = () => {
       console.log("Inner loop -> do you feel", x);
 
       
-      // isWhiteSpaceEmpty: false -> (default) -> so this is valid
+      // whiteSpaceIsEmpty: false -> (default) -> so this is valid
       
       
       x--;
@@ -161,7 +159,7 @@ const clap = () => {
       console.log("Inner loop -> do you feel", x);
 
       
-      // isWhiteSpaceEmpty: false -> (default) -> so this is valid
+      // whiteSpaceIsEmpty: false -> (default) -> so this is valid
       
       
       x--;

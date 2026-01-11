@@ -13,16 +13,16 @@ export interface TSMappedType extends BaseNode
 
 **Properties:**
 
-| Property       | Modifiers | Type                        | Description |           |  |
-| -------------- | --------- | --------------------------- | ----------- | --------- |  |
-| constraint     |           | TypeNode                    |             |           |  |
-| key            |           | Identifier                  |             |           |  |
-| nameType       |           | TypeNode \| null            |             |           |  |
-| optional       |           | boolean \| '+'              | '-'         | undefined |  |
-| readonly       |           | boolean \| '+'              | '-'         | undefined |  |
-| type           |           | AST_NODE_TYPES.TSMappedType |             |           |  |
-| typeAnnotation |           | TypeNode \| undefined       |             |           |  |
-| typeParameter  |           | TSTypeParameter             |             |           |  |
+| Property       | Modifiers | Type                        | Description |           |
+| -------------- | --------- | --------------------------- | ----------- | --------- |
+| constraint     |           | TypeNode                    |             |           |
+| key            |           | Identifier                  |             |           |
+| nameType       |           | TypeNode \| `null`            |             |           |
+| optional       |           | boolean \| `+`              | `-`         | `undefined` |
+| readonly       |           | boolean \| `+`              | `-`         | `undefined` |
+| type           |           | AST_NODE_TYPES.TSMappedType |             |           |
+| typeAnnotation |           | TypeNode \| `undefined`       |             |           |
+| typeParameter  |           | TSTypeParameter             |             |           |
 ***                                                                           */
 import {
   checkRule,

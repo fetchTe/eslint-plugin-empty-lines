@@ -16,8 +16,8 @@ export interface ImportExpression extends BaseNode
 
 | Property   | Modifiers | Type                            | Description                                      |
 | ---------- | --------- | ------------------------------- | ------------------------------------------------ |
-| attributes |           | Expression \| null              | The attributes declared for the dynamic import.  |
-| options    |           | Expression \| null              | The options bag declared for the dynamic import. |
+| attributes |           | Expression \| `null`              | The attributes declared for the dynamic import.  |
+| options    |           | Expression \| `null`              | The options bag declared for the dynamic import. |
 | source     |           | Expression                      |                                                  |
 | type       |           | AST_NODE_TYPES.ImportExpression |                                                  |
 ***                                                                           */

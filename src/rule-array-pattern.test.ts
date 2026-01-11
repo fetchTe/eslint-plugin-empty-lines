@@ -3,13 +3,12 @@ import {
 } from 'eslint';
 import {
   MID_DEFAULT,
-  MID_INLINE_HARD,
   MID_INLINE_SOFT,
 } from './rule';
 import plugin from './index';
 
 const ruleTester = new RuleTester({
-  languageOptions: { ecmaVersion: 2015 },
+  languageOptions: { ecmaVersion: 2018 },
 });
 
 // stops silly ts from complainin'
@@ -21,7 +20,7 @@ ruleTester.run('array-pattern', thePlug, {
     {
       options: [{ max: 0 }],
       code: `
-        const fn = ([
+        const arrayMe = ([
           a,
           b,
           c,
@@ -33,7 +32,7 @@ ruleTester.run('array-pattern', thePlug, {
     {
       options: [{ max: 2 }],
       code: `
-        const fn = ([
+        const arrayMe = ([
           a,
 
 
@@ -63,7 +62,7 @@ ruleTester.run('array-pattern', thePlug, {
         },
       ],
       code: `
-        const fn = ([
+        const anArrayPattern = ([
           a,
 
 
@@ -77,7 +76,7 @@ ruleTester.run('array-pattern', thePlug, {
         };
       `,
       output: `
-        const fn = ([
+        const anArrayPattern = ([
           a,
           b,
           c,
@@ -88,15 +87,15 @@ ruleTester.run('array-pattern', thePlug, {
     },
 
     {
-      options: [{ max: 0 }],
+      options: [{ max: 1 }],
       errors: [
         {
           messageId: MID_DEFAULT,
-          data: { count: 2, max: 0 },
+          data: { count: 2, max: 1 },
         },
         {
           messageId: MID_DEFAULT,
-          data: { count: 3, max: 0 },
+          data: { count: 3, max: 1 },
         },
       ],
       code: `
@@ -114,12 +113,48 @@ ruleTester.run('array-pattern', thePlug, {
       output: `
         const [
           a,
+
           b,
+
           c,
         ] = [1, 2, 3];
       `,
     },
 
+
+    {
+      options: [{ max: 0, inline: ' ' }],
+      errors: [
+        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
+        {messageId: MID_INLINE_SOFT, data: { count: 1, max: 0 }},
+      ],
+      code: `
+const celestialBody = {
+  orbit: ['sun',
+
+    'moon',
+
+    'stars'],
+  describe: ([
+
+             solar,
+
+             lunar, stellar]) =>
+    ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
+};
+`,
+      output: `
+const celestialBody = {
+  orbit: ['sun',
+
+    'moon',
+
+    'stars'],
+  describe: ([ solar, lunar, stellar]) =>
+    ['Orbiting around', solar, lunar, 'and', stellar].join(' ')
+};
+`,
+    },
 
     {
       options: [{ max: 1 }],
@@ -131,23 +166,62 @@ ruleTester.run('array-pattern', thePlug, {
       ],
       code: `
       (function () {
-        var obj;
-        for ([obj.a,
+        var bar;
+        for ([bar.a,
 
 
-          obj.b, obj.c = d] in array);
+          bar.b, bar.c = d] in array);
       }());
       `,
       output: `
       (function () {
-        var obj;
-        for ([obj.a,
+        var bar;
+        for ([bar.a,
 
-          obj.b, obj.c = d] in array);
+          bar.b, bar.c = d] in array);
       }());
       `,
     },
 
+
+    {
+      name: 'doc2',
+      options: [{ max: 0 }],
+      errors: [
+        {messageId: MID_DEFAULT, data: { count: 1, max: 0 }},
+      ],
+      code: `
+const topTierArray = (trinity = [
+  'primal',
+
+  'fission',
+  'nuclear',
+]) => {
+  const [
+    rapture,
+
+    ragnarok,
+    armageddon,
+  ] = trinity;
+  return {rapture, ragnarok, armageddon};
+};
+`,
+      output: `
+const topTierArray = (trinity = [
+  'primal',
+
+  'fission',
+  'nuclear',
+]) => {
+  const [
+    rapture,
+    ragnarok,
+    armageddon,
+  ] = trinity;
+  return {rapture, ragnarok, armageddon};
+};
+`,
+    },
 
   ],
 });

@@ -21,7 +21,7 @@ export interface TSInterfaceDeclaration extends BaseNode
 | extends        |           | TSInterfaceHeritage                     | The types this interface `extends`                                                                                 |
 | id             |           | Identifier                              | The name of this interface                                                                                           |
 | type           |           | AST_NODE_TYPES.TSInterfaceDeclaration   |                                                                                                                      |
-| typeParameters |           | TSTypeParameterDeclaration \| undefined | The generic type parameters declared for the interface. Empty declaration (`<>`) is different from no declaration. |
+| typeParameters |           | TSTypeParameterDeclaration \| `undefined` | The generic type parameters declared for the interface. Empty declaration (`<>`) is different from no declaration. |
 ***                                                                           */
 import {
   checkRule,

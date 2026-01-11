@@ -16,7 +16,7 @@ export interface TSTypeReference extends BaseNode
 | Property      | Modifiers | Type                                      | Description |
 | ------------- | --------- | ----------------------------------------- | ----------- |
 | type          |           | AST_NODE_TYPES.TSTypeReference            |             |
-| typeArguments |           | TSTypeParameterInstantiation \| undefined |             |
+| typeArguments |           | TSTypeParameterInstantiation \| `undefined` |             |
 | typeName      |           | EntityName                                |             |
 ***                                                                           */
 import {

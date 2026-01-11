@@ -13,13 +13,13 @@ export interface ForStatement extends BaseNode
 
 **Properties:**
 
-| Property | Modifiers | Type                         | Description |  |
-| -------- | --------- | ---------------------------- | ----------- |  |
-| body     |           | Statement                    |             |  |
-| init     |           | Expression \| ForInitialiser | null        |  |
-| test     |           | Expression \| null           |             |  |
-| type     |           | AST_NODE_TYPES.ForStatement  |             |  |
-| update   |           | Expression \| null           |             |  |
+| Property | Modifiers | Type                         | Description |
+| -------- | --------- | ---------------------------- | ----------- |
+| body     |           | Statement                    |             |
+| init     |           | Expression \| ForInitialiser | `null`        |
+| test     |           | Expression \| `null`           |             |
+| type     |           | AST_NODE_TYPES.ForStatement  |             |
+| update   |           | Expression \| `null`           |             |
 ***                                                                           */
 import {
   checkRule,

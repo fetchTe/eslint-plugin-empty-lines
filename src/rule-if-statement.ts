@@ -16,7 +16,7 @@ export interface IfStatement extends BaseNode
 
 | Property   | Modifiers | Type                       | Description |
 | ---------- | --------- | -------------------------- | ----------- |
-| alternate  |           | Statement \| null          |             |
+| alternate  |           | Statement \| `null`          |             |
 | consequent |           | Statement                  |             |
 | test       |           | Expression                 |             |
 | type       |           | AST_NODE_TYPES.IfStatement |             |

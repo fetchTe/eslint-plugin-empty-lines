@@ -13,11 +13,11 @@ export interface JSXAttribute extends BaseNode
 
 **Properties:**
 
-| Property | Modifiers | Type                               | Description |      |  |
-| -------- | --------- | ---------------------------------- | ----------- | ---- |  |
-| name     |           | JSXIdentifier \| JSXNamespacedName |             |      |  |
-| type     |           | AST_NODE_TYPES.JSXAttribute        |             |      |  |
-| value    |           | JSXElement \| JSXExpression        | Literal     | null |  |
+| Property | Modifiers | Type                               | Description |      |
+| -------- | --------- | ---------------------------------- | ----------- | ---- |
+| name     |           | JSXIdentifier \| JSXNamespacedName |             |      |
+| type     |           | AST_NODE_TYPES.JSXAttribute        |             |      |
+| value    |           | JSXElement \| JSXExpression        | Literal     | `null` |
 ***                                                                           */
 import {
   checkRule,
