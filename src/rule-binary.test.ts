@@ -105,9 +105,7 @@ const tooTrue = (t = 0) => {
     {
       name: 'doc4',
       options: [{ max: -1, inline: ''}],
-      errors: [
-        {messageId: MID_INLINE_HARD, data: {count: 10, max: 0}},
-      ],
+      errors: [{messageId: MID_INLINE_HARD, data: {count: 10, max: 0}}],
       code: `
 const negativeNotNancy = (n = 0) => {
     return ~(
@@ -389,9 +387,7 @@ const pleaseDontEatMyLoc = (thanosSnap = 0) => {
 
     {
       options: [{max:-1, inline: ' '}],
-      errors: [
-        {messageId: MID_INLINE_HARD, data: {count: 4, max: 0}},
-      ],
+      errors: [{messageId: MID_INLINE_HARD, data: {count: 4, max: 0}}],
 
       code: `
 const tooTrue = (t = 10) => {

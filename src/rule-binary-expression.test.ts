@@ -28,9 +28,7 @@ ruleTester.run('binary-expression', thePlug, {
       name: 'doc1',
 
       options: [{max: 0}],
-      errors: [
-        {messageId: MID_DEFAULT, data: {count: 1, max: 0}},
-      ],
+      errors: [{messageId: MID_DEFAULT, data: {count: 1, max: 0}}],
 
       code: `
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
@@ -104,9 +102,7 @@ const tooTrue = (t = 0) => {
     {
       name: 'doc4',
       options: [{ max: -1, inline: ''}],
-      errors: [
-        {messageId: MID_INLINE_HARD, data: {count: 10, max: 0}},
-      ],
+      errors: [{messageId: MID_INLINE_HARD, data: {count: 10, max: 0}}],
       code: `
 const negativeNotNancy = (n = 0) => {
     return ~(

@@ -187,9 +187,7 @@ const celestialBody = {
     {
       name: 'doc2',
       options: [{ max: 0 }],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 1, max: 0 }},
-      ],
+      errors: [{messageId: MID_DEFAULT, data: { count: 1, max: 0 }}],
       code: `
 const topTierArray = (trinity = [
   'primal',

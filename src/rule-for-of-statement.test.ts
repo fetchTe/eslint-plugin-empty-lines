@@ -317,9 +317,7 @@ const forLoopMyLoop = () => {
     {
       name: 'doc4',
       options: [{ max: 1 }],
-      errors: [
-        {messageId: MID_DEFAULT, data: { count: 2, max: 1 } },
-      ],
+      errors: [{messageId: MID_DEFAULT, data: { count: 2, max: 1 } }],
       code: `
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];

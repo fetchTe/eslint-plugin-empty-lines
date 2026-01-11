@@ -63,7 +63,7 @@ const [
   .split(toHtmlCmt(`${KEY_AG}:SPLIT_PART`))
   .filter(Boolean)
   .map(v => NL + v.trim() + NL);
-if (!DOC_TMPL) { throw new Error(`DOC_TMPL undefined; should never happen -> check: ${PATH_DOC_TMPL}`) }
+if (!DOC_TMPL) { throw new Error(`DOC_TMPL undefined; should never happen -> check: ${PATH_DOC_TMPL}`); }
 
 // -----------------------------------------------------------------------------
 // types
@@ -175,7 +175,7 @@ const toRuleFile = (val = '', ext = 'ts', prefix = 'rule-') =>
   `${prefix}${toDashyCase(val)}.${ext}`;
 
 // a more natural sort thtat factors in length
-const naturalSort = (a: string, b: string, modifier?: (val: string)=> number) => {
+const naturalSort = (a: string, b: string, modifier?: (val: string) => number) => {
   let ia = 0;
   let ib = 0;
   a = toId(a.toLowerCase());
@@ -196,7 +196,7 @@ const naturalSort = (a: string, b: string, modifier?: (val: string)=> number) =>
  * @param  {string[]} files
  */
 const buildMakefileTests = (files: string[]) => {
-  let makefile = ``;
+  let makefile = '';
   let makeTest = `
 .PHONY: test
 test: ## runs all tests for all rules
@@ -524,10 +524,10 @@ const toSliceWrite = (fpath: string, at: string) => (toAdd: string | string[]) =
   const parts = !txt.includes(at)
     ? null
     : [
-        txt.slice(0, txt.indexOf(at)),
-        txt.slice(txt.lastIndexOf(at) + at.length),
-        at,
-      ] as const;
+      txt.slice(0, txt.indexOf(at)),
+      txt.slice(txt.lastIndexOf(at) + at.length),
+      at,
+    ] as const;
   if (!parts) {
     console.log(ansi.red(`SKIP: ${fpath} -> missing splitKey -> ${at}`));
     return null;
@@ -552,12 +552,14 @@ const createDoc = () => {
   let _noImp = ''; // index - untested imports
   let _okRul = ''; // index - rule tested
   let _noRul = ''; // index - rule untested
-  const toc = fromEntries((['ok', 'no'] as const).map(key => [key,
+  const toc = fromEntries((['ok', 'no'] as const).map(key => [
+    key,
     {
       def: `${NL}### General${NL}`,
       ts: `${NL}### TypeScript${NL}`,
       jsx: `${NL}### JSX${NL}`,
-    }]));
+    },
+  ]));
   // regex replacer to fix/replace md rule links
   const mdRuleLinkReplacer = TESTED_RULES.concat(UNTESTED_RULES).map(file => {
     const bpath = path.basename(file);
@@ -685,7 +687,7 @@ const regen = () => {
       if (!INDEX.includes(`'${aliasExport}'`)) {
         throw new Error(`Not exported from index: ${aliasExport}`);
       }
-      console.log(ansi.blue(` + alias: `) + ansi.gray(aliasExport));
+      console.log(ansi.blue(' + alias: ') + ansi.gray(aliasExport));
       // clone to avoid shoting our foot off
       data[aliasExport] = JSON.parse(JSON.stringify(data[id]));
       if (!data[aliasExport]) { throw new Error(`bad aliasExport: ${aliasExport}`); }
@@ -767,7 +769,7 @@ const regen = () => {
       .reduce((acc, [id, val]) => {
         const key = `  "${META.name_short}/${val.tested ? '' : '_'}${id}":`;
         const group = id.startsWith('jsx') ? 1 : id.startsWith('ts') ? 2 : 0;
-        acc[val.tested ? 0 : 1][group].push(key.padEnd(56, ' ') + `[1, {"max": 1}]`);
+        acc[val.tested ? 0 : 1][group].push(key.padEnd(56, ' ') + '[1, {"max": 1}]');
         return acc;
       }, [ [ [], [], [] ], [ [], [], [] ] ] as [JGroup, JGroup])
       .map(group => group.map(sub => sub.sort(naturalSort).concat(NL).join(',\n')).join(''))
@@ -792,7 +794,7 @@ const regen = () => {
   }
 
   // wirte out all.md
-  const allPath = path.join(PATH_OUT, `all.md`);
+  const allPath = path.join(PATH_OUT, 'all.md');
   IS_DRY && console.log(ansi.cyan(`   + write: ${ansi.gray(allPath)}`));
   !IS_DRY && fs.writeFileSync(allPath, doc.all.trim());
 

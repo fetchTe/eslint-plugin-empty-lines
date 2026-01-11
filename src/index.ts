@@ -4,7 +4,7 @@
 @desc: the index; it's where it's at
 ***                                                                           */
 
-/* eslint-disable @stylistic/indent, @stylistic/max-len */
+/* eslint-disable @stylistic/indent */
 import {
   META,
 } from './_utils_';

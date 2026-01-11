@@ -1,17 +1,17 @@
 /**                                                                       @about
 @file: _utils_.ts
 ***                                                                           */
-// eslint-disable-next-line @stylistic/object-curly-newline
+
 import {getEmbedMeta} from './_macro_' with { type: 'macro'};
 export const META = getEmbedMeta();
 
 
 type ColorCodesKeys = 'bold' | 'red' | 'cyan' | 'blue' | 'gray' | 'yellow';
-type ColorFunction<T extends ColorCodesKeys[] = []> = ((text: string)=> string) & {
+type ColorFunction<T extends ColorCodesKeys[] = []> = ((text: string) => string) & {
   [K in ColorCodesKeys]: ColorFunction<[...T, K]>;
 };
 
-// eslint-disable-next-line @stylistic/max-len
+
 export const pretty = <T extends ColorCodesKeys[]>(codes: [number, number][] = []): ColorFunction<T> => {
   const colur = ((text: string): string =>
     (!(typeof process !== 'undefined' && !!process.stdout?.isTTY)

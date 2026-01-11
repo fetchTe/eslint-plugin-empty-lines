@@ -92,7 +92,7 @@ export const checkRule = (
       },
       messageId: MID_MIS_CONFIG,
       data: {
-        // eslint-disable-next-line @stylistic/max-len
+
         msg: `Max line count is must be above zero unless "inline" is enabled. Current value: "${max}"`,
       },
     });
@@ -108,7 +108,7 @@ export const checkRule = (
       }
       processedRanges.push(i);
     }
-    IS_DEBUG && console.log(pretty().bold.yellow(`##### [INLINE FORCE]`));
+    IS_DEBUG && console.log(pretty().bold.yellow('##### [INLINE FORCE]'));
     max = 0;
 
     violations.push({
@@ -142,7 +142,7 @@ export const checkRule = (
 
     if (consecutiveEmptyLines > max) {
       IS_DEBUG && console.log(pretty().red([
-        `x` + `${consecutiveEmptyLines}`.padStart(2, 'x'),
+        'x' + `${consecutiveEmptyLines}`.padStart(2, 'x'),
         lines[i - 1],
       ].join(' ')));
 
@@ -238,12 +238,12 @@ export const checkRule = (
           pretty().gray(sourceCode.text),
           pretty().gray(''.padEnd((process.stdout.columns ?? 80), '*')),
         ].join('\n'));
-        IS_DEBUG && console.log(pretty().bold.blue(`[IDX]`) + ` ${car} ~ ${cdr}`);
+        IS_DEBUG && console.log(pretty().bold.blue('[IDX]') + ` ${car} ~ ${cdr}`);
 
         if (isInlineForce) {
           const replacer = sourceCode.text.slice(car, cdr).replace(/\s+/g, inline);
           IS_DEBUG && console.log([
-            pretty().bold.cyan(`[FNK]::replaceTextRange:FORCE`),
+            pretty().bold.cyan('[FNK]::replaceTextRange:FORCE'),
             `${replacer}\n\n`,
           ].join('\n'));
           return fixer.replaceTextRange(
@@ -253,14 +253,14 @@ export const checkRule = (
         }
 
         if (inline !== false) {
-          IS_DEBUG && console.log(pretty().bold.cyan(`[FNK]::replaceTextRange`));
+          IS_DEBUG && console.log(pretty().bold.cyan('[FNK]::replaceTextRange'));
           return fixer.replaceTextRange(
             [car, cdr],
             location.start.column ? inline : '',
           );
         }
 
-        IS_DEBUG && console.log(pretty().bold.cyan(`[FNK]::removeRange`));
+        IS_DEBUG && console.log(pretty().bold.cyan('[FNK]::removeRange'));
         return fixer.removeRange([car, cdr]);
       },
     });
@@ -270,7 +270,7 @@ export const checkRule = (
 
 type CreateRule = (
   context: Readonly<RuleContext>,
-  optionsWithDefault: Readonly<[Options]>)=> TSESLint.RuleListener;
+  optionsWithDefault: Readonly<[Options]>) => TSESLint.RuleListener;
 
 const createRule = ESLintUtils.RuleCreator(name =>
   `${META.home}/blob/master/${META.docs}/${name}.md`);
@@ -280,11 +280,13 @@ export const createNewRule = (opts: {
   options?: Partial<Options>;
 }, create: CreateRule) => {
   const name = opts.id;
-  const defaultOptions: [Options] = [{
-    max: opts.options?.max ?? 3,
-    whiteSpaceIsEmpty: opts.options?.whiteSpaceIsEmpty ?? false,
-    inline: opts.options?.inline ?? false,
-  }];
+  const defaultOptions: [Options] = [
+    {
+      max: opts.options?.max ?? 3,
+      whiteSpaceIsEmpty: opts.options?.whiteSpaceIsEmpty ?? false,
+      inline: opts.options?.inline ?? false,
+    },
+  ];
 
   return createRule<[Options], MidDefault>({
     create,
