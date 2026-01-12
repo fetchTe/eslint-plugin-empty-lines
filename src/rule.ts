@@ -19,10 +19,10 @@ import type {
 } from '@typescript-eslint/utils';
 
 
-export const MID_DEFAULT = 'emptyNewlines' as const;
-export const MID_INLINE_HARD = 'emptyNewlinesInlineHard' as const;
-export const MID_INLINE_SOFT = 'emptyNewlinesInlineSoft' as const;
-export const MID_MIS_CONFIG = 'emptyNewlinesMisconf' as const;
+export const MID_DEFAULT = 'emptyLines' as const;
+export const MID_INLINE_HARD = 'emptyLinesInlineHard' as const;
+export const MID_INLINE_SOFT = 'emptyLinesInlineSoft' as const;
+export const MID_MIS_CONFIG = 'emptyLinesMisconf' as const;
 
 type MidDefault = typeof MID_DEFAULT;
 type MidInlineHard = typeof MID_INLINE_HARD;
@@ -288,7 +288,7 @@ export const createNewRule = (opts: {
       type: 'layout',
       docs: {
 
-        description: ['Limits the number of consecutive empty newlines allowed within',
+        description: ['Limits the number of consecutive empty lines allowed within',
           (/^[aeiou]/i).test(opts.id) ? 'an' : 'a',
           opts.id].join(' '),
       },

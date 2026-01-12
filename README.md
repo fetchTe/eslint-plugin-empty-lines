@@ -1,4 +1,4 @@
-# eslint-plugin-empty-newlines
+# eslint-plugin-empty-lines
 
 
 <img align="right" width="208" height="130" alt="logo" src="https://github.com/user-attachments/assets/29d91a38-6357-499c-b244-bd6411d11953" />
@@ -13,10 +13,10 @@ A stylistic [ESLint](https://eslint.org/) plugin designed to keep code delightfu
 #### ▎INSTALL
 ```bash
 # pick your poison
-npm install --save-dev eslint-plugin-empty-newlines
-bun  add --dev eslint-plugin-empty-newlines
-pnpm add --save-dev eslint-plugin-empty-newlines
-yarn add --dev eslint-plugin-empty-newlines
+npm install --save-dev eslint-plugin-empty-lines
+bun  add --dev eslint-plugin-empty-lines
+pnpm add --save-dev eslint-plugin-empty-lines
+yarn add --dev eslint-plugin-empty-lines
 ```
 
 ## QuickStart 
@@ -292,14 +292,14 @@ Add the plugin and rule to your ESLint (`eslint.config.mjs`, `.eslintrc.js`, `.e
 ### ▎ESLint: v9.x
 ```javascript
 // eslint.config.mjs
-import pluginEmptyNewlines from "eslint-plugin-empty-newlines";
+import pluginEmptylines from "eslint-plugin-empty-lines";
 // @note   -> there is no 'recommended' configuration export as of yet
-// @common -> eslint-plugin-empty-newlines/dist/index.cjs
+// @common -> eslint-plugin-empty-lines/dist/index.cjs
 
 export default [{
   // ... other configurations
   plugins: {
-    "empty-newlines": pluginEmptyNewlines,
+    "empty-newlines": pluginEmptylines,
   },
   // reasonable defaults; pick/choose/modify all, one, or none
   rules: {
