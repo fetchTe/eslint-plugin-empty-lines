@@ -23,7 +23,7 @@ yarn add --dev eslint-plugin-empty-lines
 
 **🟢 Pass**
 ```js
-/* eslint empty-newlines/function: ["warn", {"max":1}] */
+/* eslint empty-lines/function: ["warn", {"max":1}] */
 const pleaseDontEatMyLoc = (thanosSnap = 0) => {
   const loc = 1 / thanosSnap;
 
@@ -34,7 +34,7 @@ const pleaseDontEatMyLoc = (thanosSnap = 0) => {
 
 **🔴 Fail**
 ```js
-/* eslint empty-newlines/function: ["warn", {"max":1}] */
+/* eslint empty-lines/function: ["warn", {"max":1}] */
 const pleaseDontEatMyLoc = (thanosSnap = 0) => {
   const loc = 1 / thanosSnap;
 
@@ -47,7 +47,7 @@ const pleaseDontEatMyLoc = (thanosSnap = 0) => {
 
 **🔴 Auto Fix 🟢**
 ```jsx
-/* eslint empty-newlines/jsx: ["warn", {"max":0,"inline":""}] */
+/* eslint empty-lines/jsx: ["warn", {"max":0,"inline":""}] */
 const pleaseEatMyLoc = (howMany = 'Less Than None') => {
 
   return (<div>
@@ -299,41 +299,41 @@ import pluginEmptylines from "eslint-plugin-empty-lines";
 export default [{
   // ... other configurations
   plugins: {
-    "empty-newlines": pluginEmptylines,
+    "empty-lines": pluginEmptylines,
   },
   // reasonable defaults; pick/choose/modify all, one, or none
   rules: {
-    "empty-newlines/array":                [1, {"max": 0}],
-    "empty-newlines/array-assignment":     [1, {"max": 0}],
-    "empty-newlines/binary":               [1, {"max": 0}],
-    "empty-newlines/export":               [1, {"max": 0}],
-    "empty-newlines/function-parameters":  [1, {"max": 0}],
-    "empty-newlines/import":               [1, {"max": 0}],
-    "empty-newlines/object":               [1, {"max": 0}],
-    "empty-newlines/object-assignment":    [1, {"max": 0}],
-    "empty-newlines/return":               [1, {"max": 0}],
-    "empty-newlines/ternary":              [1, {"max": 0}],
+    "empty-lines/array":                [1, {"max": 0}],
+    "empty-lines/array-assignment":     [1, {"max": 0}],
+    "empty-lines/binary":               [1, {"max": 0}],
+    "empty-lines/export":               [1, {"max": 0}],
+    "empty-lines/function-parameters":  [1, {"max": 0}],
+    "empty-lines/import":               [1, {"max": 0}],
+    "empty-lines/object":               [1, {"max": 0}],
+    "empty-lines/object-assignment":    [1, {"max": 0}],
+    "empty-lines/return":               [1, {"max": 0}],
+    "empty-lines/ternary":              [1, {"max": 0}],
 
-    "empty-newlines/for":                  [1, {"max": 1}],
-    "empty-newlines/if":                   [1, {"max": 1}],
-    "empty-newlines/switch":               [1, {"max": 1}],
-    "empty-newlines/try":                  [1, {"max": 1}],
-    "empty-newlines/while":                [1, {"max": 1}],
+    "empty-lines/for":                  [1, {"max": 1}],
+    "empty-lines/if":                   [1, {"max": 1}],
+    "empty-lines/switch":               [1, {"max": 1}],
+    "empty-lines/try":                  [1, {"max": 1}],
+    "empty-lines/while":                [1, {"max": 1}],
 
-    "empty-newlines/class-body":           [1, {"max": 2}],
-    "empty-newlines/function":             [1, {"max": 2}],
-    "empty-newlines/program":              [1, {"max": 3}],
+    "empty-lines/class-body":           [1, {"max": 2}],
+    "empty-lines/function":             [1, {"max": 2}],
+    "empty-lines/program":              [1, {"max": 3}],
 
     // jsx
-    "empty-newlines/jsx-empty-expression": [1, {"max": 0}],
-    "empty-newlines/jsx-opening-element":  [1, {"max": 0}],
-    "empty-newlines/jsx-opening-fragment": [2, {"max": -1, "inline":""}],
-    "empty-newlines/jsx-closing":          [2, {"max": -1, "inline":""}],
+    "empty-lines/jsx-empty-expression": [1, {"max": 0}],
+    "empty-lines/jsx-opening-element":  [1, {"max": 0}],
+    "empty-lines/jsx-opening-fragment": [2, {"max": -1, "inline":""}],
+    "empty-lines/jsx-closing":          [2, {"max": -1, "inline":""}],
 
     // typescript
-    "empty-newlines/ts-interface":         [1, {"max": 0}],
-    "empty-newlines/ts-type":              [1, {"max": 0}],
-    "empty-newlines/ts-literal":           [1, {"max": 0}]
+    "empty-lines/ts-interface":         [1, {"max": 0}],
+    "empty-lines/ts-type":              [1, {"max": 0}],
+    "empty-lines/ts-literal":           [1, {"max": 0}]
   }
 }];
 ```
@@ -343,9 +343,9 @@ export default [{
 // .eslintrc.js
 module.exports = {
   // ... other configurations
-  plugins: ["empty-newlines"],
+  plugins: ["empty-lines"],
   rules: {
-    "empty-newlines/array": [1, {"max": 0}]
+    "empty-lines/array": [1, {"max": 0}]
   },
 };
 ```
@@ -807,11 +807,11 @@ For completeness, this plugin includes all ESLint rules, including non-applicabl
 
 ### ▎ `max`
 
-The `max` option specifies the maximum number of consecutive _(empty)_ newlines allowed within the scope
+The `max` option specifies the maximum number of consecutive _(empty)_ lines allowed within the scope
 > default: `3`
 
 ```js
-/* eslint empty-newlines/function: ["warn", {"max":0}] */
+/* eslint empty-lines/function: ["warn", {"max":0}] */
 const aFactorium = (num = 1, fac = 2) => {
 
   return num ^ fac;
@@ -830,8 +830,8 @@ const aFactorium = (num = 1, fac = 2) => {
 
 
 ```ts
-/*eslint empty-newlines/program:  [1, {"max": 0}]*/
-/*eslint empty-newlines/function: [1, {"max": 0}]*/
+/*eslint empty-lines/program:  [1, {"max": 0}]*/
+/*eslint empty-lines/function: [1, {"max": 0}]*/
 const warningsOnErrors = (problematic: string) => {
 
   return (): string => {
@@ -856,7 +856,7 @@ The `whiteSpaceIsEmpty` option controls how 'empty' lines are defined. By defaul
 > default: `false`
 
 ```js
-/* eslint empty-newlines/function: [1, {"max":0,"whiteSpaceIsEmpty":true}] */
+/* eslint empty-lines/function: [1, {"max":0,"whiteSpaceIsEmpty":true}] */
 
 const thisFunctionIsFullOfWhiteSpace = (trust = 0, me = 1) => {
                                                                                 
@@ -879,7 +879,7 @@ The `inline` option is a conditional option that is only enabled if all are true
 
 1. The `inline` option key is defined with a value of: `true` or string (`" "`)
 2. The `max` value is set to zero (`0`)
-3. One or more empty newlines are present
+3. One or more empty lines are present
 
 While technically correct, this this behavior is probably not what you want/expect; check [force/hard inline](#-forcehard-inline)
 
@@ -888,7 +888,7 @@ While technically correct, this this behavior is probably not what you want/expe
 
 **With `inline: ""`**
 ```jsx
-/* eslint empty-newlines/jsx-closing: ["warn", {"max":0, inline:""}] */
+/* eslint empty-lines/jsx-closing: ["warn", {"max":0, inline:""}] */
 const NoSpaceForLife = () => <>
     <h1>No Space In Fragments Please</h1>
   </
@@ -907,7 +907,7 @@ const NoSpaceForLife = () => <>
 
 **Without `inline`**
 ```jsx
-/* eslint empty-newlines/jsx-closing: ["warn", {"max":0}] */
+/* eslint empty-lines/jsx-closing: ["warn", {"max":0}] */
 const NoSpaceForLife = () => <>
     <h1>No Space In Fragments Please</h1>
   </
@@ -926,7 +926,7 @@ const NoSpaceForLife = () => <>
 
 **What Not to Do**
 ```jsx
-/* eslint empty-newlines/function: ["warn", {"max":0,inline:"\n  // yo, tom, clean up your damn code\n  "}] */
+/* eslint empty-lines/function: ["warn", {"max":0,inline:"\n  // yo, tom, clean up your damn code\n  "}] */
 const sillyPad = (val = '', pad = 1) => {
   const res = String(val).padEnd(pad, ' ');
 
@@ -953,7 +953,7 @@ Safety comes first, so this plugin only removes empty lines, but you can disable
 
 To understand the use case, check the following example, which does not raise any ESLint errors:
 ```jsx
-/* eslint empty-newlines/jsx-closing: ["warn", {"max":0,"inline":""}] */
+/* eslint empty-lines/jsx-closing: ["warn", {"max":0,"inline":""}] */
 const HowManyIsTooMany = () => {
   return (<div>
     <h1>Negative None</h1
@@ -964,7 +964,7 @@ const HowManyIsTooMany = () => {
 ```
 No empty lines == no errors, but what you probably want/perfer is the following:
 ```jsx
-/* eslint empty-newlines/jsx-closing: ["warn", {"max":-1,"inline":""}] */
+/* eslint empty-lines/jsx-closing: ["warn", {"max":-1,"inline":""}] */
 const HowManyIsTooMany = () => {
   return (<div>
     <h1>Negative None</h1
@@ -986,7 +986,7 @@ const HowManyIsTooMany = () => {
 > **DO NOT** use within any **whitespace** **sensitive** context/scope; it's only desinged for simple use-cases like `jsx-closing`
 
 ```jsx
-/* eslint empty-newlines/program: ["warn", {"max":-1,"inline":""}] */
+/* eslint empty-lines/program: ["warn", {"max":-1,"inline":""}] */
 const ForceDeletesWhiteSpace = () => <>
   <h1>
   Oh No! All The WhiteSpace Is Gone!
