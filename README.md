@@ -1,7 +1,14 @@
-# eslint-plugin-empty-lines
+<h1>
+eslint-plugin-empty-lines
+<a href="https://mibecode.com">
+  <img align="right" title="&#8805;95% Human Code" alt="&#8805;95% Human Code" src="https://mibecode.com/badge.svg" />
+</a>
+<img align="right" alt="empty space" src="https://mibecode.com/4px.svg" />
+<img align="right" alt="NPM Version" src="https://img.shields.io/npm/v/eslint-plugin-empty-lines?color=white" />
+</h1>
 
 
-<img align="right" width="208" height="130" alt="logo" src="https://github.com/user-attachments/assets/29d91a38-6357-499c-b244-bd6411d11953" />
+<img align="right" width="208" height="130" alt="logo" src="https://github.com/user-attachments/assets/1dfc8b6e-6f05-47b4-8bcd-cc546618924b" />
 
 
 A stylistic [ESLint](https://eslint.org/) plugin designed to keep code delightfully dense or spacious by enforcing sensible limits on consecutive empty lines within functions, classes, JSX, TS, and other syntactic neighborhoods. A merciful alternative to ESLint's [`no-multiple-empty-lines`](https://eslint.org/docs/latest/rules/no-multiple-empty-lines) rule, which slashes [LOC](https://en.wikipedia.org/wiki/Source_lines_of_code) metrics and obliterates career trajectories with its scorched-earth approach to vertical spacing.
@@ -1022,7 +1029,7 @@ To get started, ensure you have satisfied the [Bun](https://bun.sh) and [Make](h
 
 1. Run `make promote_untested` _(or manually handle the scaffolding and setup)_
 2. Enter the name of an untested rule, such as `rule-catch-clause`
-3. Write tests for the now-promoted rule in `./src/<id>.test.ts` _(ideally, 4+ test cases for `valid` and `invalid`)_
+3. Write tests for the now-promoted rule in `./src/tested/<id>.test.ts` _(ideally, 4+ test cases for `valid` and `invalid`)_
 4. Commit changes, run `make build` to regenerate `index.ts` paths, `Makefile` tests, and docs
 5. Submit a pull request
 
