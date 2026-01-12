@@ -8,6 +8,7 @@
 ***                                                                           */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   pretty,
   META,
@@ -26,11 +27,11 @@ import {
 const OUT_DIR = `./${META.docs}`;
 const IS_DRY = !!(process.argv.includes('--dry') ?? false);
 
-const COL = process.stdout.columns;
 const TB = String.fromCharCode(9); // tab
 const NL = String.fromCharCode(10); // newline
+const COL = process.stdout.columns;
 
-const PATH_DIR = __dirname;
+const PATH_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PATH_ROOT = path.resolve(path.join(PATH_DIR, '../'));
 const PATH_OUT = path.join(PATH_ROOT, OUT_DIR);
 const PATH_README = path.join(PATH_ROOT, 'README.md');
@@ -262,7 +263,7 @@ const ruleAnnotationParse = (ruleFileTxt: string): ParsedData => {
     const head = '### AST Spec Signature (typescript-eslint)';
     result.docs = docImport[1].split(',')
       .map(v => {
-        const doc = fs.readFileSync(path.join(__dirname, toRuleFile(v.trim()))).toString();
+        const doc = fs.readFileSync(path.join(PATH_DIR, toRuleFile(v.trim()))).toString();
         return [nl(2),
           head.replace('A', `${v} - A`),
           ruleFileParser(doc).docs.replace(head, '')];
