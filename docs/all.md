@@ -335,7 +335,7 @@ ArrayExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
   'fission',
@@ -350,7 +350,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":1}]] */
 const nestedArray = [
   1,
 
@@ -363,7 +363,7 @@ const nestedArray = [
   3,
 ];
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun', 'moon', 'stars'],
   describe: ([
@@ -377,7 +377,7 @@ const celestialBody = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -393,7 +393,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":1}]] */
 const nestedArray = [
   1,
 
@@ -408,7 +408,7 @@ const nestedArray = [
   3,
 ];
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 
@@ -467,7 +467,7 @@ ArrayPattern
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -482,7 +482,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":1}]] */
 const [
   a,
 
@@ -491,7 +491,7 @@ const [
   c,
 ] = [1, 2, 3];
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 
@@ -505,7 +505,7 @@ const celestialBody = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -521,7 +521,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":1}]] */
 const [
   a,
 
@@ -533,7 +533,7 @@ const [
   c,
 ] = [1, 2, 3];
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 
@@ -595,7 +595,7 @@ ArrayExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
   'fission',
@@ -610,7 +610,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":1}]] */
 const nestedArray = [
   1,
 
@@ -623,7 +623,7 @@ const nestedArray = [
   3,
 ];
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun', 'moon', 'stars'],
   describe: ([
@@ -637,7 +637,7 @@ const celestialBody = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -653,7 +653,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":1}]] */
 const nestedArray = [
   1,
 
@@ -668,7 +668,7 @@ const nestedArray = [
   3,
 ];
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 
@@ -727,7 +727,7 @@ ArrayPattern
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -742,7 +742,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":1}]] */
 const [
   a,
 
@@ -751,7 +751,7 @@ const [
   c,
 ] = [1, 2, 3];
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 
@@ -765,7 +765,7 @@ const celestialBody = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -781,7 +781,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":1}]] */
 const [
   a,
 
@@ -793,7 +793,7 @@ const [
   c,
 ] = [1, 2, 3];
 
-/* eslint empty-newlines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-pattern: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 
@@ -853,7 +853,7 @@ ArrowFunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0}]] */
 // ArrowFunctionExpression targets the entire expression
   // unlike the /function rule which only targets the BlockStatement
   const arrow = () => ([
@@ -862,14 +862,14 @@ ArrowFunctionExpression
     3
   ]);
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":1}]] */
 const arrow = () => {
   const pharaoh = 1;
 
   return pharaoh;
 }
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const marrow = () => {
   const arrow = 1;
   return arrow;
@@ -878,7 +878,7 @@ const marrow = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0}]] */
 // ArrowFunctionExpression targets the entire expression
   // unlike the /function rule which only targets the BlockStatement
   const arrow = () => ([
@@ -890,7 +890,7 @@ const marrow = () => {
     3
   ]);
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":1}]] */
 const arrow = () => {
   const pharaoh = 1;
 
@@ -898,7 +898,7 @@ const arrow = () => {
   return pharaoh;
 }
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const marrow = () => {
   const arrow = 1;
   
@@ -1169,27 +1169,27 @@ LogicalExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/binary: ["warn", [{"max":0}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":0}]] */
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
   (xor ^ 0b1010)
       >>> shift 
       || butMaybe;
 
-/* eslint empty-newlines/binary: ["warn", [{"max":1}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":1}]] */
 const radicalBinary = (isVariable = 1) => isVariable
 
         > 3 ? 1
 
         + isVariable : isVariable;
 
-/* eslint empty-newlines/binary: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":0,"inline":" "}]] */
 const tooTrue = (t = 0) => {
 
   return !!(((t + 1) << 2) ^ ((t - 1) >> 2) ^ ((t * 2) | 4)
       ^ ((t / 2) & 4));
 };
 
-/* eslint empty-newlines/binary: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":-1,"inline":""}]] */
 const negativeNotNancy = (n = 0) => {
   return ~(((n|0x1F)<<2)^((n&0xFF)>>1)^((n^0xF)|0x1F)^(n>>>2))+1;
 };
@@ -1197,7 +1197,7 @@ const negativeNotNancy = (n = 0) => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/binary: ["warn", [{"max":0}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":0}]] */
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
   (xor ^ 0b1010)
 
@@ -1205,7 +1205,7 @@ const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
 
       || butMaybe;
 
-/* eslint empty-newlines/binary: ["warn", [{"max":1}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":1}]] */
 const radicalBinary = (isVariable = 1) => isVariable
 
 
@@ -1214,7 +1214,7 @@ const radicalBinary = (isVariable = 1) => isVariable
 
         + isVariable : isVariable;
 
-/* eslint empty-newlines/binary: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":0,"inline":" "}]] */
 const tooTrue = (t = 0) => {
 
   return !!(((t + 1) << 2)
@@ -1225,7 +1225,7 @@ const tooTrue = (t = 0) => {
       ^ ((t / 2) & 4));
 };
 
-/* eslint empty-newlines/binary: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/binary: ["warn", [{"max":-1,"inline":""}]] */
 const negativeNotNancy = (n = 0) => {
   return ~(
       ((n | 0x1F)
@@ -1361,28 +1361,28 @@ BinaryExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0}]] */
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
   (xor ^ 0b1010)
       >>> shift
 
       || butMaybe;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":1}]] */
 const radicalBinary = (isVariable = 1) => isVariable
 
         > 3 ? 1
 
         + isVariable : isVariable;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
 const tooTrue = (t = 0) => {
 
   return !!(((t + 1) << 2) ^ ((t - 1) >> 2) ^ ((t * 2) | 4)
       ^ ((t / 2) & 4));
 };
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
 const negativeNotNancy = (n = 0) => {
   return ~(((n|0x1F)<<2)^((n&0xFF)>>1)^((n^0xF)|0x1F)^(n>>>2))+1;
 };
@@ -1390,7 +1390,7 @@ const negativeNotNancy = (n = 0) => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0}]] */
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
   (xor ^ 0b1010)
 
@@ -1398,7 +1398,7 @@ const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
 
       || butMaybe;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":1}]] */
 const radicalBinary = (isVariable = 1) => isVariable
 
 
@@ -1407,7 +1407,7 @@ const radicalBinary = (isVariable = 1) => isVariable
 
         + isVariable : isVariable;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
 const tooTrue = (t = 0) => {
 
   return !!(((t + 1) << 2)
@@ -1418,7 +1418,7 @@ const tooTrue = (t = 0) => {
       ^ ((t / 2) & 4));
 };
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
 const negativeNotNancy = (n = 0) => {
   return ~(
       ((n | 0x1F)
@@ -1580,20 +1580,20 @@ CallExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0}]] */
 const tofu = (i) => i + '. so kool.';
   tofu(
     'this is a call expression'
   );
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":1}]] */
 const words = ['hello', 'world'];
   const expressionInOneCall = words.map(word => (
     word.split('').reverse().join('')
 
   ));
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0,"inline":true}]] */
 const addin = (a, b) => a + b;
 
 const sumin = addin(5, 3);
@@ -1601,7 +1601,7 @@ const sumin = addin(5, 3);
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0}]] */
 const tofu = (i) => i + '. so kool.';
   tofu(
 
@@ -1609,7 +1609,7 @@ const tofu = (i) => i + '. so kool.';
 
   );
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":1}]] */
 const words = ['hello', 'world'];
   const expressionInOneCall = words.map(word => (
     word.split('').reverse().join('')
@@ -1617,7 +1617,7 @@ const words = ['hello', 'world'];
 
   ));
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0,"inline":true}]] */
 const addin = (a, b) => a + b;
 
 const sumin = addin(5,
@@ -1772,7 +1772,7 @@ ClassBody
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/class-body: ["warn", [{"max":0}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":0}]] */
 class WinnieThePooh {
   constructor() {
     this.name = 'pooh';
@@ -1783,7 +1783,7 @@ class WinnieThePooh {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 class WinnieTheWho {
 
   constructor() {
@@ -1804,7 +1804,7 @@ class WinnieTheWho {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
 const WinnieTheFoo = class NamedWinnieTheFoo {
 
   constructor() {
@@ -1828,7 +1828,7 @@ const WinnieTheFoo = class NamedWinnieTheFoo {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/class-body: ["warn", [{"max":0}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":0}]] */
 class WinnieThePooh {
 
 
@@ -1847,7 +1847,7 @@ class WinnieThePooh {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 class WinnieTheWho {
 
 
@@ -1874,7 +1874,7 @@ class WinnieTheWho {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
 const WinnieTheFoo = class NamedWinnieTheFoo {
 
 
@@ -2038,7 +2038,7 @@ ConditionalExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":1}]] */
 function conditionalFunk() {
   const groovyResult = flyCondition ?
 
@@ -2048,7 +2048,7 @@ function conditionalFunk() {
   return groovyResult;
 }
 
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":0}]] */
 function righteousConditional() {
   const jamminResult = smoothCondition
     ? righteousValue1
@@ -2059,7 +2059,7 @@ function righteousConditional() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":1}]] */
 function conditionalFunk() {
   const groovyResult = flyCondition ?
 
@@ -2071,7 +2071,7 @@ function conditionalFunk() {
   return groovyResult;
 }
 
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":0}]] */
 function righteousConditional() {
   const jamminResult = smoothCondition
 
@@ -2280,14 +2280,14 @@ DoWhileStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
   console.log('dew: ' + i);
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1}]] */
 const clap = () => {
 
   let x = 10;
@@ -2310,7 +2310,7 @@ const clap = () => {
 
 }
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let doYo = 0;
   do {
@@ -2324,7 +2324,7 @@ function whitespaceWobble() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
 
@@ -2333,7 +2333,7 @@ do {
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1}]] */
 const clap = () => {
 
   let x = 10;
@@ -2357,7 +2357,7 @@ const clap = () => {
 
 }
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let doYo = 0;
   do {
@@ -2464,7 +2464,7 @@ ExportNamedDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/export: ["warn", [{"max":0}]] */
+/* eslint empty-lines/export: ["warn", [{"max":0}]] */
 var a = 1;
   let foo = 2;
   const bar = 3;
@@ -2482,7 +2482,7 @@ var a = 1;
     bar
   };
 
-/* eslint empty-newlines/export: ["warn", [{"max":1}]] */
+/* eslint empty-lines/export: ["warn", [{"max":1}]] */
 var you = 1;
   var foo = 2;
 
@@ -2496,7 +2496,7 @@ var you = 1;
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/export: ["warn", [{"max":0}]] */
+/* eslint empty-lines/export: ["warn", [{"max":0}]] */
 var a = 1;
   let foo = 2;
   const bar = 3;
@@ -2519,7 +2519,7 @@ var a = 1;
     bar
   };
 
-/* eslint empty-newlines/export: ["warn", [{"max":1}]] */
+/* eslint empty-lines/export: ["warn", [{"max":1}]] */
 var you = 1;
   var foo = 2;
 
@@ -2679,7 +2679,7 @@ ExportNamedDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":0}]] */
 var a = 1;
   let foo = 2;
   const bar = 3;
@@ -2695,7 +2695,7 @@ var a = 1;
     bar
   };
 
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":1}]] */
 var you = 1;
   var foo = 2;
 
@@ -2709,7 +2709,7 @@ var you = 1;
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":0}]] */
 var a = 1;
   let foo = 2;
   const bar = 3;
@@ -2732,7 +2732,7 @@ var a = 1;
     bar
   };
 
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":1}]] */
 var you = 1;
   var foo = 2;
 
@@ -2876,7 +2876,7 @@ ForOfStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/for: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     // 6flags 4ev3r
@@ -2886,7 +2886,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     for (const loopDeLoop of rollerCoaster[i]) {
@@ -2897,7 +2897,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -2918,7 +2918,7 @@ const forLoopMyLoopReverse = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/for: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -2931,7 +2931,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -2945,7 +2945,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -3060,7 +3060,7 @@ ForInStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/for-in-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for-in-statement: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
     // 6flags 4ev3r
@@ -3070,7 +3070,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-in-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-in-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
     for (const loopDeLoop of rollerCoaster[i]) {
@@ -3081,7 +3081,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-in-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for-in-statement: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];
   for (const item of rollerCoaster) {
@@ -3100,7 +3100,7 @@ const forLoopMyLoopReverse = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/for-in-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for-in-statement: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
 
@@ -3113,7 +3113,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-in-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-in-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (const i in [ ['a'], ['b'], ['c'] ]) {
 
@@ -3127,7 +3127,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-in-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for-in-statement: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ ['a'], ['b'], ['c'] ];
   for (const item of rollerCoaster) {
@@ -3188,7 +3188,7 @@ ForOfStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (const rollerCoaster of [ ['a'], ['b'], ['c'] ]) {
     // 6flags 4ev3r
@@ -3198,7 +3198,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (const rollerCoaster of [ ['a'], ['b'], ['c'] ]) {
     for (let i = 0; i < rollerCoaster.length; i++) {
@@ -3209,7 +3209,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverseIng = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -3227,7 +3227,7 @@ const forLoopMyLoopReverseIng = () => {
   }
 };
 
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function test() {
   const iterable = [1, 2, 3];
   for (const value of iterable) {
@@ -3239,7 +3239,7 @@ function test() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (const rollerCoaster of [ ['a'], ['b'], ['c'] ]) {
 
@@ -3252,7 +3252,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (const rollerCoaster of [ ['a'], ['b'], ['c'] ]) {
 
@@ -3266,7 +3266,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverseIng = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -3287,7 +3287,7 @@ const forLoopMyLoopReverseIng = () => {
   }
 };
 
-/* eslint empty-newlines/for-of-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-of-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function test() {
   const iterable = [1, 2, 3];
   for (const value of iterable) {
@@ -3343,7 +3343,7 @@ ForStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/for-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for-statement: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     // 6flags 4ev3r
@@ -3353,7 +3353,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     for (const loopDeLoop of rollerCoaster[i]) {
@@ -3364,7 +3364,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for-statement: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverseIng = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -3386,7 +3386,7 @@ const forLoopMyLoopReverseIng = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/for-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for-statement: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -3399,7 +3399,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for-statement: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -3413,7 +3413,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for-statement: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverseIng = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -3483,7 +3483,7 @@ ArrowFunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function: ["warn", [{"max":1}]] */
 function funkyFunction() {
   const groovyVar = 1;
   const radArray = [
@@ -3495,7 +3495,7 @@ function funkyFunction() {
   return groovyVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0}]] */
 function righteousFunk() {
   let jamminVar = 1;
   for (let i = 0; i < 10; i++) {
@@ -3508,7 +3508,7 @@ function righteousFunk() {
   return jamminVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
 // you should not do this, but you can
 const sillyPad = (val = '', pad = 0) => {
   const res = String(val).padEnd(pad, ' ');
@@ -3519,7 +3519,7 @@ const sillyPad = (val = '', pad = 0) => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function: ["warn", [{"max":1}]] */
 function funkyFunction() {
   const groovyVar = 1;
   const radArray = [
@@ -3533,7 +3533,7 @@ function funkyFunction() {
   return groovyVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0}]] */
 function righteousFunk() {
   let jamminVar = 1;
 
@@ -3554,7 +3554,7 @@ function righteousFunk() {
   return jamminVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
 // you should not do this, but you can
 const sillyPad = (val = '', pad = 0) => {
   const res = String(val).padEnd(pad, ' ');
@@ -3651,7 +3651,7 @@ FunctionDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":0}]] */
 // FunctionDeclaration targets the entire Declaration
 // unlike the /function rule which only targets the BlockStatement
 function iNotOk(yo, joe) {
@@ -3660,7 +3660,7 @@ function iNotOk(yo, joe) {
     joe].join(' ') : yo;
 }
 
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":1}]] */
 function* moneyPrinter(max = 1 / 0) {
 
     for (let i = 1; i <= max; i++) {
@@ -3674,7 +3674,7 @@ function* moneyPrinter(max = 1 / 0) {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":0}]] */
 // FunctionDeclaration targets the entire Declaration
 // unlike the /function rule which only targets the BlockStatement
 function iNotOk(yo, joe) {
@@ -3685,7 +3685,7 @@ function iNotOk(yo, joe) {
     joe].join(' ') : yo;
 }
 
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":1}]] */
 function* moneyPrinter(max = 1 / 0) {
 
     for (let i = 1; i <= max; i++) {
@@ -3735,14 +3735,14 @@ FunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":0}]] */
 const factorial = function computeFactorial(n) {
   if (n <= 1)
       return 1;
   return n * computeFactorial(n - 1);
 };
 
-/* eslint empty-newlines/function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":1}]] */
 (function() {
 
   const message = "Im IIFE about this function";
@@ -3754,7 +3754,7 @@ const factorial = function computeFactorial(n) {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":0}]] */
 const factorial = function computeFactorial(n) {
   if (n <= 1)
 
@@ -3763,7 +3763,7 @@ const factorial = function computeFactorial(n) {
   return n * computeFactorial(n - 1);
 };
 
-/* eslint empty-newlines/function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":1}]] */
 (function() {
 
 
@@ -3820,7 +3820,7 @@ ArrowFunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":0}]] */
 function harem(
   baron,
   karen
@@ -3829,7 +3829,7 @@ function harem(
   return a;
 }
 
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":1}]] */
 const heron = (
   baron,
 
@@ -3842,7 +3842,7 @@ const heron = (
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":0}]] */
 function harem(
   baron,
 
@@ -3852,7 +3852,7 @@ function harem(
   return a;
 }
 
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":1}]] */
 const heron = (
   baron,
 
@@ -3949,7 +3949,7 @@ IfStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/if-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":1}]] */
 const ifIShouldDieBeforeIWake = () => {
   const a = 1;
   if (a) {
@@ -3959,7 +3959,7 @@ const ifIShouldDieBeforeIWake = () => {
   return a;
 }
 
-/* eslint empty-newlines/if-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":0}]] */
 const iPrayIPrayedToTheRightGod = () => {
   const a = 1;
   if (a) {
@@ -3971,7 +3971,7 @@ const iPrayIPrayedToTheRightGod = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/if-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":1}]] */
 const ifIShouldDieBeforeIWake = () => {
   const a = 1;
   if (a) {
@@ -3982,7 +3982,7 @@ const ifIShouldDieBeforeIWake = () => {
   return a;
 }
 
-/* eslint empty-newlines/if-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":0}]] */
 const iPrayIPrayedToTheRightGod = () => {
   const a = 1;
   if (a) {
@@ -4039,7 +4039,7 @@ IfStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/if-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":1}]] */
 const ifIShouldDieBeforeIWake = () => {
   const a = 1;
   if (a) {
@@ -4049,7 +4049,7 @@ const ifIShouldDieBeforeIWake = () => {
   return a;
 }
 
-/* eslint empty-newlines/if-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":0}]] */
 const iPrayIPrayedToTheRightGod = () => {
   const a = 1;
   if (a) {
@@ -4061,7 +4061,7 @@ const iPrayIPrayedToTheRightGod = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/if-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":1}]] */
 const ifIShouldDieBeforeIWake = () => {
   const a = 1;
   if (a) {
@@ -4072,7 +4072,7 @@ const ifIShouldDieBeforeIWake = () => {
   return a;
 }
 
-/* eslint empty-newlines/if-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":0}]] */
 const iPrayIPrayedToTheRightGod = () => {
   const a = 1;
   if (a) {
@@ -4128,7 +4128,7 @@ ImportExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/import: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import: ["warn", [{"max":0}]] */
 import {
   useTests,
   ohNo,
@@ -4145,7 +4145,7 @@ function MyTest() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/import: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import: ["warn", [{"max":0}]] */
 import {
   useTests,
 
@@ -4289,7 +4289,7 @@ ImportDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/import-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-declaration: ["warn", [{"max":0}]] */
 import {
   useTests,
   ohNo,
@@ -4306,7 +4306,7 @@ function MyTest() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/import-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-declaration: ["warn", [{"max":0}]] */
 import {
   useTests,
 
@@ -4423,7 +4423,7 @@ ImportExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/import-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-expression: ["warn", [{"max":0}]] */
 function MyTest() {
   import(
   'groovyModule'
@@ -4434,7 +4434,7 @@ function MyTest() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/import-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-expression: ["warn", [{"max":0}]] */
 function MyTest() {
   import(
 
@@ -4597,14 +4597,14 @@ JSXFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
     <h1>{props.title}</h1>
   </div>
 };
 
-/* eslint empty-newlines/jsx: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":1}]] */
 function ButFragMeWhy() {
   return (
     <>
@@ -4618,7 +4618,7 @@ function ButFragMeWhy() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
 
@@ -4627,7 +4627,7 @@ const JsxMyXsj = (props) => {
   </div>
 };
 
-/* eslint empty-newlines/jsx: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":1}]] */
 function ButFragMeWhy() {
   return (
     <>
@@ -4762,7 +4762,7 @@ JSXClosingFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -4772,7 +4772,7 @@ const TooManyLines = () => {
   </div>)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -4786,7 +4786,7 @@ const TooManyLines = () => {
   </div >)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -4795,7 +4795,7 @@ const InlineSpace = () =>
   </>
   );
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>
@@ -4807,7 +4807,7 @@ const InlineSpace = () =>
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -4821,7 +4821,7 @@ const TooManyLines = () => {
   >)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -4842,7 +4842,7 @@ const TooManyLines = () => {
   >)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -4855,7 +4855,7 @@ const InlineSpace = () =>
                                                                         >
   );
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>
@@ -4933,7 +4933,7 @@ JSXClosingElement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -4943,7 +4943,7 @@ const TooManyLines = () => {
   </div>)
 };
 
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -4960,7 +4960,7 @@ const TooManyLines = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -4974,7 +4974,7 @@ const TooManyLines = () => {
   >)
 };
 
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -5037,7 +5037,7 @@ JSXClosingFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const InlineSpace = () =>
   (
   <>
@@ -5046,7 +5046,7 @@ const InlineSpace = () =>
   </>
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -5055,7 +5055,7 @@ const InlineSpace = () =>
   </>
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>
@@ -5067,7 +5067,7 @@ const InlineSpace = () =>
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const InlineSpace = () =>
   (
   <>
@@ -5078,7 +5078,7 @@ const InlineSpace = () =>
   />
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -5091,7 +5091,7 @@ const InlineSpace = () =>
                                                                         >
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>
@@ -5145,14 +5145,14 @@ JSXElement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
     <h1>{props.title}</h1>
   </div>
 };
 
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":1}]] */
 function CustomMyJsx() {
   return (
     <Custom>
@@ -5166,7 +5166,7 @@ function CustomMyJsx() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
 
@@ -5175,7 +5175,7 @@ const JsxMyXsj = (props) => {
   </div>
 };
 
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":1}]] */
 function CustomMyJsx() {
   return (
     <Custom>
@@ -5231,7 +5231,7 @@ JSXEmptyExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0}]] */
 const SticksAndStones = () => {
   return <div>
     {
@@ -5242,7 +5242,7 @@ const SticksAndStones = () => {
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":1}]] */
 const MiddleBreak = () => {
   return <div>
     {/*
@@ -5254,19 +5254,19 @@ give me a break
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
 const TrulyEmpty = () => <inside>
   {}
 </inside>;
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
 const BreakMyLine = () => {
   return <div>
     {/* No Breaks */}
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
 const BreakMyStars = () => {
   return <div>
     {   /*   With Thrice The Space   */   }
@@ -5276,7 +5276,7 @@ const BreakMyStars = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0}]] */
 const SticksAndStones = () => {
   return <div>
     {
@@ -5291,7 +5291,7 @@ const SticksAndStones = () => {
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":1}]] */
 const MiddleBreak = () => {
   return <div>
     {/*
@@ -5306,7 +5306,7 @@ give me a break
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
 const TrulyEmpty = () => <inside>
   {
 
@@ -5314,7 +5314,7 @@ const TrulyEmpty = () => <inside>
   }
 </inside>;
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
 const BreakMyLine = () => {
   return <div>
     {/*
@@ -5323,7 +5323,7 @@ const BreakMyLine = () => {
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
 const BreakMyStars = () => {
   return <div>
     {
@@ -5379,7 +5379,7 @@ JSXExpressionContainer
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0}]] */
 const Obstructionist = () => (
   <div>
     {/*
@@ -5393,7 +5393,7 @@ const Obstructionist = () => (
   </div>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":1}]] */
 const ExpressionError = () => (
   <>
     {
@@ -5404,7 +5404,7 @@ const ExpressionError = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
 const ContainerYourExpression = () => {
   return (
     <div>
@@ -5416,7 +5416,7 @@ const ContainerYourExpression = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0}]] */
 const Obstructionist = () => (
   <div>
     {/*
@@ -5434,7 +5434,7 @@ const Obstructionist = () => (
   </div>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":1}]] */
 const ExpressionError = () => (
   <>
     {
@@ -5447,7 +5447,7 @@ const ExpressionError = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
 const ContainerYourExpression = () => {
   return (
     <div>
@@ -5502,14 +5502,14 @@ JSXFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":0}]] */
 const JsxMyFragment = (props) => {
   return <>
     <h1>{props.title}</h1>
   </>
 };
 
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":1}]] */
 function Fraggin() {
   return (
     <>
@@ -5523,7 +5523,7 @@ function Fraggin() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":0}]] */
 const JsxMyFragment = (props) => {
   return <>
 
@@ -5532,7 +5532,7 @@ const JsxMyFragment = (props) => {
   </>
 };
 
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":1}]] */
 function Fraggin() {
   return (
     <>
@@ -5744,7 +5744,7 @@ JSXOpeningFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-opening: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
   div
@@ -5756,7 +5756,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <div
 
@@ -5768,7 +5768,7 @@ const DoubleTrouble = () => (
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-opening: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -5782,7 +5782,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <div
 
@@ -5860,7 +5860,7 @@ JSXOpeningElement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
   div
@@ -5872,7 +5872,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <div
 
@@ -5884,7 +5884,7 @@ const DoubleTrouble = () => (
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -5898,7 +5898,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <div
 
@@ -5953,7 +5953,7 @@ JSXOpeningFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -5970,7 +5970,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <
 
@@ -5979,7 +5979,7 @@ const DoubleTrouble = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
 const SpacingNightmareInlineSoft = () =>
   (
     <>
@@ -5993,7 +5993,7 @@ const SpacingNightmareInlineSoft = () =>
     </>
   );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const SpacingNightmareInlineHard = () =>
   (
     <>
@@ -6009,7 +6009,7 @@ const SpacingNightmareInlineHard = () =>
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -6027,7 +6027,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <
 
@@ -6037,7 +6037,7 @@ const DoubleTrouble = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
 const SpacingNightmareInlineSoft = () =>
   (
     <
@@ -6056,7 +6056,7 @@ const SpacingNightmareInlineSoft = () =>
     </>
   );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const SpacingNightmareInlineHard = () =>
   (
     <
@@ -6116,7 +6116,7 @@ JSXSpreadAttribute
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6130,7 +6130,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6140,7 +6140,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6152,7 +6152,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6166,7 +6166,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
 const spreadProps = { role: 'navigation', 'aria-label': 'main menu' };
   const NotSureWhyYouWouldWriteThis = () => (
     <nav 
@@ -6178,7 +6178,7 @@ const spreadProps = { role: 'navigation', 'aria-label': 'main menu' };
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6197,7 +6197,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6218,7 +6218,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6237,7 +6237,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -6256,7 +6256,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
 const spreadProps = { role: 'navigation', 'aria-label': 'main menu' };
   const NotSureWhyYouWouldWriteThis = () => (
     <nav 
@@ -6511,13 +6511,13 @@ LogicalExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
 const isValidUser = true;
 const hasCompletedTutorial = false;
 const hasPremiumSubscription = true;
 const canAccessFeature = (isValidUser && hasCompletedTutorial) || hasPremiumSubscription;
 
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
 const isLoggedIn = true;
 const hasAdminRole = false;
 const yoloAccessAdminPanel = isLoggedIn
@@ -6526,7 +6526,7 @@ const yoloAccessAdminPanel = isLoggedIn
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
 const isValidUser = true;
 const hasCompletedTutorial = false;
 const hasPremiumSubscription = true;
@@ -6537,7 +6537,7 @@ const canAccessFeature = (isValidUser
 
   || hasPremiumSubscription;
 
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
 const isLoggedIn = true;
 const hasAdminRole = false;
 const yoloAccessAdminPanel = isLoggedIn
@@ -6783,14 +6783,14 @@ ObjectExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/object-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":1}]] */
 const boogieObject = {
   a: 1,
 
   b: 2,
 };
 
-/* eslint empty-newlines/object-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":0}]] */
 const dynomiteObject = {
   a: 1,
   b: 2,
@@ -6799,7 +6799,7 @@ const dynomiteObject = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/object-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":1}]] */
 const boogieObject = {
   a: 1,
 
@@ -6807,7 +6807,7 @@ const boogieObject = {
   b: 2,
 };
 
-/* eslint empty-newlines/object-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":0}]] */
 const dynomiteObject = {
   a: 1,
 
@@ -6859,14 +6859,14 @@ ObjectPattern
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":1}]] */
 const {
   a,
 
   b,
 } = obj;
 
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":0}]] */
 const {
   a,
   b,
@@ -6875,7 +6875,7 @@ const {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":1}]] */
 const {
   a,
 
@@ -6883,7 +6883,7 @@ const {
   b,
 } = obj;
 
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":0}]] */
 const {
 
         a,
@@ -6941,14 +6941,14 @@ ObjectExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/object-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":1}]] */
 const boogieObject = {
   a: 1,
 
   b: 2,
 };
 
-/* eslint empty-newlines/object-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":0}]] */
 const dynomiteObject = {
   a: 1,
   b: 2,
@@ -6957,7 +6957,7 @@ const dynomiteObject = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/object-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":1}]] */
 const boogieObject = {
   a: 1,
 
@@ -6965,7 +6965,7 @@ const boogieObject = {
   b: 2,
 };
 
-/* eslint empty-newlines/object-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":0}]] */
 const dynomiteObject = {
   a: 1,
 
@@ -7017,14 +7017,14 @@ ObjectPattern
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":1}]] */
 const {
   a,
 
   b,
 } = obj;
 
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":0}]] */
 const {
   a,
   b,
@@ -7033,7 +7033,7 @@ const {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":1}]] */
 const {
   a,
 
@@ -7041,7 +7041,7 @@ const {
   b,
 } = obj;
 
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":0}]] */
 const {
 
         a,
@@ -7148,7 +7148,7 @@ Program
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
   const danceSteps = [];
@@ -7221,7 +7221,7 @@ const inMyHeadAWaltzPlays = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
   const danceSteps = [];
@@ -7502,7 +7502,7 @@ ReturnStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/return-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/return-statement: ["warn", [{"max":0}]] */
 const returnThatRoyalFern = () => {
   return ({
     that: 'is',
@@ -7514,7 +7514,7 @@ const returnThatRoyalFern = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/return-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/return-statement: ["warn", [{"max":0}]] */
 const returnThatRoyalFern = () => {
   return ({
 
@@ -7571,7 +7571,7 @@ ReturnStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/return-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/return-statement: ["warn", [{"max":0}]] */
 const returnThatRoyalFern = () => {
   return ({
     that: 'is',
@@ -7583,7 +7583,7 @@ const returnThatRoyalFern = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/return-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/return-statement: ["warn", [{"max":0}]] */
 const returnThatRoyalFern = () => {
   return ({
 
@@ -7843,7 +7843,7 @@ SwitchStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":1}]] */
 function theOldSwitcheroo() {
   switch (variable) {
     case 1:
@@ -7857,7 +7857,7 @@ function theOldSwitcheroo() {
   }
 }
 
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":0}]] */
 function switchinAndSaddleStitch() {
   switch (variable) {
     case 1:
@@ -7872,7 +7872,7 @@ function switchinAndSaddleStitch() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":1}]] */
 function theOldSwitcheroo() {
   switch (variable) {
     case 1:
@@ -7888,7 +7888,7 @@ function theOldSwitcheroo() {
   }
 }
 
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":0}]] */
 function switchinAndSaddleStitch() {
   switch (variable) {
     case 1:
@@ -7946,7 +7946,7 @@ SwitchCase
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/switch-case: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":0}]] */
 function funkySwitch(value) {
   switch (value) {
     case 1:
@@ -7963,7 +7963,7 @@ function funkySwitch(value) {
   }
 }
 
-/* eslint empty-newlines/switch-case: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":1}]] */
 function switchMeOff(value) {
   switch (value) {
     case 1:
@@ -7986,7 +7986,7 @@ function switchMeOff(value) {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/switch-case: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":0}]] */
 function funkySwitch(value) {
   switch (value) {
     case 1:
@@ -8006,7 +8006,7 @@ function funkySwitch(value) {
   }
 }
 
-/* eslint empty-newlines/switch-case: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":1}]] */
 function switchMeOff(value) {
   switch (value) {
     case 1:
@@ -8073,7 +8073,7 @@ SwitchStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":1}]] */
 function theOldSwitcheroo() {
   switch (variable) {
     case 1:
@@ -8087,7 +8087,7 @@ function theOldSwitcheroo() {
   }
 }
 
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":0}]] */
 function switchinAndSaddleStitch() {
   switch (variable) {
     case 1:
@@ -8102,7 +8102,7 @@ function switchinAndSaddleStitch() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":1}]] */
 function theOldSwitcheroo() {
   switch (variable) {
     case 1:
@@ -8118,7 +8118,7 @@ function theOldSwitcheroo() {
   }
 }
 
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":0}]] */
 function switchinAndSaddleStitch() {
   switch (variable) {
     case 1:
@@ -8335,7 +8335,7 @@ ConditionalExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":1}]] */
 function conditionalFunk() {
   const groovyResult = flyCondition ?
 
@@ -8345,7 +8345,7 @@ function conditionalFunk() {
   return groovyResult;
 }
 
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":0}]] */
 function righteousConditional() {
   const jamminResult = smoothCondition
     ? righteousValue1
@@ -8356,7 +8356,7 @@ function righteousConditional() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":1}]] */
 function conditionalFunk() {
   const groovyResult = flyCondition ?
 
@@ -8368,7 +8368,7 @@ function conditionalFunk() {
   return groovyResult;
 }
 
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":0}]] */
 function righteousConditional() {
   const jamminResult = smoothCondition
 
@@ -8528,7 +8528,7 @@ TryStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/try-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":1}]] */
 function tryHarder() {
   try {
     const a = 1;
@@ -8539,7 +8539,7 @@ function tryHarder() {
   }
 }
 
-/* eslint empty-newlines/try-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":0}]] */
 function catchMeIfYouCan() {
   try {
     const a = 1;
@@ -8552,7 +8552,7 @@ function catchMeIfYouCan() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/try-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":1}]] */
 function tryHarder() {
   try {
     const a = 1;
@@ -8564,7 +8564,7 @@ function tryHarder() {
   }
 }
 
-/* eslint empty-newlines/try-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":0}]] */
 function catchMeIfYouCan() {
   try {
     const a = 1;
@@ -8624,7 +8624,7 @@ TryStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/try-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":1}]] */
 function tryHarder() {
   try {
     const a = 1;
@@ -8635,7 +8635,7 @@ function tryHarder() {
   }
 }
 
-/* eslint empty-newlines/try-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":0}]] */
 function catchMeIfYouCan() {
   try {
     const a = 1;
@@ -8648,7 +8648,7 @@ function catchMeIfYouCan() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/try-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":1}]] */
 function tryHarder() {
   try {
     const a = 1;
@@ -8660,7 +8660,7 @@ function tryHarder() {
   }
 }
 
-/* eslint empty-newlines/try-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":0}]] */
 function catchMeIfYouCan() {
   try {
     const a = 1;
@@ -10259,7 +10259,7 @@ TSInterfaceDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-interface-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-interface-declaration: ["warn", [{"max":0}]] */
 interface PirateShip {
   shipName: string;
   captain: string;
@@ -10271,7 +10271,7 @@ interface PirateShip {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-interface-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-interface-declaration: ["warn", [{"max":0}]] */
 interface PirateShip {
   shipName: string;
 
@@ -10381,7 +10381,7 @@ TSInterfaceDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-interface-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-interface-declaration: ["warn", [{"max":0}]] */
 interface PirateShip {
   shipName: string;
   captain: string;
@@ -10393,7 +10393,7 @@ interface PirateShip {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-interface-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-interface-declaration: ["warn", [{"max":0}]] */
 interface PirateShip {
   shipName: string;
 
@@ -12017,24 +12017,24 @@ TSTypeAliasDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
   sex: string;
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {  age: number; } & { sex: string; }
   & { location: string; };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
 type YourType = {  age: number; } & { sex: string; } & { location: string; };
 ```
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
 
@@ -12043,14 +12043,14 @@ type GetYourType = {
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {  age: number; }
 
 
   & { sex: string; }
   & { location: string; };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
 type YourType = {  age: number; }
 
 
@@ -12105,24 +12105,24 @@ TSTypeAliasDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
   sex: string;
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {  age: number; } & { sex: string; }
   & { location: string; };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
 type YourType = {  age: number; } & { sex: string; } & { location: string; };
 ```
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
 
@@ -12131,14 +12131,14 @@ type GetYourType = {
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {  age: number; }
 
 
   & { sex: string; }
   & { location: string; };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
 type YourType = {  age: number; }
 
 
@@ -12294,14 +12294,14 @@ TSTypeLiteral
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
   sex: string;
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
 type YourType = { age: number; }
 
   & { sex: string; }
@@ -12311,7 +12311,7 @@ type YourType = { age: number; }
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
 
@@ -12320,7 +12320,7 @@ type GetYourType = {
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {
 
   age: number;
@@ -13132,7 +13132,7 @@ WhileStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/while: ["warn", [{"max":1}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1}]] */
 function bumpyLoop() {
   let i = 0;
   while (i < 5) {
@@ -13144,14 +13144,14 @@ function bumpyLoop() {
 
 }
 
-/* eslint empty-newlines/while: ["warn", [{"max":0}]] */
+/* eslint empty-lines/while: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
   console.log('dew: ' + i);
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let i = 0;
   while (i < 5) {
@@ -13164,7 +13164,7 @@ function whitespaceWobble() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/while: ["warn", [{"max":1}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1}]] */
 function bumpyLoop() {
   let i = 0;
   while (i < 5) {
@@ -13177,7 +13177,7 @@ function bumpyLoop() {
 
 }
 
-/* eslint empty-newlines/while: ["warn", [{"max":0}]] */
+/* eslint empty-lines/while: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
 
@@ -13186,7 +13186,7 @@ do {
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let i = 0;
   while (i < 5) {
@@ -13265,7 +13265,7 @@ WhileStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/while-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/while-statement: ["warn", [{"max":1}]] */
 function bumpyLoop() {
   let i = 0;
   while (i < 5) {
@@ -13277,7 +13277,7 @@ function bumpyLoop() {
 
 }
 
-/* eslint empty-newlines/while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let i = 0;
   while (i < 5) {
@@ -13290,7 +13290,7 @@ function whitespaceWobble() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/while-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/while-statement: ["warn", [{"max":1}]] */
 function bumpyLoop() {
   let i = 0;
   while (i < 5) {
@@ -13303,7 +13303,7 @@ function bumpyLoop() {
 
 }
 
-/* eslint empty-newlines/while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let i = 0;
   while (i < 5) {

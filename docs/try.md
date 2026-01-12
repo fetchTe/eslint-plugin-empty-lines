@@ -21,7 +21,7 @@ TryStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/try-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":1}]] */
 function tryHarder() {
   try {
     const a = 1;
@@ -32,7 +32,7 @@ function tryHarder() {
   }
 }
 
-/* eslint empty-newlines/try-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":0}]] */
 function catchMeIfYouCan() {
   try {
     const a = 1;
@@ -45,7 +45,7 @@ function catchMeIfYouCan() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/try-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":1}]] */
 function tryHarder() {
   try {
     const a = 1;
@@ -57,7 +57,7 @@ function tryHarder() {
   }
 }
 
-/* eslint empty-newlines/try-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/try-statement: ["warn", [{"max":0}]] */
 function catchMeIfYouCan() {
   try {
     const a = 1;

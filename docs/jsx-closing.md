@@ -20,7 +20,7 @@ JSXClosingFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -30,7 +30,7 @@ const TooManyLines = () => {
   </div>)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -44,7 +44,7 @@ const TooManyLines = () => {
   </div >)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -53,7 +53,7 @@ const InlineSpace = () =>
   </>
   );
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>
@@ -65,7 +65,7 @@ const InlineSpace = () =>
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -79,7 +79,7 @@ const TooManyLines = () => {
   >)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -100,7 +100,7 @@ const TooManyLines = () => {
   >)
 };
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -113,7 +113,7 @@ const InlineSpace = () =>
                                                                         >
   );
 
-/* eslint empty-newlines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>

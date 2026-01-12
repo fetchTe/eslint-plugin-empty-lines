@@ -21,7 +21,7 @@ ArrowFunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":0}]] */
 function harem(
   baron,
   karen
@@ -30,7 +30,7 @@ function harem(
   return a;
 }
 
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":1}]] */
 const heron = (
   baron,
 
@@ -43,7 +43,7 @@ const heron = (
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":0}]] */
 function harem(
   baron,
 
@@ -53,7 +53,7 @@ function harem(
   return a;
 }
 
-/* eslint empty-newlines/function-parameters: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-parameters: ["warn", [{"max":1}]] */
 const heron = (
   baron,
 

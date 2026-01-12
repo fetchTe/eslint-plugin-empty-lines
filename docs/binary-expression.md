@@ -69,28 +69,28 @@ BinaryExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0}]] */
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
   (xor ^ 0b1010)
       >>> shift
 
       || butMaybe;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":1}]] */
 const radicalBinary = (isVariable = 1) => isVariable
 
         > 3 ? 1
 
         + isVariable : isVariable;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
 const tooTrue = (t = 0) => {
 
   return !!(((t + 1) << 2) ^ ((t - 1) >> 2) ^ ((t * 2) | 4)
       ^ ((t / 2) & 4));
 };
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
 const negativeNotNancy = (n = 0) => {
   return ~(((n|0x1F)<<2)^((n&0xFF)>>1)^((n^0xF)|0x1F)^(n>>>2))+1;
 };
@@ -98,7 +98,7 @@ const negativeNotNancy = (n = 0) => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0}]] */
 const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
   (xor ^ 0b1010)
 
@@ -106,7 +106,7 @@ const funkyMaths = (xor = 6, shift = 2, butMaybe = 9) =>
 
       || butMaybe;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":1}]] */
 const radicalBinary = (isVariable = 1) => isVariable
 
 
@@ -115,7 +115,7 @@ const radicalBinary = (isVariable = 1) => isVariable
 
         + isVariable : isVariable;
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":0,"inline":" "}]] */
 const tooTrue = (t = 0) => {
 
   return !!(((t + 1) << 2)
@@ -126,7 +126,7 @@ const tooTrue = (t = 0) => {
       ^ ((t / 2) & 4));
 };
 
-/* eslint empty-newlines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/binary-expression: ["warn", [{"max":-1,"inline":""}]] */
 const negativeNotNancy = (n = 0) => {
   return ~(
       ((n | 0x1F)

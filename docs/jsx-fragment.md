@@ -19,14 +19,14 @@ JSXFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":0}]] */
 const JsxMyFragment = (props) => {
   return <>
     <h1>{props.title}</h1>
   </>
 };
 
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":1}]] */
 function Fraggin() {
   return (
     <>
@@ -40,7 +40,7 @@ function Fraggin() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":0}]] */
 const JsxMyFragment = (props) => {
   return <>
 
@@ -49,7 +49,7 @@ const JsxMyFragment = (props) => {
   </>
 };
 
-/* eslint empty-newlines/jsx-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-fragment: ["warn", [{"max":1}]] */
 function Fraggin() {
   return (
     <>

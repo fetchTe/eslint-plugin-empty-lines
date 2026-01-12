@@ -21,7 +21,7 @@ FunctionDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":0}]] */
 // FunctionDeclaration targets the entire Declaration
 // unlike the /function rule which only targets the BlockStatement
 function iNotOk(yo, joe) {
@@ -30,7 +30,7 @@ function iNotOk(yo, joe) {
     joe].join(' ') : yo;
 }
 
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":1}]] */
 function* moneyPrinter(max = 1 / 0) {
 
     for (let i = 1; i <= max; i++) {
@@ -44,7 +44,7 @@ function* moneyPrinter(max = 1 / 0) {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":0}]] */
 // FunctionDeclaration targets the entire Declaration
 // unlike the /function rule which only targets the BlockStatement
 function iNotOk(yo, joe) {
@@ -55,7 +55,7 @@ function iNotOk(yo, joe) {
     joe].join(' ') : yo;
 }
 
-/* eslint empty-newlines/function-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-declaration: ["warn", [{"max":1}]] */
 function* moneyPrinter(max = 1 / 0) {
 
     for (let i = 1; i <= max; i++) {

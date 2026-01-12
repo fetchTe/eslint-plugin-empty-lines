@@ -19,7 +19,7 @@ JSXClosingElement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -29,7 +29,7 @@ const TooManyLines = () => {
   </div>)
 };
 
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 
@@ -46,7 +46,7 @@ const TooManyLines = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":""}]] */
 const TooManyLines = () => {
   return (<div>
 
@@ -60,7 +60,7 @@ const TooManyLines = () => {
   >)
 };
 
-/* eslint empty-newlines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/jsx-closing-element: ["warn", [{"max":-1,"inline":true}]] */
 const TooManyLines = () => {
   return (<div
 

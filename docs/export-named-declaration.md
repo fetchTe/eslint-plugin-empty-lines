@@ -21,7 +21,7 @@ ExportNamedDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":0}]] */
 var a = 1;
   let foo = 2;
   const bar = 3;
@@ -37,7 +37,7 @@ var a = 1;
     bar
   };
 
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":1}]] */
 var you = 1;
   var foo = 2;
 
@@ -51,7 +51,7 @@ var you = 1;
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":0}]] */
 var a = 1;
   let foo = 2;
   const bar = 3;
@@ -74,7 +74,7 @@ var a = 1;
     bar
   };
 
-/* eslint empty-newlines/export-named-declaration: ["warn", [{"max":1}]] */
+/* eslint empty-lines/export-named-declaration: ["warn", [{"max":1}]] */
 var you = 1;
   var foo = 2;
 

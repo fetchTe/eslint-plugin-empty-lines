@@ -21,7 +21,7 @@ ArrayExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
   'fission',
@@ -36,7 +36,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":1}]] */
 const nestedArray = [
   1,
 
@@ -49,7 +49,7 @@ const nestedArray = [
   3,
 ];
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun', 'moon', 'stars'],
   describe: ([
@@ -63,7 +63,7 @@ const celestialBody = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0}]] */
 const topTierArray = (trinity = [
   'primal',
 
@@ -79,7 +79,7 @@ const topTierArray = (trinity = [
   return {rapture, ragnarok, armageddon};
 };
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":1}]] */
 const nestedArray = [
   1,
 
@@ -94,7 +94,7 @@ const nestedArray = [
   3,
 ];
 
-/* eslint empty-newlines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
+/* eslint empty-lines/array-expression: ["warn", [{"max":0,"inline":" "}]] */
 const celestialBody = {
   orbit: ['sun',
 

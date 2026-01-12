@@ -23,7 +23,7 @@ ArrowFunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function: ["warn", [{"max":1}]] */
 function funkyFunction() {
   const groovyVar = 1;
   const radArray = [
@@ -35,7 +35,7 @@ function funkyFunction() {
   return groovyVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0}]] */
 function righteousFunk() {
   let jamminVar = 1;
   for (let i = 0; i < 10; i++) {
@@ -48,7 +48,7 @@ function righteousFunk() {
   return jamminVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
 // you should not do this, but you can
 const sillyPad = (val = '', pad = 0) => {
   const res = String(val).padEnd(pad, ' ');
@@ -59,7 +59,7 @@ const sillyPad = (val = '', pad = 0) => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function: ["warn", [{"max":1}]] */
 function funkyFunction() {
   const groovyVar = 1;
   const radArray = [
@@ -73,7 +73,7 @@ function funkyFunction() {
   return groovyVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0}]] */
 function righteousFunk() {
   let jamminVar = 1;
 
@@ -94,7 +94,7 @@ function righteousFunk() {
   return jamminVar;
 }
 
-/* eslint empty-newlines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
+/* eslint empty-lines/function: ["warn", [{"max":0,"inline":"\n  // yo, tom, clean up your damn code\n  "}]] */
 // you should not do this, but you can
 const sillyPad = (val = '', pad = 0) => {
   const res = String(val).padEnd(pad, ' ');

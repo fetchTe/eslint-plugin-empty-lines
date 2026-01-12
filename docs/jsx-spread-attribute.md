@@ -19,7 +19,7 @@ JSXSpreadAttribute
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -33,7 +33,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -43,7 +43,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -55,7 +55,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -69,7 +69,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
 const spreadProps = { role: 'navigation', 'aria-label': 'main menu' };
   const NotSureWhyYouWouldWriteThis = () => (
     <nav 
@@ -81,7 +81,7 @@ const spreadProps = { role: 'navigation', 'aria-label': 'main menu' };
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -100,7 +100,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -121,7 +121,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":1,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -140,7 +140,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":2,"inline":""}]] */
 const handlers = { onClick: handleClick, onMouseOver: handleHover };
   const ButtonMyButton = () => (
     <button
@@ -159,7 +159,7 @@ const handlers = { onClick: handleClick, onMouseOver: handleHover };
     </button>
   );
 
-/* eslint empty-newlines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-spread-attribute: ["warn", [{"max":0,"inline":true}]] */
 const spreadProps = { role: 'navigation', 'aria-label': 'main menu' };
   const NotSureWhyYouWouldWriteThis = () => (
     <nav 

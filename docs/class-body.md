@@ -19,7 +19,7 @@ ClassBody
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/class-body: ["warn", [{"max":0}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":0}]] */
 class WinnieThePooh {
   constructor() {
     this.name = 'pooh';
@@ -30,7 +30,7 @@ class WinnieThePooh {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 class WinnieTheWho {
 
   constructor() {
@@ -51,7 +51,7 @@ class WinnieTheWho {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
 const WinnieTheFoo = class NamedWinnieTheFoo {
 
   constructor() {
@@ -75,7 +75,7 @@ const WinnieTheFoo = class NamedWinnieTheFoo {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/class-body: ["warn", [{"max":0}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":0}]] */
 class WinnieThePooh {
 
 
@@ -94,7 +94,7 @@ class WinnieThePooh {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 class WinnieTheWho {
 
 
@@ -121,7 +121,7 @@ class WinnieTheWho {
   }
 }
 
-/* eslint empty-newlines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/class-body: ["warn", [{"max":1,"whiteSpaceIsEmpty":false}]] */
 const WinnieTheFoo = class NamedWinnieTheFoo {
 
 

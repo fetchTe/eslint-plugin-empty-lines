@@ -21,7 +21,7 @@ ForOfStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/for: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     // 6flags 4ev3r
@@ -31,7 +31,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
     for (const loopDeLoop of rollerCoaster[i]) {
@@ -42,7 +42,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {
@@ -63,7 +63,7 @@ const forLoopMyLoopReverse = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/for: ["warn", [{"max":0}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0}]] */
 const forLoopMyForLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -76,7 +76,7 @@ const forLoopMyForLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/for: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const forLoopMyLoop = () => {
   for (let i = 0; i < [ ['a'], ['b'], ['c'] ].length; i++) {
 
@@ -90,7 +90,7 @@ const forLoopMyLoop = () => {
   }
 };
 
-/* eslint empty-newlines/for: ["warn", [{"max":1}]] */
+/* eslint empty-lines/for: ["warn", [{"max":1}]] */
 const forLoopMyLoopReverse = () => {
   const rollerCoaster = [ [ ['a'] ], [ ['b'] ], [ ['c'] ] ];
   for (const item of rollerCoaster) {

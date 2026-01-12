@@ -19,7 +19,7 @@ JSXClosingFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const InlineSpace = () =>
   (
   <>
@@ -28,7 +28,7 @@ const InlineSpace = () =>
   </>
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -37,7 +37,7 @@ const InlineSpace = () =>
   </>
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>
@@ -49,7 +49,7 @@ const InlineSpace = () =>
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const InlineSpace = () =>
   (
   <>
@@ -60,7 +60,7 @@ const InlineSpace = () =>
   />
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":true}]] */
 const InlineSpace = () =>
   (
   <>
@@ -73,7 +73,7 @@ const InlineSpace = () =>
                                                                         >
   );
 
-/* eslint empty-newlines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
+/* eslint empty-lines/jsx-closing-fragment: ["warn", [{"max":-1,"inline":"","whiteSpaceIsEmpty":false}]] */
 const InlineSpace = () =>
   (
   <>

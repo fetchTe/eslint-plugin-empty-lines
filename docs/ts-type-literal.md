@@ -19,14 +19,14 @@ TSTypeLiteral
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
   sex: string;
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
 type YourType = { age: number; }
 
   & { sex: string; }
@@ -36,7 +36,7 @@ type YourType = { age: number; }
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
 
@@ -45,7 +45,7 @@ type GetYourType = {
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-literal: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {
 
   age: number;

@@ -19,7 +19,7 @@ SwitchCase
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/switch-case: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":0}]] */
 function funkySwitch(value) {
   switch (value) {
     case 1:
@@ -36,7 +36,7 @@ function funkySwitch(value) {
   }
 }
 
-/* eslint empty-newlines/switch-case: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":1}]] */
 function switchMeOff(value) {
   switch (value) {
     case 1:
@@ -59,7 +59,7 @@ function switchMeOff(value) {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/switch-case: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":0}]] */
 function funkySwitch(value) {
   switch (value) {
     case 1:
@@ -79,7 +79,7 @@ function funkySwitch(value) {
   }
 }
 
-/* eslint empty-newlines/switch-case: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-case: ["warn", [{"max":1}]] */
 function switchMeOff(value) {
   switch (value) {
     case 1:

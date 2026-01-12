@@ -19,7 +19,7 @@ Program
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
   const danceSteps = [];
@@ -92,7 +92,7 @@ const inMyHeadAWaltzPlays = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/program: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const inMyHeadAWaltzPlays = () => {
   const tune = new TestThatTune();
   const danceSteps = [];

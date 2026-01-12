@@ -19,7 +19,7 @@ ArrowFunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0}]] */
 // ArrowFunctionExpression targets the entire expression
   // unlike the /function rule which only targets the BlockStatement
   const arrow = () => ([
@@ -28,14 +28,14 @@ ArrowFunctionExpression
     3
   ]);
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":1}]] */
 const arrow = () => {
   const pharaoh = 1;
 
   return pharaoh;
 }
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const marrow = () => {
   const arrow = 1;
   return arrow;
@@ -44,7 +44,7 @@ const marrow = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0}]] */
 // ArrowFunctionExpression targets the entire expression
   // unlike the /function rule which only targets the BlockStatement
   const arrow = () => ([
@@ -56,7 +56,7 @@ const marrow = () => {
     3
   ]);
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":1}]] */
 const arrow = () => {
   const pharaoh = 1;
 
@@ -64,7 +64,7 @@ const arrow = () => {
   return pharaoh;
 }
 
-/* eslint empty-newlines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/arrow-function-expression: ["warn", [{"max":0,"whiteSpaceIsEmpty":true}]] */
 const marrow = () => {
   const arrow = 1;
   

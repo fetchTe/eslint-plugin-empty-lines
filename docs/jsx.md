@@ -22,14 +22,14 @@ JSXFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
     <h1>{props.title}</h1>
   </div>
 };
 
-/* eslint empty-newlines/jsx: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":1}]] */
 function ButFragMeWhy() {
   return (
     <>
@@ -43,7 +43,7 @@ function ButFragMeWhy() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
 
@@ -52,7 +52,7 @@ const JsxMyXsj = (props) => {
   </div>
 };
 
-/* eslint empty-newlines/jsx: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx: ["warn", [{"max":1}]] */
 function ButFragMeWhy() {
   return (
     <>

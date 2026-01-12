@@ -21,7 +21,7 @@ ReturnStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/return-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/return-statement: ["warn", [{"max":0}]] */
 const returnThatRoyalFern = () => {
   return ({
     that: 'is',
@@ -33,7 +33,7 @@ const returnThatRoyalFern = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/return-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/return-statement: ["warn", [{"max":0}]] */
 const returnThatRoyalFern = () => {
   return ({
 

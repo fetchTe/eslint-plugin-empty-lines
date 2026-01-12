@@ -19,14 +19,14 @@ DoWhileStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
   console.log('dew: ' + i);
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1}]] */
 const clap = () => {
 
   let x = 10;
@@ -49,7 +49,7 @@ const clap = () => {
 
 }
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let doYo = 0;
   do {
@@ -63,7 +63,7 @@ function whitespaceWobble() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
 
@@ -72,7 +72,7 @@ do {
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1}]] */
 const clap = () => {
 
   let x = 10;
@@ -96,7 +96,7 @@ const clap = () => {
 
 }
 
-/* eslint empty-newlines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/do-while-statement: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let doYo = 0;
   do {

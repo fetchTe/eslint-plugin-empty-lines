@@ -21,7 +21,7 @@ ConditionalExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":1}]] */
 function conditionalFunk() {
   const groovyResult = flyCondition ?
 
@@ -31,7 +31,7 @@ function conditionalFunk() {
   return groovyResult;
 }
 
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":0}]] */
 function righteousConditional() {
   const jamminResult = smoothCondition
     ? righteousValue1
@@ -42,7 +42,7 @@ function righteousConditional() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":1}]] */
 function conditionalFunk() {
   const groovyResult = flyCondition ?
 
@@ -54,7 +54,7 @@ function conditionalFunk() {
   return groovyResult;
 }
 
-/* eslint empty-newlines/conditional-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/conditional-expression: ["warn", [{"max":0}]] */
 function righteousConditional() {
   const jamminResult = smoothCondition
 

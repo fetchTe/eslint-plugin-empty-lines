@@ -19,20 +19,20 @@ CallExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0}]] */
 const tofu = (i) => i + '. so kool.';
   tofu(
     'this is a call expression'
   );
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":1}]] */
 const words = ['hello', 'world'];
   const expressionInOneCall = words.map(word => (
     word.split('').reverse().join('')
 
   ));
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0,"inline":true}]] */
 const addin = (a, b) => a + b;
 
 const sumin = addin(5, 3);
@@ -40,7 +40,7 @@ const sumin = addin(5, 3);
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0}]] */
 const tofu = (i) => i + '. so kool.';
   tofu(
 
@@ -48,7 +48,7 @@ const tofu = (i) => i + '. so kool.';
 
   );
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":1}]] */
 const words = ['hello', 'world'];
   const expressionInOneCall = words.map(word => (
     word.split('').reverse().join('')
@@ -56,7 +56,7 @@ const words = ['hello', 'world'];
 
   ));
 
-/* eslint empty-newlines/call-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/call-expression: ["warn", [{"max":0,"inline":true}]] */
 const addin = (a, b) => a + b;
 
 const sumin = addin(5,

@@ -21,14 +21,14 @@ ObjectPattern
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":1}]] */
 const {
   a,
 
   b,
 } = obj;
 
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":0}]] */
 const {
   a,
   b,
@@ -37,7 +37,7 @@ const {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":1}]] */
 const {
   a,
 
@@ -45,7 +45,7 @@ const {
   b,
 } = obj;
 
-/* eslint empty-newlines/object-pattern: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-pattern: ["warn", [{"max":0}]] */
 const {
 
         a,

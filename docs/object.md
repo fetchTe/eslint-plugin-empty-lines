@@ -21,14 +21,14 @@ ObjectExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/object-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":1}]] */
 const boogieObject = {
   a: 1,
 
   b: 2,
 };
 
-/* eslint empty-newlines/object-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":0}]] */
 const dynomiteObject = {
   a: 1,
   b: 2,
@@ -37,7 +37,7 @@ const dynomiteObject = {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/object-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":1}]] */
 const boogieObject = {
   a: 1,
 
@@ -45,7 +45,7 @@ const boogieObject = {
   b: 2,
 };
 
-/* eslint empty-newlines/object-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/object-expression: ["warn", [{"max":0}]] */
 const dynomiteObject = {
   a: 1,
 

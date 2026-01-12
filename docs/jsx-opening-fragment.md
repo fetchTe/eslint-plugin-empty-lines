@@ -19,7 +19,7 @@ JSXOpeningFragment
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -36,7 +36,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <
 
@@ -45,7 +45,7 @@ const DoubleTrouble = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
 const SpacingNightmareInlineSoft = () =>
   (
     <>
@@ -59,7 +59,7 @@ const SpacingNightmareInlineSoft = () =>
     </>
   );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const SpacingNightmareInlineHard = () =>
   (
     <>
@@ -75,7 +75,7 @@ const SpacingNightmareInlineHard = () =>
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -93,7 +93,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <
 
@@ -103,7 +103,7 @@ const DoubleTrouble = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":0,"inline":""}]] */
 const SpacingNightmareInlineSoft = () =>
   (
     <
@@ -122,7 +122,7 @@ const SpacingNightmareInlineSoft = () =>
     </>
   );
 
-/* eslint empty-newlines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
+/* eslint empty-lines/jsx-opening-fragment: ["warn", [{"max":-1,"inline":""}]] */
 const SpacingNightmareInlineHard = () =>
   (
     <

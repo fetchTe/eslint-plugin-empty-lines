@@ -21,7 +21,7 @@ ImportDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/import-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-declaration: ["warn", [{"max":0}]] */
 import {
   useTests,
   ohNo,
@@ -38,7 +38,7 @@ function MyTest() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/import-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-declaration: ["warn", [{"max":0}]] */
 import {
   useTests,
 

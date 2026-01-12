@@ -19,7 +19,7 @@ JSXOpeningElement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
   div
@@ -31,7 +31,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <div
 
@@ -43,7 +43,7 @@ const DoubleTrouble = () => (
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":0}]] */
 const OneExtraLine = () => (
   <
 
@@ -57,7 +57,7 @@ const OneExtraLine = () => (
   >
 );
 
-/* eslint empty-newlines/jsx-opening-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-opening-element: ["warn", [{"max":1}]] */
 const DoubleTrouble = () => (
   <div
 

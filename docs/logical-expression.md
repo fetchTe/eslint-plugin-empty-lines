@@ -21,13 +21,13 @@ LogicalExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
 const isValidUser = true;
 const hasCompletedTutorial = false;
 const hasPremiumSubscription = true;
 const canAccessFeature = (isValidUser && hasCompletedTutorial) || hasPremiumSubscription;
 
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
 const isLoggedIn = true;
 const hasAdminRole = false;
 const yoloAccessAdminPanel = isLoggedIn
@@ -36,7 +36,7 @@ const yoloAccessAdminPanel = isLoggedIn
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":0,"inline":true}]] */
 const isValidUser = true;
 const hasCompletedTutorial = false;
 const hasPremiumSubscription = true;
@@ -47,7 +47,7 @@ const canAccessFeature = (isValidUser
 
   || hasPremiumSubscription;
 
-/* eslint empty-newlines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
+/* eslint empty-lines/logical-expression: ["warn", [{"max":1,"inline":true}]] */
 const isLoggedIn = true;
 const hasAdminRole = false;
 const yoloAccessAdminPanel = isLoggedIn

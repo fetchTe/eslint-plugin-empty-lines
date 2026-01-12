@@ -21,7 +21,7 @@ IfStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/if-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":1}]] */
 const ifIShouldDieBeforeIWake = () => {
   const a = 1;
   if (a) {
@@ -31,7 +31,7 @@ const ifIShouldDieBeforeIWake = () => {
   return a;
 }
 
-/* eslint empty-newlines/if-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":0}]] */
 const iPrayIPrayedToTheRightGod = () => {
   const a = 1;
   if (a) {
@@ -43,7 +43,7 @@ const iPrayIPrayedToTheRightGod = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/if-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":1}]] */
 const ifIShouldDieBeforeIWake = () => {
   const a = 1;
   if (a) {
@@ -54,7 +54,7 @@ const ifIShouldDieBeforeIWake = () => {
   return a;
 }
 
-/* eslint empty-newlines/if-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/if-statement: ["warn", [{"max":0}]] */
 const iPrayIPrayedToTheRightGod = () => {
   const a = 1;
   if (a) {

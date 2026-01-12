@@ -19,14 +19,14 @@ JSXElement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
     <h1>{props.title}</h1>
   </div>
 };
 
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":1}]] */
 function CustomMyJsx() {
   return (
     <Custom>
@@ -40,7 +40,7 @@ function CustomMyJsx() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":0}]] */
 const JsxMyXsj = (props) => {
   return <div>
 
@@ -49,7 +49,7 @@ const JsxMyXsj = (props) => {
   </div>
 };
 
-/* eslint empty-newlines/jsx-element: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-element: ["warn", [{"max":1}]] */
 function CustomMyJsx() {
   return (
     <Custom>

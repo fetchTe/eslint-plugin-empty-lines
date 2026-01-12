@@ -21,24 +21,24 @@ TSTypeAliasDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
   sex: string;
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {  age: number; } & { sex: string; }
   & { location: string; };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
 type YourType = {  age: number; } & { sex: string; } & { location: string; };
 ```
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0}]] */
 type GetYourType = {
   age: number;
 
@@ -47,14 +47,14 @@ type GetYourType = {
   location: string;
 };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":0,"inline":true}]] */
 type YourType = {  age: number; }
 
 
   & { sex: string; }
   & { location: string; };
 
-/* eslint empty-newlines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
+/* eslint empty-lines/ts-type-alias-declaration: ["warn", [{"max":-1,"inline":true}]] */
 type YourType = {  age: number; }
 
 

@@ -19,7 +19,7 @@ JSXEmptyExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0}]] */
 const SticksAndStones = () => {
   return <div>
     {
@@ -30,7 +30,7 @@ const SticksAndStones = () => {
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":1}]] */
 const MiddleBreak = () => {
   return <div>
     {/*
@@ -42,19 +42,19 @@ give me a break
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
 const TrulyEmpty = () => <inside>
   {}
 </inside>;
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
 const BreakMyLine = () => {
   return <div>
     {/* No Breaks */}
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
 const BreakMyStars = () => {
   return <div>
     {   /*   With Thrice The Space   */   }
@@ -64,7 +64,7 @@ const BreakMyStars = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0}]] */
 const SticksAndStones = () => {
   return <div>
     {
@@ -79,7 +79,7 @@ const SticksAndStones = () => {
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":1}]] */
 const MiddleBreak = () => {
   return <div>
     {/*
@@ -94,7 +94,7 @@ give me a break
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":""}]] */
 const TrulyEmpty = () => <inside>
   {
 
@@ -102,7 +102,7 @@ const TrulyEmpty = () => <inside>
   }
 </inside>;
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":true}]] */
 const BreakMyLine = () => {
   return <div>
     {/*
@@ -111,7 +111,7 @@ const BreakMyLine = () => {
   </div>;
 }
 
-/* eslint empty-newlines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
+/* eslint empty-lines/jsx-empty-expression: ["warn", [{"max":0,"inline":"   "}]] */
 const BreakMyStars = () => {
   return <div>
     {

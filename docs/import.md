@@ -20,7 +20,7 @@ ImportExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/import: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import: ["warn", [{"max":0}]] */
 import {
   useTests,
   ohNo,
@@ -37,7 +37,7 @@ function MyTest() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/import: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import: ["warn", [{"max":0}]] */
 import {
   useTests,
 

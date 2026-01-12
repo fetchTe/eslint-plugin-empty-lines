@@ -21,7 +21,7 @@ ImportExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/import-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-expression: ["warn", [{"max":0}]] */
 function MyTest() {
   import(
   'groovyModule'
@@ -32,7 +32,7 @@ function MyTest() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/import-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/import-expression: ["warn", [{"max":0}]] */
 function MyTest() {
   import(
 

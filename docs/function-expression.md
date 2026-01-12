@@ -21,14 +21,14 @@ FunctionExpression
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":0}]] */
 const factorial = function computeFactorial(n) {
   if (n <= 1)
       return 1;
   return n * computeFactorial(n - 1);
 };
 
-/* eslint empty-newlines/function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":1}]] */
 (function() {
 
   const message = "Im IIFE about this function";
@@ -40,7 +40,7 @@ const factorial = function computeFactorial(n) {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/function-expression: ["warn", [{"max":0}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":0}]] */
 const factorial = function computeFactorial(n) {
   if (n <= 1)
 
@@ -49,7 +49,7 @@ const factorial = function computeFactorial(n) {
   return n * computeFactorial(n - 1);
 };
 
-/* eslint empty-newlines/function-expression: ["warn", [{"max":1}]] */
+/* eslint empty-lines/function-expression: ["warn", [{"max":1}]] */
 (function() {
 
 

@@ -19,7 +19,7 @@ JSXExpressionContainer
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0}]] */
 const Obstructionist = () => (
   <div>
     {/*
@@ -33,7 +33,7 @@ const Obstructionist = () => (
   </div>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":1}]] */
 const ExpressionError = () => (
   <>
     {
@@ -44,7 +44,7 @@ const ExpressionError = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
 const ContainerYourExpression = () => {
   return (
     <div>
@@ -56,7 +56,7 @@ const ContainerYourExpression = () => {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0}]] */
 const Obstructionist = () => (
   <div>
     {/*
@@ -74,7 +74,7 @@ const Obstructionist = () => (
   </div>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":1}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":1}]] */
 const ExpressionError = () => (
   <>
     {
@@ -87,7 +87,7 @@ const ExpressionError = () => (
   </>
 );
 
-/* eslint empty-newlines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
+/* eslint empty-lines/jsx-expression-container: ["warn", [{"max":0,"inline":true}]] */
 const ContainerYourExpression = () => {
   return (
     <div>

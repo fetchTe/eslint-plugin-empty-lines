@@ -22,7 +22,7 @@ WhileStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/while: ["warn", [{"max":1}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1}]] */
 function bumpyLoop() {
   let i = 0;
   while (i < 5) {
@@ -34,14 +34,14 @@ function bumpyLoop() {
 
 }
 
-/* eslint empty-newlines/while: ["warn", [{"max":0}]] */
+/* eslint empty-lines/while: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
   console.log('dew: ' + i);
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let i = 0;
   while (i < 5) {
@@ -54,7 +54,7 @@ function whitespaceWobble() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/while: ["warn", [{"max":1}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1}]] */
 function bumpyLoop() {
   let i = 0;
   while (i < 5) {
@@ -67,7 +67,7 @@ function bumpyLoop() {
 
 }
 
-/* eslint empty-newlines/while: ["warn", [{"max":0}]] */
+/* eslint empty-lines/while: ["warn", [{"max":0}]] */
 let doThe = 0;
 do {
 
@@ -76,7 +76,7 @@ do {
   i++;
 } while (i < 5);
 
-/* eslint empty-newlines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
+/* eslint empty-lines/while: ["warn", [{"max":1,"whiteSpaceIsEmpty":true}]] */
 function whitespaceWobble() {
   let i = 0;
   while (i < 5) {

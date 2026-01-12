@@ -21,7 +21,7 @@ TSInterfaceDeclaration
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/ts-interface-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-interface-declaration: ["warn", [{"max":0}]] */
 interface PirateShip {
   shipName: string;
   captain: string;
@@ -33,7 +33,7 @@ interface PirateShip {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/ts-interface-declaration: ["warn", [{"max":0}]] */
+/* eslint empty-lines/ts-interface-declaration: ["warn", [{"max":0}]] */
 interface PirateShip {
   shipName: string;
 

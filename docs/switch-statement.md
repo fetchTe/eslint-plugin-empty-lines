@@ -21,7 +21,7 @@ SwitchStatement
 
 #### 🟢 Pass
 ```js
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":1}]] */
 function theOldSwitcheroo() {
   switch (variable) {
     case 1:
@@ -35,7 +35,7 @@ function theOldSwitcheroo() {
   }
 }
 
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":0}]] */
 function switchinAndSaddleStitch() {
   switch (variable) {
     case 1:
@@ -50,7 +50,7 @@ function switchinAndSaddleStitch() {
 
 #### 🔴 Fail
 ```js
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":1}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":1}]] */
 function theOldSwitcheroo() {
   switch (variable) {
     case 1:
@@ -66,7 +66,7 @@ function theOldSwitcheroo() {
   }
 }
 
-/* eslint empty-newlines/switch-statement: ["warn", [{"max":0}]] */
+/* eslint empty-lines/switch-statement: ["warn", [{"max":0}]] */
 function switchinAndSaddleStitch() {
   switch (variable) {
     case 1:
