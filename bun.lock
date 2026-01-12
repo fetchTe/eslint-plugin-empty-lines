@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "eslint-plugin-empty-newlines",
+      "name": "eslint-plugin-empty-lines",
       "dependencies": {
         "@typescript-eslint/utils": "8.52.0",
       },
