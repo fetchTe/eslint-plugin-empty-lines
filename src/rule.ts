@@ -19,10 +19,10 @@ import type {
 } from '@typescript-eslint/utils';
 
 
-export const MID_DEFAULT = 'tooManyEmptyLines' as const;
-export const MID_INLINE_HARD = 'tooManyEmptyLinesInlineHard' as const;
-export const MID_INLINE_SOFT = 'tooManyEmptyLinesInlineSoft' as const;
-export const MID_MIS_CONFIG = 'tooManyEmptyLinesMisconf' as const;
+export const MID_DEFAULT = 'emptyNewlines' as const;
+export const MID_INLINE_HARD = 'emptyNewlinesInlineHard' as const;
+export const MID_INLINE_SOFT = 'emptyNewlinesInlineSoft' as const;
+export const MID_MIS_CONFIG = 'emptyNewlinesMisconf' as const;
 
 type MidDefault = typeof MID_DEFAULT;
 type MidInlineHard = typeof MID_INLINE_HARD;
@@ -43,7 +43,7 @@ type EmptyLineViolation = {
   endLine: number;
   consecutiveCount: number;
 };
-export type Options = {
+type Options = {
   max: number
   whiteSpaceIsEmpty: boolean
   inline: boolean | string;
