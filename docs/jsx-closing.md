@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-closing.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-closing.ts -->
 ## `jsx-closing`
 
 #### Description

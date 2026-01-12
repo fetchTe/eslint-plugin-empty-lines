@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-ts-type-literal.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-type-literal.ts -->
 ## `ts-type-literal`
 
 #### Description

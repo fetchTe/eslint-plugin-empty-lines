@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-spread-attribute.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-spread-attribute.ts -->
 ## `jsx-spread-attribute`
 
 #### Description

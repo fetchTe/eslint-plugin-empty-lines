@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-switch-case.ts -->
+<!-- AUTO GENERATED via src/tested/rule-switch-case.ts -->
 ## `switch-case`
 
 #### Description

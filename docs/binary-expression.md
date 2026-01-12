@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-binary-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-binary-expression.ts -->
 ## `binary-expression`
 
 #### Description

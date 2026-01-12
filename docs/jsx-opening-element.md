@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-opening-element.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-opening-element.ts -->
 ## `jsx-opening-element`
 
 #### Description

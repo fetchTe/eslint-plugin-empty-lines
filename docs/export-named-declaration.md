@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-export-named-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-export-named-declaration.ts -->
 ## `export-named-declaration`
 
 #### Description

@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-array-assignment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-array-assignment.ts -->
 ## `array-assignment`
 
 > alias: [`/array-pattern`](./docs/array-pattern.md)

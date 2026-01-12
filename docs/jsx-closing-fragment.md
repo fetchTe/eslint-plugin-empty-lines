@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-closing-fragment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-closing-fragment.ts -->
 ## `jsx-closing-fragment`
 
 #### Description

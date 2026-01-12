@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-export.ts -->
+<!-- AUTO GENERATED via src/tested/rule-export.ts -->
 ## `export`
 
 #### Description

@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-logical-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-logical-expression.ts -->
 ## `logical-expression`
 
 #### Description

@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-arrow-function-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-arrow-function-expression.ts -->
 ## `arrow-function-expression`
 
 #### Description

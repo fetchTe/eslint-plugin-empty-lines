@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-ts-interface.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-interface.ts -->
 ## `ts-interface`
 
 > alias: [`/ts-interface-declaration`](./docs/ts-interface-declaration.md)

@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-while.ts -->
+<!-- AUTO GENERATED via src/tested/rule-while.ts -->
 ## `while`
 
 #### Description

@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-program.ts -->
+<!-- AUTO GENERATED via src/tested/rule-program.ts -->
 ## `program`
 
 #### Description

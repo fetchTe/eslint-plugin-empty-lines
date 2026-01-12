@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-expression-container.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-expression-container.ts -->
 ## `jsx-expression-container`
 
 #### Description

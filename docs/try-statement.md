@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-try-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-try-statement.ts -->
 ## `try-statement`
 
 > alias: [`/try`](./docs/try.md)

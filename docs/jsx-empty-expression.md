@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-empty-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-empty-expression.ts -->
 ## `jsx-empty-expression`
 
 #### Description

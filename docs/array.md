@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-array.ts -->
+<!-- AUTO GENERATED via src/tested/rule-array.ts -->
 ## `array`
 
 > alias: [`/array-expression`](./docs/array-expression.md)

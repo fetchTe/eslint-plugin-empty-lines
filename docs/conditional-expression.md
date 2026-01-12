@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-conditional-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-conditional-expression.ts -->
 ## `conditional-expression`
 
 > alias: [`/ternary`](./docs/ternary.md)

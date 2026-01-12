@@ -312,7 +312,7 @@ export type AccessorProperty = AccessorPropertyComputedName | AccessorPropertyNo
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-array.ts -->
+<!-- AUTO GENERATED via src/tested/rule-array.ts -->
 ## `array`
 
 > alias: [`/array-expression`](./docs/array-expression.md)
@@ -444,7 +444,7 @@ export interface ArrayExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-array-assignment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-array-assignment.ts -->
 ## `array-assignment`
 
 > alias: [`/array-pattern`](./docs/array-pattern.md)
@@ -572,7 +572,7 @@ export interface ArrayPattern extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-array-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-array-expression.ts -->
 ## `array-expression`
 
 > alias: [`/array`](./docs/array.md)
@@ -704,7 +704,7 @@ export interface ArrayExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-array-pattern.ts -->
+<!-- AUTO GENERATED via src/tested/rule-array-pattern.ts -->
 ## `array-pattern`
 
 > alias: [`/array-assignment`](./docs/array-assignment.md)
@@ -832,7 +832,7 @@ export interface ArrayPattern extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-arrow-function-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-arrow-function-expression.ts -->
 ## `arrow-function-expression`
 
 #### Description
@@ -1092,7 +1092,7 @@ export interface AwaitExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-binary.ts -->
+<!-- AUTO GENERATED via src/tested/rule-binary.ts -->
 ## `binary`
 
 #### Description
@@ -1290,7 +1290,7 @@ export interface LogicalExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-binary-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-binary-expression.ts -->
 ## `binary-expression`
 
 #### Description
@@ -1559,7 +1559,7 @@ export interface BreakStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-call-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-call-expression.ts -->
 ## `call-expression`
 
 #### Description
@@ -1751,7 +1751,7 @@ export interface ChainExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-class-body.ts -->
+<!-- AUTO GENERATED via src/tested/rule-class-body.ts -->
 ## `class-body`
 
 #### Description
@@ -2015,7 +2015,7 @@ export interface ClassExpression extends ClassBase
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-conditional-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-conditional-expression.ts -->
 ## `conditional-expression`
 
 > alias: [`/ternary`](./docs/ternary.md)
@@ -2259,7 +2259,7 @@ export interface Decorator extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-do-while-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-do-while-statement.ts -->
 ## `do-while-statement`
 
 #### Description
@@ -2441,7 +2441,7 @@ export interface EmptyStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-export.ts -->
+<!-- AUTO GENERATED via src/tested/rule-export.ts -->
 ## `export`
 
 #### Description
@@ -2656,7 +2656,7 @@ export interface ExportDefaultDeclaration extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-export-named-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-export-named-declaration.ts -->
 ## `export-named-declaration`
 
 #### Description
@@ -2853,7 +2853,7 @@ export interface ExpressionStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-for.ts -->
+<!-- AUTO GENERATED via src/tested/rule-for.ts -->
 ## `for`
 
 #### Description
@@ -3039,7 +3039,7 @@ export interface ForInStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-for-in-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-for-in-statement.ts -->
 ## `for-in-statement`
 
 #### Description
@@ -3167,7 +3167,7 @@ export interface ForInStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-for-of-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-for-of-statement.ts -->
 ## `for-of-statement`
 
 #### Description
@@ -3322,7 +3322,7 @@ export interface ForOfStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-for-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-for-statement.ts -->
 ## `for-statement`
 
 #### Description
@@ -3458,7 +3458,7 @@ export interface ForStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-function.ts -->
+<!-- AUTO GENERATED via src/tested/rule-function.ts -->
 ## `function`
 
 #### Description
@@ -3628,7 +3628,7 @@ export type FunctionDeclaration = FunctionDeclarationWithName | FunctionDeclarat
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-function-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-function-declaration.ts -->
 ## `function-declaration`
 
 #### Description
@@ -3712,7 +3712,7 @@ export type FunctionDeclaration = FunctionDeclarationWithName | FunctionDeclarat
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-function-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-function-expression.ts -->
 ## `function-expression`
 
 #### Description
@@ -3797,7 +3797,7 @@ export interface FunctionExpression extends FunctionBase
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-function-parameters.ts -->
+<!-- AUTO GENERATED via src/tested/rule-function-parameters.ts -->
 ## `function-parameters`
 
 #### Description
@@ -3926,7 +3926,7 @@ export interface Identifier extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-if.ts -->
+<!-- AUTO GENERATED via src/tested/rule-if.ts -->
 ## `if`
 
 > alias: [`/if-statement`](./docs/if-statement.md)
@@ -4016,7 +4016,7 @@ export interface IfStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-if-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-if-statement.ts -->
 ## `if-statement`
 
 > alias: [`/if`](./docs/if.md)
@@ -4106,7 +4106,7 @@ export interface IfStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-import.ts -->
+<!-- AUTO GENERATED via src/tested/rule-import.ts -->
 ## `import`
 
 #### Description
@@ -4266,7 +4266,7 @@ export interface ImportAttribute extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-import-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-import-declaration.ts -->
 ## `import-declaration`
 
 #### Description
@@ -4400,7 +4400,7 @@ export interface ImportDefaultSpecifier extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-import-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-import-expression.ts -->
 ## `import-expression`
 
 #### Description
@@ -4573,7 +4573,7 @@ export interface ImportSpecifier extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx.ts -->
 ## `jsx`
 
 #### Description
@@ -4740,7 +4740,7 @@ export interface JSXAttribute extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-closing.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-closing.ts -->
 ## `jsx-closing`
 
 #### Description
@@ -4912,7 +4912,7 @@ export interface JSXClosingFragment extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-closing-element.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-closing-element.ts -->
 ## `jsx-closing-element`
 
 #### Description
@@ -5016,7 +5016,7 @@ export interface JSXClosingElement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-closing-fragment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-closing-fragment.ts -->
 ## `jsx-closing-fragment`
 
 #### Description
@@ -5124,7 +5124,7 @@ export interface JSXClosingFragment extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-element.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-element.ts -->
 ## `jsx-element`
 
 #### Description
@@ -5210,7 +5210,7 @@ export interface JSXElement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-empty-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-empty-expression.ts -->
 ## `jsx-empty-expression`
 
 #### Description
@@ -5358,7 +5358,7 @@ export interface JSXEmptyExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-expression-container.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-expression-container.ts -->
 ## `jsx-expression-container`
 
 #### Description
@@ -5481,7 +5481,7 @@ export interface JSXExpressionContainer extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-fragment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-fragment.ts -->
 ## `jsx-fragment`
 
 #### Description
@@ -5722,7 +5722,7 @@ export interface JSXNamespacedName extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-opening.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-opening.ts -->
 ## `jsx-opening`
 
 #### Description
@@ -5839,7 +5839,7 @@ export interface JSXOpeningFragment extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-opening-element.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-opening-element.ts -->
 ## `jsx-opening-element`
 
 #### Description
@@ -5932,7 +5932,7 @@ export interface JSXOpeningElement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-opening-fragment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-opening-fragment.ts -->
 ## `jsx-opening-fragment`
 
 #### Description
@@ -6095,7 +6095,7 @@ export interface JSXOpeningFragment extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-jsx-spread-attribute.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-spread-attribute.ts -->
 ## `jsx-spread-attribute`
 
 #### Description
@@ -6488,7 +6488,7 @@ export type Literal = BigIntLiteral | BooleanLiteral | NullLiteral | NumberLiter
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-logical-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-logical-expression.ts -->
 ## `logical-expression`
 
 #### Description
@@ -6760,7 +6760,7 @@ export interface NewExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-object.ts -->
+<!-- AUTO GENERATED via src/tested/rule-object.ts -->
 ## `object`
 
 > alias: [`/object-expression`](./docs/object-expression.md)
@@ -6836,7 +6836,7 @@ export interface ObjectExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-object-assignment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-object-assignment.ts -->
 ## `object-assignment`
 
 > alias: [`/object-pattern`](./docs/object-pattern.md)
@@ -6918,7 +6918,7 @@ export interface ObjectPattern extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-object-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-object-expression.ts -->
 ## `object-expression`
 
 > alias: [`/object`](./docs/object.md)
@@ -6994,7 +6994,7 @@ export interface ObjectExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-object-pattern.ts -->
+<!-- AUTO GENERATED via src/tested/rule-object-pattern.ts -->
 ## `object-pattern`
 
 > alias: [`/object-assignment`](./docs/object-assignment.md)
@@ -7127,7 +7127,7 @@ export interface PrivateIdentifier extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-program.ts -->
+<!-- AUTO GENERATED via src/tested/rule-program.ts -->
 ## `program`
 
 #### Description
@@ -7479,7 +7479,7 @@ export interface RestElement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-return.ts -->
+<!-- AUTO GENERATED via src/tested/rule-return.ts -->
 ## `return`
 
 > alias: [`/return-statement`](./docs/return-statement.md)
@@ -7548,7 +7548,7 @@ export interface ReturnStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-return-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-return-statement.ts -->
 ## `return-statement`
 
 > alias: [`/return`](./docs/return.md)
@@ -7820,7 +7820,7 @@ export interface Super extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-switch.ts -->
+<!-- AUTO GENERATED via src/tested/rule-switch.ts -->
 ## `switch`
 
 > alias: [`/switch-statement`](./docs/switch-statement.md)
@@ -7925,7 +7925,7 @@ export interface SwitchStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-switch-case.ts -->
+<!-- AUTO GENERATED via src/tested/rule-switch-case.ts -->
 ## `switch-case`
 
 #### Description
@@ -8050,7 +8050,7 @@ export interface SwitchCase extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-switch-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-switch-statement.ts -->
 ## `switch-statement`
 
 > alias: [`/switch`](./docs/switch.md)
@@ -8312,7 +8312,7 @@ export interface TemplateLiteral extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-ternary.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ternary.ts -->
 ## `ternary`
 
 > alias: [`/conditional-expression`](./docs/conditional-expression.md)
@@ -8505,7 +8505,7 @@ export interface ThrowStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-try.ts -->
+<!-- AUTO GENERATED via src/tested/rule-try.ts -->
 ## `try`
 
 > alias: [`/try-statement`](./docs/try-statement.md)
@@ -8601,7 +8601,7 @@ export interface TryStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-try-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-try-statement.ts -->
 ## `try-statement`
 
 > alias: [`/try`](./docs/try.md)
@@ -10236,7 +10236,7 @@ export interface TSInstantiationExpression extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-ts-interface.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-interface.ts -->
 ## `ts-interface`
 
 > alias: [`/ts-interface-declaration`](./docs/ts-interface-declaration.md)
@@ -10358,7 +10358,7 @@ export interface TSInterfaceBody extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-ts-interface-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-interface-declaration.ts -->
 ## `ts-interface-declaration`
 
 > alias: [`/ts-interface`](./docs/ts-interface.md)
@@ -11994,7 +11994,7 @@ export interface TSTupleType extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-ts-type.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-type.ts -->
 ## `ts-type`
 
 > alias: [`/ts-type-alias-declaration`](./docs/ts-type-alias-declaration.md)
@@ -12082,7 +12082,7 @@ export interface TSTypeAliasDeclaration extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-ts-type-alias-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-type-alias-declaration.ts -->
 ## `ts-type-alias-declaration`
 
 > alias: [`/ts-type`](./docs/ts-type.md)
@@ -12273,7 +12273,7 @@ export interface TSTypeAssertion extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-ts-type-literal.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-type-literal.ts -->
 ## `ts-type-literal`
 
 #### Description
@@ -13108,7 +13108,7 @@ export type VariableDeclarator = LetOrConstOrVarDeclarator | UsingDeclarator;
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-while.ts -->
+<!-- AUTO GENERATED via src/tested/rule-while.ts -->
 ## `while`
 
 #### Description
@@ -13244,7 +13244,7 @@ export interface WhileStatement extends BaseNode
 <br/><br/><br/>
 
 
-<!-- AUTO GENERATED via src/rule-while-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-while-statement.ts -->
 ## `while-statement`
 
 #### Description

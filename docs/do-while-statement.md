@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-do-while-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-do-while-statement.ts -->
 ## `do-while-statement`
 
 #### Description

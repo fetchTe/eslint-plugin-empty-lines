@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-class-body.ts -->
+<!-- AUTO GENERATED via src/tested/rule-class-body.ts -->
 ## `class-body`
 
 #### Description

@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-for-of-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-for-of-statement.ts -->
 ## `for-of-statement`
 
 #### Description

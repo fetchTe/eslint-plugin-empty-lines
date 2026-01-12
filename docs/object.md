@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-object.ts -->
+<!-- AUTO GENERATED via src/tested/rule-object.ts -->
 ## `object`
 
 > alias: [`/object-expression`](./docs/object-expression.md)

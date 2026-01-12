@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-switch.ts -->
+<!-- AUTO GENERATED via src/tested/rule-switch.ts -->
 ## `switch`
 
 > alias: [`/switch-statement`](./docs/switch-statement.md)

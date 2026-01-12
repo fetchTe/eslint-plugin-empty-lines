@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-if.ts -->
+<!-- AUTO GENERATED via src/tested/rule-if.ts -->
 ## `if`
 
 > alias: [`/if-statement`](./docs/if-statement.md)

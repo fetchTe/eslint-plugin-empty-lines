@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-function.ts -->
+<!-- AUTO GENERATED via src/tested/rule-function.ts -->
 ## `function`
 
 #### Description

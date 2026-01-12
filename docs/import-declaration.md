@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-import-declaration.ts -->
+<!-- AUTO GENERATED via src/tested/rule-import-declaration.ts -->
 ## `import-declaration`
 
 #### Description

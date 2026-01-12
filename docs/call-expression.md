@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-call-expression.ts -->
+<!-- AUTO GENERATED via src/tested/rule-call-expression.ts -->
 ## `call-expression`
 
 #### Description

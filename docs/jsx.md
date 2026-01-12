@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx.ts -->
 ## `jsx`
 
 #### Description

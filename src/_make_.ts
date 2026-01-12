@@ -46,9 +46,11 @@ const UNTESTED_RULES = fs.readdirSync(PATH_UNTESTED)
   .filter(v => !v.includes('.test'))
   .map(v => path.join(PATH_UNTESTED, v));
 
-const TESTED_RULES = fs.readdirSync(PATH_DIR)
-  .filter(file => file.includes('rule-') && !file.includes('.test'))
-  .map(v => path.join(PATH_DIR, v));
+const PATH_TESTED_DIR = 'tested';
+const PATH_TESTED = path.join(PATH_DIR, `./${PATH_TESTED_DIR}`);
+const TESTED_RULES = fs.readdirSync(PATH_TESTED)
+  .filter(v => !v.includes('.test'))
+  .map(v => path.join(PATH_TESTED, v));
 
 const toHtmlCmt = (val: string) => `<!-- ${val} -->`;
 const toJsCmt = (val: string) => `/* ${val} */`;
@@ -209,7 +211,7 @@ ${TB}@$(MAKE) MSG="test" _init${NL}`;
 .PHONY: test_${mkRule}
 test_${mkRule}: # runs test for ${rule}
 ${TB}@$(MAKE) LEN="0" MSG="test_${mkRule}" _init
-${TB}@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/${rule}.test.ts${onErr}
+${TB}@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/${PATH_TESTED_DIR}/${rule}.test.ts${onErr}
 ${TB}@$(MAKE) LEN="0" MSG="test_${mkRule}" _done${nl(2)}`;
     makeTest += `${TB}@$(MAKE) test_${mkRule}${onErr}${NL}`;
   }
@@ -263,7 +265,7 @@ const ruleAnnotationParse = (ruleFileTxt: string): ParsedData => {
     const head = '### AST Spec Signature (typescript-eslint)';
     result.docs = docImport[1].split(',')
       .map(v => {
-        const doc = fs.readFileSync(path.join(PATH_DIR, toRuleFile(v.trim()))).toString();
+        const doc = fs.readFileSync(path.join(PATH_TESTED, toRuleFile(v.trim()))).toString();
         return [nl(2),
           head.replace('A', `${v} - A`),
           ruleFileParser(doc).docs.replace(head, '')];
@@ -432,7 +434,7 @@ const toRuleDoc = (data: Data, code: {pass: string; fail: string}, untested = fa
     ? `${NL}> alias: ${toMdLinkList(data.alias)}${NL}`
     : '');
 
-  const bsrc = `src/${untested ? 'untested/' : ''}rule-${data.id}.ts`;
+  const bsrc = `src/${untested ? 'untested/' : 'tested/'}rule-${data.id}.ts`;
   return `<!-- AUTO GENERATED via ${bsrc} -->` + tmpl;
 };
 
@@ -693,7 +695,7 @@ const regen = () => {
 
     // set after alias since typically shorter like 'array'
     doc.toc.update(id, `+ ${mdLink}${parsed.tbit}\n`, true);
-    doc.okImp += `import ${ruleConst} from './rule-${id}';\n`;
+    doc.okImp += `import ${ruleConst} from './${PATH_TESTED_DIR}/rule-${id}';\n`;
     doc.okRul += `    '${id}': ${ruleConst},\n`;
     doc.all = doc.all.replace(`](#${parsed.id})`, `](#${parsed.id}) _*_`);
   }
@@ -798,23 +800,23 @@ const theDoubleCheck = () => {
     const test = rule.replace('.ts', '.test.ts');
     if (!fs.existsSync(test)) {
       console.error(`missing test: ${test}`);
-      throw new Error('fix');
+      throw new Error('doubleCheck::fix');
     }
-    if (!INDEX.includes(`from './${path.basename(rule).replace('.ts', '')}'`)) {
+    if (!INDEX.includes(`from './${PATH_TESTED_DIR}/${path.basename(rule).replace('.ts', '')}'`)) {
       console.error(`missing index import/export: ${path.basename(rule)}`);
-      throw new Error('fix');
+      throw new Error('doubleCheck::fix');
     }
     // ensure -> createNewRule({id: 'binary', ...}),
     const rid = path.basename(rule).replace('rule-', '').replace('.ts', '');
     if (!fs.readFileSync(rule).toString().includes(`id: '${rid}'`)) {
       console.error(`bad createNewRule id: ${path.basename(rule)} -> should be: ${rid}`);
-      throw new Error('fix');
+      throw new Error('doubleCheck::fix');
     }
     // ensure export
     const exp = toJsConstCase(path.basename(rule).replace('rule-', '').replace('.ts', ''));
     if (!fs.readFileSync(rule).toString().includes(`const ${exp}`)) {
       console.error(`bad export const: ${path.basename(rule)} -> should be: ${exp}`);
-      throw new Error('fix');
+      throw new Error('doubleCheck::fix');
     }
   }
 };

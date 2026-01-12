@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-ts-type.ts -->
+<!-- AUTO GENERATED via src/tested/rule-ts-type.ts -->
 ## `ts-type`
 
 > alias: [`/ts-type-alias-declaration`](./docs/ts-type-alias-declaration.md)

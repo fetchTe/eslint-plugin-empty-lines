@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-return-statement.ts -->
+<!-- AUTO GENERATED via src/tested/rule-return-statement.ts -->
 ## `return-statement`
 
 > alias: [`/return`](./docs/return.md)

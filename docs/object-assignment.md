@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-object-assignment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-object-assignment.ts -->
 ## `object-assignment`
 
 > alias: [`/object-pattern`](./docs/object-pattern.md)

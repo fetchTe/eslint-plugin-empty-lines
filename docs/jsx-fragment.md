@@ -1,4 +1,4 @@
-<!-- AUTO GENERATED via src/rule-jsx-fragment.ts -->
+<!-- AUTO GENERATED via src/tested/rule-jsx-fragment.ts -->
 ## `jsx-fragment`
 
 #### Description
