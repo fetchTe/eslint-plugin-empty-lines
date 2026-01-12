@@ -332,8 +332,7 @@ export default [{
 
     // typescript
     "empty-lines/ts-interface":         [1, {"max": 0}],
-    "empty-lines/ts-type":              [1, {"max": 0}],
-    "empty-lines/ts-literal":           [1, {"max": 0}]
+    "empty-lines/ts-type":              [1, {"max": 0}]
   }
 }];
 ```
