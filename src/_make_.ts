@@ -196,18 +196,21 @@ const naturalSort = (a: string, b: string, modifier?: (val: string) => number) =
 const buildMakefileTests = (files: string[]) => {
   let makefile = '';
   let makeTest = `
+.ONESHELL:
 .PHONY: test
 test: ## runs all tests for all rules
 ${TB}@$(MAKE) MSG="test" _init${NL}`;
   for (const rule of files.map(v => path.basename(v).replace('.ts', '')).sort(naturalSort)) {
     const mkRule = rule.replaceAll('-', '_');
+    // a verbose eyesore, but the best method to exit properly
+    const onErr = ` || { $(MAKE) MSG="target test_${mkRule} failed..." _erro; exit 1; }`;
     makefile += `
 .PHONY: test_${mkRule}
 test_${mkRule}: # runs test for ${rule}
 ${TB}@$(MAKE) LEN="0" MSG="test_${mkRule}" _init
-${TB}@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/${rule}.test.ts
+${TB}@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/${rule}.test.ts${onErr}
 ${TB}@$(MAKE) LEN="0" MSG="test_${mkRule}" _done${nl(2)}`;
-    makeTest += `${TB}@$(MAKE) test_${mkRule}${NL}`;
+    makeTest += `${TB}@$(MAKE) test_${mkRule}${onErr}${NL}`;
   }
   makeTest += `${TB}@$(MAKE) MSG="test" _done`;
   return [makefile, makeTest];

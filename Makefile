@@ -167,7 +167,7 @@ release: ## clean, setup, build, lint, test, aok (everything but the kitchen sin
 	@$(MAKE) BAIL="1" lint_eslint || { $(MAKE) MSG="target lint_eslint failed..." _erro; exit 1; }
 	@$(MAKE) BAIL="1" lint_tsc || { $(MAKE) MSG="target lint_tsc failed..." _erro; exit 1; }
 	@# run tests (could also be run pre-lint if preferred)
-	@$(MAKE) _BPOS="test" _BOUT="$(TES)" ENV="TEST" _bun_factory || { $(MAKE) MSG="test target failed...abort" _erro; exit 1; }
+	@$(MAKE) test || { $(MAKE) MSG="test target failed...abort" _erro; exit 1; }
 	@# everythings aok -> re-build with min builds and without IS_TEST
 	@$(MAKE) MSG="release:build" SYM="--" COLOR="1;36" _init
 	@$(CMD_RM) "$(DST)" || true
@@ -353,390 +353,391 @@ regen_dry: ## update/regenerate index/makefile and makes all docs for all rules
 
 .PHONY: test_rule_array_expression
 test_rule_array_expression: # runs test for rule-array-expression
-	@$(MAKE) MSG="test_rule_array_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-expression.test.ts
-	@$(MAKE) MSG="test_rule_array_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_array_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-expression.test.ts || { $(MAKE) MSG="target test_rule_array_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_array_expression" _done
 
 
 .PHONY: test_rule_array_pattern
 test_rule_array_pattern: # runs test for rule-array-pattern
-	@$(MAKE) MSG="test_rule_array_pattern" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-pattern.test.ts
-	@$(MAKE) MSG="test_rule_array_pattern" _done
+	@$(MAKE) LEN="0" MSG="test_rule_array_pattern" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-array-pattern.test.ts || { $(MAKE) MSG="target test_rule_array_pattern failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_array_pattern" _done
 
 
 .PHONY: test_rule_arrow_function_expression
 test_rule_arrow_function_expression: # runs test for rule-arrow-function-expression
-	@$(MAKE) MSG="test_rule_arrow_function_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-arrow-function-expression.test.ts
-	@$(MAKE) MSG="test_rule_arrow_function_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_arrow_function_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-arrow-function-expression.test.ts || { $(MAKE) MSG="target test_rule_arrow_function_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_arrow_function_expression" _done
 
 
 .PHONY: test_rule_binary
 test_rule_binary: # runs test for rule-binary
-	@$(MAKE) MSG="test_rule_binary" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary.test.ts
-	@$(MAKE) MSG="test_rule_binary" _done
+	@$(MAKE) LEN="0" MSG="test_rule_binary" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary.test.ts || { $(MAKE) MSG="target test_rule_binary failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_binary" _done
 
 
 .PHONY: test_rule_binary_expression
 test_rule_binary_expression: # runs test for rule-binary-expression
-	@$(MAKE) MSG="test_rule_binary_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary-expression.test.ts
-	@$(MAKE) MSG="test_rule_binary_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_binary_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-binary-expression.test.ts || { $(MAKE) MSG="target test_rule_binary_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_binary_expression" _done
 
 
 .PHONY: test_rule_call_expression
 test_rule_call_expression: # runs test for rule-call-expression
-	@$(MAKE) MSG="test_rule_call_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-call-expression.test.ts
-	@$(MAKE) MSG="test_rule_call_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_call_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-call-expression.test.ts || { $(MAKE) MSG="target test_rule_call_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_call_expression" _done
 
 
 .PHONY: test_rule_class_body
 test_rule_class_body: # runs test for rule-class-body
-	@$(MAKE) MSG="test_rule_class_body" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-class-body.test.ts
-	@$(MAKE) MSG="test_rule_class_body" _done
+	@$(MAKE) LEN="0" MSG="test_rule_class_body" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-class-body.test.ts || { $(MAKE) MSG="target test_rule_class_body failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_class_body" _done
 
 
 .PHONY: test_rule_conditional_expression
 test_rule_conditional_expression: # runs test for rule-conditional-expression
-	@$(MAKE) MSG="test_rule_conditional_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-conditional-expression.test.ts
-	@$(MAKE) MSG="test_rule_conditional_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_conditional_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-conditional-expression.test.ts || { $(MAKE) MSG="target test_rule_conditional_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_conditional_expression" _done
 
 
 .PHONY: test_rule_do_while_statement
 test_rule_do_while_statement: # runs test for rule-do-while-statement
-	@$(MAKE) MSG="test_rule_do_while_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-do-while-statement.test.ts
-	@$(MAKE) MSG="test_rule_do_while_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_do_while_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-do-while-statement.test.ts || { $(MAKE) MSG="target test_rule_do_while_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_do_while_statement" _done
 
 
 .PHONY: test_rule_export
 test_rule_export: # runs test for rule-export
-	@$(MAKE) MSG="test_rule_export" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export.test.ts
-	@$(MAKE) MSG="test_rule_export" _done
+	@$(MAKE) LEN="0" MSG="test_rule_export" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export.test.ts || { $(MAKE) MSG="target test_rule_export failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_export" _done
 
 
 .PHONY: test_rule_export_named_declaration
 test_rule_export_named_declaration: # runs test for rule-export-named-declaration
-	@$(MAKE) MSG="test_rule_export_named_declaration" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export-named-declaration.test.ts
-	@$(MAKE) MSG="test_rule_export_named_declaration" _done
+	@$(MAKE) LEN="0" MSG="test_rule_export_named_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-export-named-declaration.test.ts || { $(MAKE) MSG="target test_rule_export_named_declaration failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_export_named_declaration" _done
 
 
 .PHONY: test_rule_for
 test_rule_for: # runs test for rule-for
-	@$(MAKE) MSG="test_rule_for" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for.test.ts
-	@$(MAKE) MSG="test_rule_for" _done
+	@$(MAKE) LEN="0" MSG="test_rule_for" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for.test.ts || { $(MAKE) MSG="target test_rule_for failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_for" _done
 
 
 .PHONY: test_rule_for_in_statement
 test_rule_for_in_statement: # runs test for rule-for-in-statement
-	@$(MAKE) MSG="test_rule_for_in_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-in-statement.test.ts
-	@$(MAKE) MSG="test_rule_for_in_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_for_in_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-in-statement.test.ts || { $(MAKE) MSG="target test_rule_for_in_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_for_in_statement" _done
 
 
 .PHONY: test_rule_for_of_statement
 test_rule_for_of_statement: # runs test for rule-for-of-statement
-	@$(MAKE) MSG="test_rule_for_of_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-of-statement.test.ts
-	@$(MAKE) MSG="test_rule_for_of_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_for_of_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-of-statement.test.ts || { $(MAKE) MSG="target test_rule_for_of_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_for_of_statement" _done
 
 
 .PHONY: test_rule_for_statement
 test_rule_for_statement: # runs test for rule-for-statement
-	@$(MAKE) MSG="test_rule_for_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-statement.test.ts
-	@$(MAKE) MSG="test_rule_for_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_for_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-for-statement.test.ts || { $(MAKE) MSG="target test_rule_for_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_for_statement" _done
 
 
 .PHONY: test_rule_function
 test_rule_function: # runs test for rule-function
-	@$(MAKE) MSG="test_rule_function" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function.test.ts
-	@$(MAKE) MSG="test_rule_function" _done
+	@$(MAKE) LEN="0" MSG="test_rule_function" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function.test.ts || { $(MAKE) MSG="target test_rule_function failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_function" _done
 
 
 .PHONY: test_rule_function_declaration
 test_rule_function_declaration: # runs test for rule-function-declaration
-	@$(MAKE) MSG="test_rule_function_declaration" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-declaration.test.ts
-	@$(MAKE) MSG="test_rule_function_declaration" _done
+	@$(MAKE) LEN="0" MSG="test_rule_function_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-declaration.test.ts || { $(MAKE) MSG="target test_rule_function_declaration failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_function_declaration" _done
 
 
 .PHONY: test_rule_function_expression
 test_rule_function_expression: # runs test for rule-function-expression
-	@$(MAKE) MSG="test_rule_function_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-expression.test.ts
-	@$(MAKE) MSG="test_rule_function_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_function_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-expression.test.ts || { $(MAKE) MSG="target test_rule_function_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_function_expression" _done
 
 
 .PHONY: test_rule_function_parameters
 test_rule_function_parameters: # runs test for rule-function-parameters
-	@$(MAKE) MSG="test_rule_function_parameters" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-parameters.test.ts
-	@$(MAKE) MSG="test_rule_function_parameters" _done
+	@$(MAKE) LEN="0" MSG="test_rule_function_parameters" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-function-parameters.test.ts || { $(MAKE) MSG="target test_rule_function_parameters failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_function_parameters" _done
 
 
 .PHONY: test_rule_if_statement
 test_rule_if_statement: # runs test for rule-if-statement
-	@$(MAKE) MSG="test_rule_if_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-if-statement.test.ts
-	@$(MAKE) MSG="test_rule_if_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_if_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-if-statement.test.ts || { $(MAKE) MSG="target test_rule_if_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_if_statement" _done
 
 
 .PHONY: test_rule_import
 test_rule_import: # runs test for rule-import
-	@$(MAKE) MSG="test_rule_import" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import.test.ts
-	@$(MAKE) MSG="test_rule_import" _done
+	@$(MAKE) LEN="0" MSG="test_rule_import" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import.test.ts || { $(MAKE) MSG="target test_rule_import failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_import" _done
 
 
 .PHONY: test_rule_import_declaration
 test_rule_import_declaration: # runs test for rule-import-declaration
-	@$(MAKE) MSG="test_rule_import_declaration" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-declaration.test.ts
-	@$(MAKE) MSG="test_rule_import_declaration" _done
+	@$(MAKE) LEN="0" MSG="test_rule_import_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-declaration.test.ts || { $(MAKE) MSG="target test_rule_import_declaration failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_import_declaration" _done
 
 
 .PHONY: test_rule_import_expression
 test_rule_import_expression: # runs test for rule-import-expression
-	@$(MAKE) MSG="test_rule_import_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-expression.test.ts
-	@$(MAKE) MSG="test_rule_import_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_import_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-import-expression.test.ts || { $(MAKE) MSG="target test_rule_import_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_import_expression" _done
 
 
 .PHONY: test_rule_jsx
 test_rule_jsx: # runs test for rule-jsx
-	@$(MAKE) MSG="test_rule_jsx" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx.test.ts
-	@$(MAKE) MSG="test_rule_jsx" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx.test.ts || { $(MAKE) MSG="target test_rule_jsx failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx" _done
 
 
 .PHONY: test_rule_jsx_closing
 test_rule_jsx_closing: # runs test for rule-jsx-closing
-	@$(MAKE) MSG="test_rule_jsx_closing" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing.test.ts
-	@$(MAKE) MSG="test_rule_jsx_closing" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_closing" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing.test.ts || { $(MAKE) MSG="target test_rule_jsx_closing failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_closing" _done
 
 
 .PHONY: test_rule_jsx_closing_element
 test_rule_jsx_closing_element: # runs test for rule-jsx-closing-element
-	@$(MAKE) MSG="test_rule_jsx_closing_element" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-element.test.ts
-	@$(MAKE) MSG="test_rule_jsx_closing_element" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_closing_element" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-element.test.ts || { $(MAKE) MSG="target test_rule_jsx_closing_element failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_closing_element" _done
 
 
 .PHONY: test_rule_jsx_closing_fragment
 test_rule_jsx_closing_fragment: # runs test for rule-jsx-closing-fragment
-	@$(MAKE) MSG="test_rule_jsx_closing_fragment" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-fragment.test.ts
-	@$(MAKE) MSG="test_rule_jsx_closing_fragment" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_closing_fragment" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-closing-fragment.test.ts || { $(MAKE) MSG="target test_rule_jsx_closing_fragment failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_closing_fragment" _done
 
 
 .PHONY: test_rule_jsx_element
 test_rule_jsx_element: # runs test for rule-jsx-element
-	@$(MAKE) MSG="test_rule_jsx_element" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-element.test.ts
-	@$(MAKE) MSG="test_rule_jsx_element" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_element" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-element.test.ts || { $(MAKE) MSG="target test_rule_jsx_element failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_element" _done
 
 
 .PHONY: test_rule_jsx_empty_expression
 test_rule_jsx_empty_expression: # runs test for rule-jsx-empty-expression
-	@$(MAKE) MSG="test_rule_jsx_empty_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-empty-expression.test.ts
-	@$(MAKE) MSG="test_rule_jsx_empty_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_empty_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-empty-expression.test.ts || { $(MAKE) MSG="target test_rule_jsx_empty_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_empty_expression" _done
 
 
 .PHONY: test_rule_jsx_expression_container
 test_rule_jsx_expression_container: # runs test for rule-jsx-expression-container
-	@$(MAKE) MSG="test_rule_jsx_expression_container" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-expression-container.test.ts
-	@$(MAKE) MSG="test_rule_jsx_expression_container" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_expression_container" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-expression-container.test.ts || { $(MAKE) MSG="target test_rule_jsx_expression_container failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_expression_container" _done
 
 
 .PHONY: test_rule_jsx_fragment
 test_rule_jsx_fragment: # runs test for rule-jsx-fragment
-	@$(MAKE) MSG="test_rule_jsx_fragment" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-fragment.test.ts
-	@$(MAKE) MSG="test_rule_jsx_fragment" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_fragment" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-fragment.test.ts || { $(MAKE) MSG="target test_rule_jsx_fragment failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_fragment" _done
 
 
 .PHONY: test_rule_jsx_opening
 test_rule_jsx_opening: # runs test for rule-jsx-opening
-	@$(MAKE) MSG="test_rule_jsx_opening" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening.test.ts
-	@$(MAKE) MSG="test_rule_jsx_opening" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_opening" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening.test.ts || { $(MAKE) MSG="target test_rule_jsx_opening failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_opening" _done
 
 
 .PHONY: test_rule_jsx_opening_element
 test_rule_jsx_opening_element: # runs test for rule-jsx-opening-element
-	@$(MAKE) MSG="test_rule_jsx_opening_element" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-element.test.ts
-	@$(MAKE) MSG="test_rule_jsx_opening_element" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_opening_element" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-element.test.ts || { $(MAKE) MSG="target test_rule_jsx_opening_element failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_opening_element" _done
 
 
 .PHONY: test_rule_jsx_opening_fragment
 test_rule_jsx_opening_fragment: # runs test for rule-jsx-opening-fragment
-	@$(MAKE) MSG="test_rule_jsx_opening_fragment" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-fragment.test.ts
-	@$(MAKE) MSG="test_rule_jsx_opening_fragment" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_opening_fragment" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-opening-fragment.test.ts || { $(MAKE) MSG="target test_rule_jsx_opening_fragment failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_opening_fragment" _done
 
 
 .PHONY: test_rule_jsx_spread_attribute
 test_rule_jsx_spread_attribute: # runs test for rule-jsx-spread-attribute
-	@$(MAKE) MSG="test_rule_jsx_spread_attribute" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-spread-attribute.test.ts
-	@$(MAKE) MSG="test_rule_jsx_spread_attribute" _done
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_spread_attribute" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-jsx-spread-attribute.test.ts || { $(MAKE) MSG="target test_rule_jsx_spread_attribute failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_jsx_spread_attribute" _done
 
 
 .PHONY: test_rule_logical_expression
 test_rule_logical_expression: # runs test for rule-logical-expression
-	@$(MAKE) MSG="test_rule_logical_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-logical-expression.test.ts
-	@$(MAKE) MSG="test_rule_logical_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_logical_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-logical-expression.test.ts || { $(MAKE) MSG="target test_rule_logical_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_logical_expression" _done
 
 
 .PHONY: test_rule_object_expression
 test_rule_object_expression: # runs test for rule-object-expression
-	@$(MAKE) MSG="test_rule_object_expression" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-expression.test.ts
-	@$(MAKE) MSG="test_rule_object_expression" _done
+	@$(MAKE) LEN="0" MSG="test_rule_object_expression" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-expression.test.ts || { $(MAKE) MSG="target test_rule_object_expression failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_object_expression" _done
 
 
 .PHONY: test_rule_object_pattern
 test_rule_object_pattern: # runs test for rule-object-pattern
-	@$(MAKE) MSG="test_rule_object_pattern" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-pattern.test.ts
-	@$(MAKE) MSG="test_rule_object_pattern" _done
+	@$(MAKE) LEN="0" MSG="test_rule_object_pattern" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-object-pattern.test.ts || { $(MAKE) MSG="target test_rule_object_pattern failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_object_pattern" _done
 
 
 .PHONY: test_rule_program
 test_rule_program: # runs test for rule-program
-	@$(MAKE) MSG="test_rule_program" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-program.test.ts
-	@$(MAKE) MSG="test_rule_program" _done
+	@$(MAKE) LEN="0" MSG="test_rule_program" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-program.test.ts || { $(MAKE) MSG="target test_rule_program failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_program" _done
 
 
 .PHONY: test_rule_return_statement
 test_rule_return_statement: # runs test for rule-return-statement
-	@$(MAKE) MSG="test_rule_return_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-return-statement.test.ts
-	@$(MAKE) MSG="test_rule_return_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_return_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-return-statement.test.ts || { $(MAKE) MSG="target test_rule_return_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_return_statement" _done
 
 
 .PHONY: test_rule_switch_case
 test_rule_switch_case: # runs test for rule-switch-case
-	@$(MAKE) MSG="test_rule_switch_case" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-case.test.ts
-	@$(MAKE) MSG="test_rule_switch_case" _done
+	@$(MAKE) LEN="0" MSG="test_rule_switch_case" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-case.test.ts || { $(MAKE) MSG="target test_rule_switch_case failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_switch_case" _done
 
 
 .PHONY: test_rule_switch_statement
 test_rule_switch_statement: # runs test for rule-switch-statement
-	@$(MAKE) MSG="test_rule_switch_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-statement.test.ts
-	@$(MAKE) MSG="test_rule_switch_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_switch_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-switch-statement.test.ts || { $(MAKE) MSG="target test_rule_switch_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_switch_statement" _done
 
 
 .PHONY: test_rule_try_statement
 test_rule_try_statement: # runs test for rule-try-statement
-	@$(MAKE) MSG="test_rule_try_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-try-statement.test.ts
-	@$(MAKE) MSG="test_rule_try_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_try_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-try-statement.test.ts || { $(MAKE) MSG="target test_rule_try_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_try_statement" _done
 
 
 .PHONY: test_rule_ts_interface_declaration
 test_rule_ts_interface_declaration: # runs test for rule-ts-interface-declaration
-	@$(MAKE) MSG="test_rule_ts_interface_declaration" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-interface-declaration.test.ts
-	@$(MAKE) MSG="test_rule_ts_interface_declaration" _done
+	@$(MAKE) LEN="0" MSG="test_rule_ts_interface_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-interface-declaration.test.ts || { $(MAKE) MSG="target test_rule_ts_interface_declaration failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_ts_interface_declaration" _done
 
 
 .PHONY: test_rule_ts_type_alias_declaration
 test_rule_ts_type_alias_declaration: # runs test for rule-ts-type-alias-declaration
-	@$(MAKE) MSG="test_rule_ts_type_alias_declaration" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-alias-declaration.test.ts
-	@$(MAKE) MSG="test_rule_ts_type_alias_declaration" _done
+	@$(MAKE) LEN="0" MSG="test_rule_ts_type_alias_declaration" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-alias-declaration.test.ts || { $(MAKE) MSG="target test_rule_ts_type_alias_declaration failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_ts_type_alias_declaration" _done
 
 
 .PHONY: test_rule_ts_type_literal
 test_rule_ts_type_literal: # runs test for rule-ts-type-literal
-	@$(MAKE) MSG="test_rule_ts_type_literal" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-literal.test.ts
-	@$(MAKE) MSG="test_rule_ts_type_literal" _done
+	@$(MAKE) LEN="0" MSG="test_rule_ts_type_literal" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-ts-type-literal.test.ts || { $(MAKE) MSG="target test_rule_ts_type_literal failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_ts_type_literal" _done
 
 
 .PHONY: test_rule_while
 test_rule_while: # runs test for rule-while
-	@$(MAKE) MSG="test_rule_while" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while.test.ts
-	@$(MAKE) MSG="test_rule_while" _done
+	@$(MAKE) LEN="0" MSG="test_rule_while" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while.test.ts || { $(MAKE) MSG="target test_rule_while failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_while" _done
 
 
 .PHONY: test_rule_while_statement
 test_rule_while_statement: # runs test for rule-while-statement
-	@$(MAKE) MSG="test_rule_while_statement" _init
-	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while-statement.test.ts
-	@$(MAKE) MSG="test_rule_while_statement" _done
+	@$(MAKE) LEN="0" MSG="test_rule_while_statement" _init
+	@$(BIN_BUN) run --define IS_DEBUG="$(DEBUG)" $(SRC)/rule-while-statement.test.ts || { $(MAKE) MSG="target test_rule_while_statement failed..." _erro; exit 1; }
+	@$(MAKE) LEN="0" MSG="test_rule_while_statement" _done
 
+.ONESHELL:
 .PHONY: test
 test: ## runs all tests for all rules
 	@$(MAKE) MSG="test" _init
-	@$(MAKE) test_rule_array_expression
-	@$(MAKE) test_rule_array_pattern
-	@$(MAKE) test_rule_arrow_function_expression
-	@$(MAKE) test_rule_binary
-	@$(MAKE) test_rule_binary_expression
-	@$(MAKE) test_rule_call_expression
-	@$(MAKE) test_rule_class_body
-	@$(MAKE) test_rule_conditional_expression
-	@$(MAKE) test_rule_do_while_statement
-	@$(MAKE) test_rule_export
-	@$(MAKE) test_rule_export_named_declaration
-	@$(MAKE) test_rule_for
-	@$(MAKE) test_rule_for_in_statement
-	@$(MAKE) test_rule_for_of_statement
-	@$(MAKE) test_rule_for_statement
-	@$(MAKE) test_rule_function
-	@$(MAKE) test_rule_function_declaration
-	@$(MAKE) test_rule_function_expression
-	@$(MAKE) test_rule_function_parameters
-	@$(MAKE) test_rule_if_statement
-	@$(MAKE) test_rule_import
-	@$(MAKE) test_rule_import_declaration
-	@$(MAKE) test_rule_import_expression
-	@$(MAKE) test_rule_jsx
-	@$(MAKE) test_rule_jsx_closing
-	@$(MAKE) test_rule_jsx_closing_element
-	@$(MAKE) test_rule_jsx_closing_fragment
-	@$(MAKE) test_rule_jsx_element
-	@$(MAKE) test_rule_jsx_empty_expression
-	@$(MAKE) test_rule_jsx_expression_container
-	@$(MAKE) test_rule_jsx_fragment
-	@$(MAKE) test_rule_jsx_opening
-	@$(MAKE) test_rule_jsx_opening_element
-	@$(MAKE) test_rule_jsx_opening_fragment
-	@$(MAKE) test_rule_jsx_spread_attribute
-	@$(MAKE) test_rule_logical_expression
-	@$(MAKE) test_rule_object_expression
-	@$(MAKE) test_rule_object_pattern
-	@$(MAKE) test_rule_program
-	@$(MAKE) test_rule_return_statement
-	@$(MAKE) test_rule_switch_case
-	@$(MAKE) test_rule_switch_statement
-	@$(MAKE) test_rule_try_statement
-	@$(MAKE) test_rule_ts_interface_declaration
-	@$(MAKE) test_rule_ts_type_alias_declaration
-	@$(MAKE) test_rule_ts_type_literal
-	@$(MAKE) test_rule_while
-	@$(MAKE) test_rule_while_statement
+	@$(MAKE) test_rule_array_expression || { $(MAKE) MSG="target test_rule_array_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_array_pattern || { $(MAKE) MSG="target test_rule_array_pattern failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_arrow_function_expression || { $(MAKE) MSG="target test_rule_arrow_function_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_binary || { $(MAKE) MSG="target test_rule_binary failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_binary_expression || { $(MAKE) MSG="target test_rule_binary_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_call_expression || { $(MAKE) MSG="target test_rule_call_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_class_body || { $(MAKE) MSG="target test_rule_class_body failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_conditional_expression || { $(MAKE) MSG="target test_rule_conditional_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_do_while_statement || { $(MAKE) MSG="target test_rule_do_while_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_export || { $(MAKE) MSG="target test_rule_export failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_export_named_declaration || { $(MAKE) MSG="target test_rule_export_named_declaration failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_for || { $(MAKE) MSG="target test_rule_for failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_for_in_statement || { $(MAKE) MSG="target test_rule_for_in_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_for_of_statement || { $(MAKE) MSG="target test_rule_for_of_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_for_statement || { $(MAKE) MSG="target test_rule_for_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_function || { $(MAKE) MSG="target test_rule_function failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_function_declaration || { $(MAKE) MSG="target test_rule_function_declaration failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_function_expression || { $(MAKE) MSG="target test_rule_function_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_function_parameters || { $(MAKE) MSG="target test_rule_function_parameters failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_if_statement || { $(MAKE) MSG="target test_rule_if_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_import || { $(MAKE) MSG="target test_rule_import failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_import_declaration || { $(MAKE) MSG="target test_rule_import_declaration failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_import_expression || { $(MAKE) MSG="target test_rule_import_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx || { $(MAKE) MSG="target test_rule_jsx failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_closing || { $(MAKE) MSG="target test_rule_jsx_closing failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_closing_element || { $(MAKE) MSG="target test_rule_jsx_closing_element failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_closing_fragment || { $(MAKE) MSG="target test_rule_jsx_closing_fragment failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_element || { $(MAKE) MSG="target test_rule_jsx_element failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_empty_expression || { $(MAKE) MSG="target test_rule_jsx_empty_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_expression_container || { $(MAKE) MSG="target test_rule_jsx_expression_container failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_fragment || { $(MAKE) MSG="target test_rule_jsx_fragment failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_opening || { $(MAKE) MSG="target test_rule_jsx_opening failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_opening_element || { $(MAKE) MSG="target test_rule_jsx_opening_element failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_opening_fragment || { $(MAKE) MSG="target test_rule_jsx_opening_fragment failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_jsx_spread_attribute || { $(MAKE) MSG="target test_rule_jsx_spread_attribute failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_logical_expression || { $(MAKE) MSG="target test_rule_logical_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_object_expression || { $(MAKE) MSG="target test_rule_object_expression failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_object_pattern || { $(MAKE) MSG="target test_rule_object_pattern failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_program || { $(MAKE) MSG="target test_rule_program failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_return_statement || { $(MAKE) MSG="target test_rule_return_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_switch_case || { $(MAKE) MSG="target test_rule_switch_case failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_switch_statement || { $(MAKE) MSG="target test_rule_switch_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_try_statement || { $(MAKE) MSG="target test_rule_try_statement failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_ts_interface_declaration || { $(MAKE) MSG="target test_rule_ts_interface_declaration failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_ts_type_alias_declaration || { $(MAKE) MSG="target test_rule_ts_type_alias_declaration failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_ts_type_literal || { $(MAKE) MSG="target test_rule_ts_type_literal failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_while || { $(MAKE) MSG="target test_rule_while failed..." _erro; exit 1; }
+	@$(MAKE) test_rule_while_statement || { $(MAKE) MSG="target test_rule_while_statement failed..." _erro; exit 1; }
 	@$(MAKE) MSG="test" _done
 # AUTO_GEN:TEST
 
