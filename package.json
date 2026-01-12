@@ -2,16 +2,9 @@
   "name": "eslint-plugin-empty-newlines",
   "version": "0.0.1",
   "homepage": "https://github.com/fetchTe/eslint-plugin-empty-newlines",
-  "description": "ESlint plugin to enforce a maximum number of empty lines in anywhere you please",
+  "description": "A stylistic ESLint spacing rule that limits consecutive empty lines by scope",
   "license": "MIT",
-  "keywords": [
-    "eslint",
-    "eslint-plugin",
-    "whitespace",
-    "new-line",
-    "empty-line",
-    "stylistic"
-  ],
+  "keywords": ["eslint", "eslint-plugin",  "whitespace", "new-line", "empty-line", "no-multiple-empty-lines", "stylistic", "LOC"],
   "files": [ "dist" ],
   "type": "module",
   "main": "./dist/index.cjs",
