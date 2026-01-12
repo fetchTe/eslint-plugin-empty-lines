@@ -192,7 +192,7 @@ import ruleWithStatement from './untested/rule-with-statement';
 import ruleYieldExpression from './untested/rule-yield-expression';
 /* AUTO_GEN:IMPORT:UNTESTED */
 
-const PLUGIN = {
+export const pluginEmptyNewlines = {
   meta: {
     name: META.name,
     version: META.version,
@@ -396,8 +396,8 @@ const PLUGIN = {
 
   },
 };
+export const emptyNewlines = pluginEmptyNewlines;
 
-
-export default PLUGIN;
+export default pluginEmptyNewlines;
 
 
