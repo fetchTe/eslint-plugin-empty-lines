@@ -1,26 +1,25 @@
 # eslint-plugin-empty-newlines
 
-A stylistic [ESLint](https://eslint.org/) plugin designed to keep code delightfully dense by enforcing sensible limits on consecutive empty lines within functions, classes, JSX, TS, and other syntactic neighborhoods. A merciful alternative to ESLint's [`no-multiple-empty-lines`](https://eslint.org/docs/latest/rules/no-multiple-empty-lines) rule, which slashes [LOC](https://en.wikipedia.org/wiki/Source_lines_of_code) metrics and obliterates career trajectories with its scorched-earth approach to vertical spacing.
+
+<img align="right" width="208" height="130" alt="logo" src="https://github.com/user-attachments/assets/29d91a38-6357-499c-b244-bd6411d11953" />
 
 
+A stylistic [ESLint](https://eslint.org/) plugin designed to keep code delightfully dense or spacious by enforcing sensible limits on consecutive empty lines within functions, classes, JSX, TS, and other syntactic neighborhoods. A merciful alternative to ESLint's [`no-multiple-empty-lines`](https://eslint.org/docs/latest/rules/no-multiple-empty-lines) rule, which slashes [LOC](https://en.wikipedia.org/wiki/Source_lines_of_code) metrics and obliterates career trajectories with its scorched-earth approach to vertical spacing.
 
-> [!NOTE]
 > ⊳ Includes every ESLint rule along with a few handy [options](#options) and helpers <br/>
 > ⊳ [Rules](#rules) tested with [ESLint](https://eslint.org) [v9](https://eslint.org/docs/latest/use/migrate-to-9.0.0) against [ecma262/2018](https://tc39.es/ecma262/2018/) _(should work with earlier versions)_ <br/>
 > ⊳ [Untested](#untested-rules) rule targets are prefixed with an underscore (`_<rule>`) <br/>
 
-
-## Installation
-
+#### ▎INSTALL
 ```bash
+# pick your poison
 npm install --save-dev eslint-plugin-empty-newlines
-# alts
 bun  add --dev eslint-plugin-empty-newlines
 pnpm add --save-dev eslint-plugin-empty-newlines
 yarn add --dev eslint-plugin-empty-newlines
 ```
 
-## Quick Overview 
+## QuickStart 
 
 **🟢 Pass**
 ```js
@@ -79,7 +78,7 @@ const pleaseEatMyLoc = (howMany = 'Less Than None') => {
 
 ## Configuration
 
-Add the plugin and rule to your ESLint configuration file (`eslint.config.mjs`, `.eslintrc.js`, `.eslintrc.json`, etc.)
+Add the plugin and rule to your ESLint (`eslint.config.mjs`, `.eslintrc.js`, `.eslintrc.json`, etc.)
 
 <details>
 
@@ -290,17 +289,17 @@ Add the plugin and rule to your ESLint configuration file (`eslint.config.mjs`, 
 </details>
 
 
-### ESLint: v9.x
+### ▎ESLint: v9.x
 ```javascript
 // eslint.config.mjs
-import pluginMaxEmptyNewlines from "eslint-plugin-empty-newlines";
+import pluginEmptyNewlines from "eslint-plugin-empty-newlines";
 // @note   -> there is no 'recommended' configuration export as of yet
 // @common -> eslint-plugin-empty-newlines/dist/index.cjs
 
 export default [{
   // ... other configurations
   plugins: {
-    "empty-newlines": pluginMaxEmptyNewlines,
+    "empty-newlines": pluginEmptyNewlines,
   },
   // reasonable defaults; pick/choose/modify all, one, or none
   rules: {
@@ -339,7 +338,7 @@ export default [{
 }];
 ```
 
-### ESLint: v8.x
+### ▎ESLint: v8.x
 ```javascript
 // .eslintrc.js
 module.exports = {
@@ -355,7 +354,7 @@ module.exports = {
 
 ## Rules
 
-For more details and examples, go to [./docs/all.md](./docs/all.md) or click into a specific rule target below.
+For more details and examples, go to [./docs/all.md](./docs/all.md) or click into a specific rule target below
 
 <!-- AUTO_GEN:DETAILS -->
 <details>
@@ -650,13 +649,15 @@ For more details and examples, go to [./docs/all.md](./docs/all.md) or click int
 
 ## Untested Rules
 
-For completeness and extra job security, this plugin includes all ESLint rules, including non-applicable rules, such as `debugger-statement`. 
+For completeness, this plugin includes all ESLint rules, including non-applicable rules, like `debugger`
 
 
 > [!NOTE]
-> ⊳ Despite the "untested" label, all rules follow the same logic and should work as intended; if not, please open an issue<br/>
-> ⊳ To promote an un-tested rule to a tested rule, check out the largely automated steps [here](#promoting-an-untested-rule-to-a-tested-rule)
+> ⊳ Despite the "untested" label, all rules follow the same logic and should work as intended<br/>
+> ⊳ To promote an un-tested rule to a tested rule, check out the largely automated steps [here](#-promoting-an-untested-rule-to-a-tested-rule)
 
+<details>
+<summary><b>All Untested Rules</b> <i>(click to reveal)</i> </summary>
 
 <!-- AUTO_GEN:UNTESTED -->
 
@@ -796,14 +797,17 @@ For completeness and extra job security, this plugin includes all ESLint rules, 
 + [`/_ts-unknown-keyword`](./docs/ts-unknown-keyword.md)
 + [`/_ts-void-keyword`](./docs/ts-void-keyword.md)
 <!-- AUTO_GEN:UNTESTED -->
+
+</details>
+
 <br/>
 
 
 ## Options
 
-### `max`
+### ▎ `max`
 
-The `max` option specifies the maximum number of consecutive _(empty)_ newlines allowed within the scope of the rule.
+The `max` option specifies the maximum number of consecutive _(empty)_ newlines allowed within the scope
 > default: `3`
 
 ```js
@@ -822,7 +826,8 @@ const aFactorium = (num = 1, fac = 2) => {
 <br/>
 
 > [!IMPORTANT]
-> **Rule execution is independent**, so if two rules have the same scope, as in the example below, both rules will report errors
+> **Rule execution is independent**; ergo, if two rules have the same scope, both rules will report errors (example below)
+
 
 ```ts
 /*eslint empty-newlines/program:  [1, {"max": 0}]*/
@@ -845,7 +850,7 @@ const warningsOnErrors = (problematic: string) => {
 <br/>
 
 
-### `whiteSpaceIsEmpty`
+### ▎ `whiteSpaceIsEmpty`
 
 The `whiteSpaceIsEmpty` option controls how 'empty' lines are defined. By default, a line is only considered empty if it contains no characters <b><ins>and</ins></b> no whitespace. However, if enabled (`whiteSpaceIsEmpty: true`), lines that contain only whitespace _(spaces and/or tabulators)_ are also considered empty.
 > default: `false`
@@ -868,16 +873,15 @@ const thisFunctionIsFullOfWhiteSpace = (trust = 0, me = 1) => {
 <br/>
 <br/>
 
-### `inline`
+### ▎ `inline`
 
 The `inline` option is a conditional option that is only enabled if all are true:
-```
-1. An 'inline' option is defined: string or true (" ")
-2. The 'max' value is: 0
-3. One or more empty newlines are present
-```
 
-This behavior, while technically correct, may not be what you intuitively expect or want (check next [force/hard inline](#forcehard-inline) section).
+1. The `inline` option key is defined with a value of: `true` or string (`" "`)
+2. The `max` value is set to zero (`0`)
+3. One or more empty newlines are present
+
+While technically correct, this this behavior is probably not what you want/expect; check [force/hard inline](#-forcehard-inline)
 
 <br/>
 
@@ -942,9 +946,9 @@ const sillyPad = (val = '', pad = 1) => {
 <br/>
 
 
-### Force/Hard `inline`
+### ▎ Force/Hard `inline`
 
-Safety comes first, as such, this plugin only removes empty lines, but you can disable this safety feature by setting `max` set to `-1` alongside an `inline` value to redefine 'empty' as a more nuanced value of negative none.
+Safety comes first, so this plugin only removes empty lines, but you can disable this safety feature by setting `max` set to `-1` alongside an `inline` value to redefine 'empty' as a more nuanced value of negative none
 > default: `none`
 
 To understand the use case, check the following example, which does not raise any ESLint errors:
@@ -979,7 +983,7 @@ const HowManyIsTooMany = () => {
 ```
 
 > [!CAUTION]
-> **DO NOT** use within any **whitespace** **sensitive** context/scope; it's only desinged for simple use cases like `jsx-closing`
+> **DO NOT** use within any **whitespace** **sensitive** context/scope; it's only desinged for simple use-cases like `jsx-closing`
 
 ```jsx
 /* eslint empty-newlines/program: ["warn", {"max":-1,"inline":""}] */
@@ -1000,26 +1004,114 @@ const ForceDeletesWhiteSpace = () => <><h1>OhNo!AllTheWhiteSpaceIsGone!</h1></>;
 
 ## Development/Contributing
 
-Contributions, pull requests, and suggestions are always welcome. To get started, ensure you have satisfied the [Bun](https://bun.sh) and [Make](https://www.gnu.org/software/make/manual/make.html) build dependencies.
+To get started, ensure you have satisfied the [Bun](https://bun.sh) and [Make](https://www.gnu.org/software/make/manual/make.html) build dependencies.
 
 > [!NOTE]
-> This plugin takes care of most documentation and configuration tasks automatically, so it's best to follow the format and conventions of the existing rules. However, if the `make build` step throws you any unexpected curve balls or problems, feel free to submit your pull request anyway and let me know so I can lend a hand.
+> This plugin takes care of most documentation and configuration tasks automatically, so it's best to follow the format and conventions of the existing rules. However, if the `make build` step throws you any unexpected curve balls or problems, feel free to submit your pull request anyway and let me know.
 
-### Pull Request Steps
+### ▎ Pull Request Steps
 
 1. Commit your changes and code 
 2. Run `make build` to lint, build, update, and regenerate all rules, tests, and their documentation
-3. Assuming everything checks out, commit any auto-generated documentation changes, push your branch to the repository, and submit a pull request
+3. Assuming everything checks out
+  1. Commit any auto-generated documentation changes
+  2. Push your branch to the repository
+  3. Submit a pull request
 
 
-### Promoting an Untested Rule to a Tested Rule
+### ▎ Promoting an Untested Rule to a Tested Rule
 
-1. Run `make promote-untested` _(or manually handle the scaffolding and setup)_
+1. Run `make promote_untested` _(or manually handle the scaffolding and setup)_
 2. Enter the name of an untested rule, such as `rule-catch-clause`
-3. Write tests for the now-promoted rule in `./src/<id>.test.ts` _(ideally, 4+ test cases for both `valid` and `invalid`)_
-4. Commit your changes and run `make build` to regenerate and update the relevant, `index.ts` paths, `Makefile` tests, and docs
-5. At this stage, you can continue to debug/test via `make test` without having to re-run `make build`
+3. Write tests for the now-promoted rule in `./src/<id>.test.ts` _(ideally, 4+ test cases for `valid` and `invalid`)_
+4. Commit changes, run `make build` to regenerate `index.ts` paths, `Makefile` tests, and docs
+5. Submit a pull request
 
 
 > [!TIP]
-> In terms of enjoyment, writing and debugging ESLint tests ranks somewhere between a root canal and a tax audit, but you can make the process *marginally* less painful by using the test debug flag (`DEBUG=1 make test`) and, if necessary, `make patch-eslint` to pretty diff print failed tests.
+> In terms of enjoyment, writing and debugging ESLint tests ranks somewhere between a root canal and a tax audit, but you can make the process *marginally* less painful by using the test debug flag (`DEBUG=1 make test`) and, if necessary, `bunx patch-package` to pretty diff print failed tests.
+
+
+<br />
+
+### ▎Makefile Reference
+
+```
+# USAGE
+  make [flags...] <target>
+
+# TARGET
+  -------------------
+   release               clean, setup, build, lint, test, aok (everything but the kitchen sink)
+  -------------------
+   build                 builds the .{js,d.ts} (skips: lint, test, and .min.* build)
+   build_cjs             builds the .cjs export
+   build_esm             builds the .js (esm) export
+   build_declarations    builds typescript .d.{ts,mts,cts} declarations
+  -------------------
+   install               installs dependencies via bun
+   update                updates dependencies
+   update_dry            lists dependencies that would be updated via 'make update'
+  -------------------
+   lint                  lints via tsc & eslint
+   lint_eslint           lints via eslint
+   lint_eslint_fix       lints and auto-fixes via eslint --fix
+   lint_tsc              lints via tsc
+  -------------------
+   promote_untested      promote an untested target rule (moves/updates file/test files into src)
+   regen                 update/regenerate index/makefile and makes all docs for all rules
+   regen_dry             update/regenerate index/makefile and makes all docs for all rules
+  -------------------
+   test                  runs all tests for all rules
+  -------------------
+   help                  displays (this) help screen
+
+# FLAGS
+  -------------------
+   BUN                   [? ] bun build flag(s) (e.g: make BUN="--banner='// bake until golden brown'")
+  -------------------
+   CJS                   [?1] builds the cjs (CommonJS) target on 'make release'
+   EXE                   [?js|mjs] default esm build extension
+   TAR                   [?0] build target env (-1=bun, 0=node, 1=dom, 2=dom+iife, 3=dom+iife+userscript)
+   MIN                   [?1] builds minified (*.min.{mjs,cjs,js}) targets on 'make release'
+  -------------------
+   BAIL                  [?1] fail fast (bail) on the first test or lint error
+   ENV                   [?DEV|PROD|TEST] sets the 'ENV' & 'IS_*' static build variables (else auto-set)
+   TEST                  [?0] sets the 'IS_TEST' static build variable (always 1 if test target)
+   WATCH                 [?0] sets the '--watch' flag for bun/tsc (e.g: WATCH=1 make test)
+  -------------------
+   DEBUG                 [?0] enables verbose logging and sets the 'IS_DEBUG' static build variable
+   QUIET                 [?0] disables pretty-printed/log target (INIT/DONE) info
+   NO_COLOR              [?0] disables color logging/ANSI codes
+   TIMING                [0|1] eslint perf timing flag
+```
+
+<br />
+
+
+
+## License
+
+```
+MIT License
+
+Copyright (c) 2025 te <legal@fetchTe.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
