@@ -579,7 +579,7 @@ For more details and examples, go to [./docs/all.md](./docs/all.md) or click int
 
 <!-- AUTO_GEN:TESTED -->
 
-### General
+### ▎ General
 + [`/array-expression`](./docs/array-expression.md) - the fancy name for an array `['vino']`
   + **alias**: [`/array`](./docs/array.md)
 + [`/array-pattern`](./docs/array-pattern.md) - otherwise known as an array assignment `const [a, b, c] = array;`
@@ -623,7 +623,7 @@ For more details and examples, go to [./docs/all.md](./docs/all.md) or click int
   + [`/do-while-statement`](./docs/do-while-statement.md)
   + [`/while-statement`](./docs/while-statement.md)
 
-### JSX
+### ▎ JSX
 + [`/jsx`](./docs/jsx.md)  _(targets children)_
   + [`/jsx-element`](./docs/jsx-element.md)
   + [`/jsx-fragment`](./docs/jsx-fragment.md)
@@ -637,7 +637,7 @@ For more details and examples, go to [./docs/all.md](./docs/all.md) or click int
   + [`/jsx-opening-fragment`](./docs/jsx-opening-fragment.md)
 + [`/jsx-spread-attribute`](./docs/jsx-spread-attribute.md)
 
-### TypeScript
+### ▎ TypeScript
 + [`/ts-interface-declaration`](./docs/ts-interface-declaration.md)
   + **alias**: [`/ts-interface`](./docs/ts-interface.md)
 + [`/ts-type-alias-declaration`](./docs/ts-type-alias-declaration.md) - anything that starts with `type`
@@ -660,7 +660,7 @@ For completeness and extra job security, this plugin includes all ESLint rules, 
 
 <!-- AUTO_GEN:UNTESTED -->
 
-### General
+### ▎ General
 + [`/_accessor-property`](./docs/accessor-property.md)
 + [`/_assignment-expression`](./docs/assignment-expression.md)
 + [`/_assignment-pattern`](./docs/assignment-pattern.md)
@@ -710,7 +710,7 @@ For completeness and extra job security, this plugin includes all ESLint rules, 
 + [`/_with-statement`](./docs/with-statement.md)
 + [`/_yield-expression`](./docs/yield-expression.md)
 
-### JSX
+### ▎ JSX
 + [`/_jsx-attribute`](./docs/jsx-attribute.md)
 + [`/_jsx-identifier`](./docs/jsx-identifier.md)
 + [`/_jsx-member-expression`](./docs/jsx-member-expression.md)
@@ -718,7 +718,7 @@ For completeness and extra job security, this plugin includes all ESLint rules, 
 + [`/_jsx-spread-child`](./docs/jsx-spread-child.md)
 + [`/_jsx-text`](./docs/jsx-text.md)
 
-### TypeScript
+### ▎ TypeScript
 + [`/_ts-abstract-accessor-property`](./docs/ts-abstract-accessor-property.md)
 + [`/_ts-abstract-keyword`](./docs/ts-abstract-keyword.md)
 + [`/_ts-abstract-method-definition`](./docs/ts-abstract-method-definition.md)

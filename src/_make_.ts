@@ -540,9 +540,9 @@ const createDoc = () => {
   let _noRul = ''; // index - rule untested
   const toc = fromEntries((['ok', 'no'] as const).map(key => [key,
     {
-      def: `${NL}### General${NL}`,
-      ts: `${NL}### TypeScript${NL}`,
-      jsx: `${NL}### JSX${NL}`,
+      def: `${NL}### ▎ General${NL}`,
+      ts: `${NL}### ▎ TypeScript${NL}`,
+      jsx: `${NL}### ▎ JSX${NL}`,
     }]));
   // regex replacer to fix/replace md rule links
   const mdRuleLinkReplacer = TESTED_RULES.concat(UNTESTED_RULES).map(file => {
